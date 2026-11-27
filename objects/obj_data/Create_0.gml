@@ -420,6 +420,13 @@ stages = {
 	
 	},
 	
+	commBoss1: {
+		
+		room: stage_commBoss1,
+		type: stageTypes.boss
+		
+	},
+	
 	//hydroponics
 	hydroLabs1: {
 	

@@ -469,6 +469,7 @@
     {"id":{"name":"room_startRunTest","path":"rooms/room_startRunTest/room_startRunTest.yy",},},
     {"id":{"name":"room_stash","path":"rooms/room_stash/room_stash.yy",},},
     {"id":{"name":"room_testSkills","path":"rooms/room_testSkills/room_testSkills.yy",},},
+    {"id":{"name":"stage_commBoss1","path":"rooms/stage_commBoss1/stage_commBoss1.yy",},},
     {"id":{"name":"stage_commCinema1","path":"rooms/stage_commCinema1/stage_commCinema1.yy",},},
     {"id":{"name":"stage_commCinema2","path":"rooms/stage_commCinema2/stage_commCinema2.yy",},},
     {"id":{"name":"stage_commClothing1","path":"rooms/stage_commClothing1/stage_commClothing1.yy",},},
@@ -1271,6 +1272,7 @@
     {"roomId":{"name":"room_chooseTutorial","path":"rooms/room_chooseTutorial/room_chooseTutorial.yy",},},
     {"roomId":{"name":"stage_intro3","path":"rooms/stage_intro3/stage_intro3.yy",},},
     {"roomId":{"name":"stage_intro4","path":"rooms/stage_intro4/stage_intro4.yy",},},
+    {"roomId":{"name":"stage_commBoss1","path":"rooms/stage_commBoss1/stage_commBoss1.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[
