@@ -85,6 +85,8 @@ scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 //hg.stats.radDamPerc = 1000;
 //gear.headgear = hg;
 
+//gear.tie = scr_genUnique_botanistTie(10);
+
 //STATS
 baseStats.maxHp = 300;
 baseStats.maxEnergy = 200;
