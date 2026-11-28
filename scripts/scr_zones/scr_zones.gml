@@ -96,7 +96,14 @@ function zone_intro() : zone() constructor {
 	
 	static winFunc = function() {
 	
-		global.gameData.playerData.weapons.weapon1 = new gun_blaster(0, 1);
+		var oldGun = global.gameData.playerData.weapons.weapon1;
+	
+		if (is_undefined(oldGun)) {
+	
+			global.gameData.playerData.weapons.weapon1 = new gun_blaster(0, 1);
+		
+		}
+		
 		scr_data_setProgress("completedTutorial", true);
 	
 	}
@@ -204,7 +211,7 @@ function zone_commercial() : zone() constructor {
 			
 			map = scr_mapGen_createBlankMap(mapW, mapH);
 			
-			var halls = [stage_commBoss1];//[stage_commHall1, stage_commHall2];
+			var halls = [stage_commHall1, stage_commHall2];//[stage_commBoss1];//
 			var plazas = [stage_commPlaza1, stage_commPlaza2, stage_commPlaza3, stage_commPlaza4, stage_commPlaza5];
 			var endStages = [stage_commBoss1];
 			

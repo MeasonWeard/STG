@@ -2,7 +2,7 @@ event_inherited();
 
 boss = true;
 
-name = "Alien";
+name = undefined;
 tags = ["bio"];
 bloodCol = c_purple;
 
@@ -28,7 +28,7 @@ sprites = {
 }
 
 //stats
-baseStats.maxHp = 6500;
+baseStats.maxHp = 6000;
 baseStats.radRes = 10;
 
 baseStats.da += 15;
@@ -46,7 +46,7 @@ baseStats.spd -= 0.5;
 
 levelUpFunc = function() {
 
-	if (level > 2) baseStats.maxHpPerc += 10;
+	if (level > 2) baseStats.maxHpPerc += 11;
 	
 	if (level mod 10 == 0) {
 		
