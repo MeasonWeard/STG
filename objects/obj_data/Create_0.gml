@@ -550,6 +550,7 @@ soundProfiles = {
 	batonHit: [snd_baton1, snd_baton2, snd_baton3],
 	prod: [snd_prod1, snd_prod2, snd_prod3],
 	swish: [snd_swish1, snd_swish2, snd_swish3, snd_swish4],
+	cut: [snd_cut1, snd_cut2, snd_cut3],
 	
 	//characters
 	plantDeath: [snd_plantDeath1, snd_plantDeath2, snd_plantDeath3],

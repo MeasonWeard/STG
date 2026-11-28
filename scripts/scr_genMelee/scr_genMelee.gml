@@ -21,7 +21,6 @@ function scr_genMelee_applyGenericDamage(melee, level, rarity, damTypes) {
 	}
 
 	scr_weapons_addDamageToTypesSpread(melee, bonusDamage, [baseDamType, newDamType]);
-	//scr_weapons_addDamage(melee, damType, bonusDamage);
 	
 	return melee;
 	

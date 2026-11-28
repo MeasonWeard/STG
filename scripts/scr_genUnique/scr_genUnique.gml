@@ -65,4 +65,67 @@ function scr_genUnique_botanistTie(level) {
 	
 	return tie;
 	
-}	
+}
+
+function scr_genUnique_clippers(level) {
+
+	var melee = new melee_cleaver(level, -1);
+	melee.name = "Clippers";
+	melee.spr = spr_clippers;
+	
+	melee.hitSounds = global.data.soundProfiles.cut;
+	
+	var extraChance = 5 + level * 0.8;
+	
+	//charges
+	
+	melee.maxCharges += 1;
+	if (scr_random_chance(extraChance * 0.5)) melee.maxCharges += 1;
+	
+	//lifesteal
+	
+	var lifeSteal = 3 + floor(level * 0.36);
+	
+	if (scr_random_chance(extraChance)) lifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.5)) lifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.2)) lifeSteal += 1;
+	
+	melee.bonusStats.meleeLifeSteal = lifeSteal;
+
+	//attack rate
+
+	melee.attackRate = 2.5;
+
+	if (scr_random_chance(extraChance * 0.8)) melee.attackRate += 0.1;
+	if (scr_random_chance(extraChance * 0.5)) melee.attackRate += 0.2;
+	if (scr_random_chance(extraChance * 0.2)) melee.attackRate += 0.2;
+	
+	//recharge
+	
+	if (scr_random_chance(extraChance * 0.8)) melee.rechargeTime -= 0.1;
+	if (scr_random_chance(extraChance * 0.5)) melee.rechargeTime -= 0.05;
+	if (scr_random_chance(extraChance * 0.2)) melee.rechargeTime -= 0.05;
+	
+	//kill threshold
+	
+	melee.killThreshold += 2;
+	
+	if (scr_random_chance(extraChance * 1.2)) melee.killThreshold += 1;
+	if (scr_random_chance(extraChance * 0.6)) melee.killThreshold += 1;
+	
+	
+	//damage
+	
+	var dam = 16 + floor(level * 0.1);
+	
+	scr_weapons_setBaseDamage(melee, dam, "kin");
+	
+	var baseDamage = melee.baseDamage;
+	var damageRange = scr_weapons_calculateBonusDamage(baseDamage, level);
+	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
+	
+	melee.damage.kin += bonusDamage;
+	
+	return melee;
+	
+}
