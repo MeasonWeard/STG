@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"spr_tileset_commercial",
   "bboxMode":0,
-  "bbox_bottom":447,
+  "bbox_bottom":639,
   "bbox_left":64,
   "bbox_right":575,
   "bbox_top":0,
