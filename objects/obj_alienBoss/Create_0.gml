@@ -1,5 +1,7 @@
 event_inherited();
 
+boss = true;
+
 name = "Alien";
 tags = ["bio"];
 bloodCol = c_purple;
