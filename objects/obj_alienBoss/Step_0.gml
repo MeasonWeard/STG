@@ -1,8 +1,9 @@
 // Inherit the parent event
 event_inherited();
 
-//switch weapons
+alert = true;
 
+//switch weapons
 if (alert and instance_exists(target)) {
 
 	var dist = point_distance(x, y, target.x, target.y);
@@ -45,9 +46,38 @@ if (eggs > 0) {
 		eggTimer = eggTime;
 		eggs--;
 		
-		instance_create_layer(x, y, "Instances", obj_alieEgg);
+		instance_create_layer(x, y, "Instances", obj_alienEgg);
+		
+		scr_audio_playSoundAt(snd_layEgg, x, y);
 	
 	}
+	
+}
+
+//create orbs
+var hpPerc = (hp / maxHp) * 100;
+
+if (orbs == 0 and hpPerc <= 88) {
+	
+	createOrb();
+	
+}
+
+if (orbs < 2 and hpPerc <= 66) {
+	
+	createOrb();
+	
+}
+
+if (orbs < 3 and hpPerc <= 44) {
+	
+	createOrb();
+	
+}
+
+if (orbs < 4 and hpPerc <= 22) {
+	
+	createOrb();
 	
 }
 
@@ -119,3 +149,6 @@ if (chooseDestTimer > 0) {
 }
 
 scr_ai_moveTowardsPointAvoid(destX, destY, spd, 200);
+
+var destDist = point_distance(x, y, destX, destY);
+if (destDist < baseStats.spd * 1.2) chooseDestTimer = min(8, chooseDestTimer);

@@ -54,6 +54,13 @@ levelUpFunc = function() {
 	
 }
 
+minData = 32;
+maxData = 64;
+
+lootChance = 6;
+lootImproveChance = 20;
+lootAmount = 2;
+
 skillCheckIndex = scr_timeSlicing_assignTurnIndex("skillCheck");
 skills.skill1 = new skill_acidFlasks();
 skills.skill1.spr = spr_alienAcid;

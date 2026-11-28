@@ -5,9 +5,9 @@ if (pickSpawn) {
 
 	pickSpawn = false;
 	
-	var rand = 100;
+	var rand = irandom_range(0, 99);
 	
-	if (rand < 10) {
+	if (rand < bigAlienChance) {
 	
 		spawn = obj_bigAlien;
 	

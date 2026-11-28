@@ -407,3 +407,107 @@ function scr_obj_createEnemyArrows() {
 	}
 
 }
+
+function scr_obj_moveTowardsPoint(targetX, targetY, moveSpd) {
+
+	if (!is_real(targetX)) return false;
+	if (!is_real(targetY)) return false;
+
+	var dist = point_distance(x, y, targetX, targetY);
+
+	if (dist <= moveSpd) {
+		xspd = 0;
+		yspd = 0;
+		return true;
+	}
+
+	var dir = point_direction(x, y, targetX, targetY);
+
+	var mx = lengthdir_x(moveSpd, dir);
+	var my = lengthdir_y(moveSpd, dir);
+
+	var finalSpd = point_distance(0, 0, mx, my);
+
+	if (finalSpd > moveSpd) {
+		var finalDir = point_direction(0, 0, mx, my);
+		mx = lengthdir_x(moveSpd, finalDir);
+		my = lengthdir_y(moveSpd, finalDir);
+	}
+
+	xspd = mx;
+	yspd = my;
+
+	return false;
+
+}
+
+function scr_obj_moveTowardsPointAvoid(targetX, targetY, moveSpd, avoidDist) {
+
+	if (!is_real(targetX)) return false;
+	if (!is_real(targetY)) return false;
+
+	var dist = point_distance(x, y, targetX, targetY);
+
+	if (dist <= moveSpd) {
+		xspd = 0;
+		yspd = 0;
+		return true;
+	}
+
+	var dir = point_direction(x, y, targetX, targetY);
+
+	var mx = lengthdir_x(moveSpd, dir);
+	var my = lengthdir_y(moveSpd, dir);
+
+	if (scr_timeSlicing_isMyTurn("avoid", avoidIndex)) {
+
+		avoidX = 0;
+		avoidY = 0;
+
+		// avoid environment
+		var nearby = nearbyEnv;//scr_hash_getNearby(global.stageController.envHash, x, y);
+		var len = array_length(nearby);
+
+		for (var i = 0; i < len; i++) {
+
+			var env = nearby[i];
+
+			if (!instance_exists(env)) continue;
+
+			// closest point on the env hitbox
+			var closestX = clamp(x, env.colLeft, env.colRight);
+			var closestY = clamp(y, env.colTop, env.colBottom);
+
+			var d = point_distance(x, y, closestX, closestY);
+
+			if (d < avoidDist) {
+
+				var away = point_direction(closestX, closestY, x, y);
+
+				var strength = (avoidDist - d) / avoidDist;
+
+				avoidX += lengthdir_x(strength, away);
+				avoidY += lengthdir_y(strength, away);
+
+			}
+		}
+		
+	}
+
+	mx += avoidX * moveSpd;
+	my += avoidY * moveSpd;
+
+	var finalSpd = point_distance(0, 0, mx, my);
+
+	if (finalSpd > moveSpd) {
+		var finalDir = point_direction(0, 0, mx, my);
+		mx = lengthdir_x(moveSpd, finalDir);
+		my = lengthdir_y(moveSpd, finalDir);
+	}
+
+	xspd = mx;
+	yspd = my;
+
+	return false;
+
+}

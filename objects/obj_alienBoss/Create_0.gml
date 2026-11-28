@@ -10,11 +10,11 @@ bulletHitFunc = scr_effects_bulletHitFlesh;
 deathFunc = scr_char_fleshExplosion;
 
 gun1 = new gun_bigAlienSpit(1, 1);
+gun1.range += 460;
 scr_weapons_collectWeapon(self, gun1, true);
 
 mw = new melee_alienSlap(1, 1);
 scr_weapons_collectWeapon(self, mw, false);
-
 
 sprites = {
 
@@ -28,29 +28,49 @@ sprites = {
 }
 
 //stats
-baseStats.maxHp = 4000;
+baseStats.maxHp = 7000;
 baseStats.radRes = 10;
-baseStats.da += 5;
-baseStats.hpRegen += 1;
 
-baseStats.kinDam += 2;
-baseStats.chemDam += 3;
+baseStats.da += 15;
+baseStats.oa += 10;
+
+baseStats.hpRegen += 1.5;
+
+baseStats.kinDam += 3;
+baseStats.chemDam += 4;
 
 baseStats.chemDamPerc += 20;
 baseStats.kinDamPerc += 20;
 
+baseStats.spd -= 0.5; 
 
 levelUpFunc = function() {
 
 	if (level > 2) baseStats.maxHpPerc += 10;
 	
 	if (level mod 10 == 0) {
-			baseStats.kinDam += 1;
-			baseStats.chemDam += 2;
+		
+		baseStats.kinDam += 1;
+		baseStats.chemDam += 2;
+		
+	}
+	
+	if (level mod 2 == 0) {
+	
+		baseStats.projRes += 1;
+		baseStats.meleeRes += 1;
+	
+	}
+	
+	if (level mod 4 == 0) {
+	
+		baseStats.oa ++;
+		baseStats.da ++;
+	
 	}
 
-	baseStats.chemDamPerc += 10;
-	baseStats.kinDamPerc += 10;
+	baseStats.chemDamPerc += 12;
+	baseStats.kinDamPerc += 12;
 	baseStats.radResPerc += 4;
 	
 	baseStats.oa ++;
@@ -60,21 +80,59 @@ levelUpFunc = function() {
 	
 	newEggsTime = max(400, newEggsTime - 15);
 	maxEnemies = min(32, maxEnemies + 1);
-	extraEggChance = max(40, extraEggChance + 1);
+	extraEggChance = min(40, extraEggChance + 1);
 	
 }
 
 eggs = 0;
 eggTimer = 20;
-eggTime = 20;
+eggTime = 24;
 extraEggChance = 5;
 eggsPerCycle = 3;
 newEggsTimer = 300;
 newEggsTime = 900;
 maxEnemies = 12;
 
+orbs = 0;
+
 standardAI = false;
 
 chooseDestTimer = 0;
 destX = 0;
 destY = 0;
+
+createOrb = function() {
+
+	orbs ++;
+	
+	var dam = new damageProfile();
+	dam.rad = 12 + (level - 1) * 2;
+	dam = scr_stats_calculateSkillDamage(self, dam, ["rad"]);
+	
+	var irr = new damageProfile();
+	irr.rad = 2 + level div 2;
+	irr = scr_stats_calculateSkillDamage(self, irr, ["rad"]);
+
+	var orb = instance_create_layer(x, y, "Instances", obj_radOrb);
+	orb.damage = dam;
+	orb.irradiateDamage = irr;
+	orb.owner = self;
+	orb.faction = faction;
+	
+	orb.radius += level * 5;
+	orb.freq += level * 0.025;
+	orb.irradiateChance += level * 0.65;
+	
+	if (orb.radius > 520) orb.radius = 520;
+	if (orb.freq > 2.25) orb.freq = 2.25;
+	if (orb.irradiateChance > 36) orb.irradiateChance = 36;
+	
+}
+
+minData = 1024;
+maxData = 1280;
+
+lootChance = 100;
+lootAmount = 4;
+lootMaxRarity = 6;
+lootImproveChance = 45;

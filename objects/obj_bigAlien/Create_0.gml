@@ -48,6 +48,13 @@ levelUpFunc = function() {
 	
 }
 
+minData = 32;
+maxData = 64;
+
+lootChance = 6;
+lootImproveChance = 20;
+lootAmount = 2;
+
 evolveLevel = 8;
 evolveChanceMin = 12;
 evolveChanceMax = 42;

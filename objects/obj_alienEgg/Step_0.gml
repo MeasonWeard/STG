@@ -13,6 +13,7 @@ if (hatchTimer > 0) {
 	
 		var inst = instance_create_layer(x, y, "Instances", spawn);
 		inst.dropOnDestroy = false;
+		inst.alert = true;
 		
 		hp = 0;
 		image_speed = 0;

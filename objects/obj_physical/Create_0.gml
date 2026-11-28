@@ -6,6 +6,7 @@ movedThisStep = false;
 canMove = true;
 confineToBounds = true;
 blockedByEnv = true;
+flying = false;
 
 hashByMaskCentre = false;
 
