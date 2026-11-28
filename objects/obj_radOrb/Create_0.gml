@@ -11,7 +11,7 @@ caster = noone;
 faction = "enemy";
 damage = undefined;
 radius = 265;
-freq = 0.8;
+freq = 0.9;
 
 time = 0;
 tick = 0;

@@ -28,7 +28,7 @@ sprites = {
 }
 
 //stats
-baseStats.maxHp = 7000;
+baseStats.maxHp = 6500;
 baseStats.radRes = 10;
 
 baseStats.da += 15;
