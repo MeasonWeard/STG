@@ -472,6 +472,7 @@
     {"name":"scr_meleeArsenal","order":23,"path":"scripts/scr_meleeArsenal/scr_meleeArsenal.yy",},
     {"name":"scr_misc","order":3,"path":"scripts/scr_misc/scr_misc.yy",},
     {"name":"scr_movement","order":4,"path":"scripts/scr_movement/scr_movement.yy",},
+    {"name":"scr_names","order":44,"path":"scripts/scr_names/scr_names.yy",},
     {"name":"scr_obj","order":5,"path":"scripts/scr_obj/scr_obj.yy",},
     {"name":"scr_physics","order":34,"path":"scripts/scr_physics/scr_physics.yy",},
     {"name":"scr_progression","order":28,"path":"scripts/scr_progression/scr_progression.yy",},

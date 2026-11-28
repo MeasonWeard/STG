@@ -546,6 +546,7 @@
     {"id":{"name":"scr_meleeArsenal","path":"scripts/scr_meleeArsenal/scr_meleeArsenal.yy",},},
     {"id":{"name":"scr_misc","path":"scripts/scr_misc/scr_misc.yy",},},
     {"id":{"name":"scr_movement","path":"scripts/scr_movement/scr_movement.yy",},},
+    {"id":{"name":"scr_names","path":"scripts/scr_names/scr_names.yy",},},
     {"id":{"name":"scr_obj","path":"scripts/scr_obj/scr_obj.yy",},},
     {"id":{"name":"scr_physics","path":"scripts/scr_physics/scr_physics.yy",},},
     {"id":{"name":"scr_progression","path":"scripts/scr_progression/scr_progression.yy",},},
