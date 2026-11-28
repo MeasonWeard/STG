@@ -110,7 +110,7 @@ createOrb = function() {
 	dam = scr_stats_calculateSkillDamage(self, dam, ["rad"]);
 	
 	var irr = new damageProfile();
-	irr.rad = 2 + level div 2;
+	irr.rad = 3 + ceil(level * 0.75);
 	irr = scr_stats_calculateSkillDamage(self, irr, ["rad"]);
 
 	var orb = instance_create_layer(x, y, "Instances", obj_radOrb);
