@@ -1036,6 +1036,9 @@ function scr_char_setupSkills(char, applyPassives, applyEffects) {
 
 function scr_char_standardDrops(char, commonRes, uncommonRes, size = 0) {
 
+	if (!instance_exists(char)) exit;
+	if (!char.dropOnDestroy) exit;
+
 	var val = 1;
 	var lvl = char.level;
 	

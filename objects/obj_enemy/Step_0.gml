@@ -7,6 +7,8 @@ if(global.stageController.pictureMode) {
 
 }
 
+if (!standardAI) exit;
+
 var canBeAlerted = true;
 
 if (runBack) {

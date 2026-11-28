@@ -40,3 +40,4 @@ offScreenIndex = scr_timeSlicing_assignTurnIndex("offScreen");
 
 //ai
 scr_ai_setup();
+standardAI = true;
