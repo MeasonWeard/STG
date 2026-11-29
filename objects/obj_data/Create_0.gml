@@ -23,6 +23,9 @@ global.data = self;
 #macro COMMON_RES_VAL 16
 #macro UNCOMMON_RES_VAL 64
 #macro RARE_RES_VAL 256
+#macro UNIQUE_DROP_CHANCE_BASE 33
+#macro UNIQUE_DROP_CHANCE_INC 0.66
+#macro UNIQUE_DROP_CHANCE_MAX 88
 
 //display
 resolutions = [];
