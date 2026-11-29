@@ -821,9 +821,9 @@ function scr_genGuns_notSoSubSmg(level, rarity) {
 	gun = scr_genGuns_applyGenericDamage(gun, level, rarity, damTypes);
 	
 	//
-	gun.clipSize = 45;
+	gun.clipSize = 42;
 	gun.fireRate = 13;
-	gun.reloadTime = 2.2;
+	gun.reloadTime = 2.4;
 	gun.bonusStats.spd = -0.8;
 	
 	var config = {

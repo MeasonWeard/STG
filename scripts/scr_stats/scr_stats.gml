@@ -597,8 +597,8 @@ function scr_stats_formatCharDefence(finalStats) {
 	str += "\n";
 	
 	//lifesteal
-	str = scr_stats_formatStat(str, finalStats, "meleeLifeSteal");
-	str = scr_stats_formatStat(str, finalStats, "rangedLifeSteal");
+	str = scr_stats_formatStat(str, finalStats, "meleeLifeSteal", "%");
+	str = scr_stats_formatStat(str, finalStats, "rangedLifeSteal", "%");
 
 	return str;
 }

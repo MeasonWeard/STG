@@ -178,15 +178,15 @@ function scr_genUnique_clippers(level) {
 	
 }
 
-//DR OUTLAW
+//DR TIES
 
-function scr_genUnique_drOutlawTie(level) {
+function scr_genUnique_drKhaliliTie(level) {
 
 	var tie = new tieInst(level, -1);
 	
 	var stats = tie.stats;
 	
-	tie.name = "Dr. Outlaw's Tie";
+	tie.name = "Dr. Khalili's Tie";
 	tie.spr = spr_tiePhysics;
 	
 	//hp and energy
@@ -231,5 +231,98 @@ function scr_genUnique_drOutlawTie(level) {
 	//return
 	
 	return tie;
+	
+}
+
+function scr_genUnique_drCurieTie(level) {
+
+	var tie = new tieInst(level, -1);
+	
+	var stats = tie.stats;
+	
+	tie.name = "Dr. Curie's Tie";
+	tie.spr = spr_tieRadio;
+	
+	//hp and energy
+	var low = 9 * max(0.5, level);
+	var high = 11 * max(0.5, level);
+	stats.maxHp = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	low = 13 * max(0.5, level);
+	high = 15 * max(0.5, level);
+	stats.maxEnergy = irandom_range_biased(low, high, LOOT_BIAS);
+	stats.maxEnergy += 5;
+	
+	//negative rad res
+	stats.radRes = -10;
+	
+	//damage
+	stats.radDam = 4 + floor(level * 0.1);
+	stats.chemDam = 2 + floor(level * 0.1);
+	
+	stats.radDamPerc = 6 + floor(level * 0.55);
+	stats.chemDamPerc = 6 + floor(level * 0.55);
+	
+	var extraChance = 4 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) stats.radDam += 1;
+	if (scr_random_chance(extraChance)) stats.radDamPerc += 1;
+	if (scr_random_chance(extraChance)) stats.chemDamPerc += 1;
+	
+	if (scr_random_chance(extraChance * 0.5)) stats.chemDam += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.radDam += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.radDamPerc += 2;
+	if (scr_random_chance(extraChance * 0.5)) stats.chemDamPerc += 2;
+	
+	//energy regen
+	
+	var regen = 1 + min(level, 15) * 0.1 + max(0, level - 15) * 0.05;
+	extraChance = 2 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) regen += 0.1;
+	if (scr_random_chance(extraChance * 0.25)) regen += 0.1;
+	if (scr_random_chance(extraChance * 0.1)) regen += 0.1;
+	
+	stats.energyRegen = regen;
+	
+	//return
+	
+	return tie;
+	
+}
+
+//WEAPON MODS
+
+function scr_genUnique_bigBulletMod(level) {
+	
+	var dev = new deviceInst(level, -1);
+	dev.name = "Big Bullet Mod";
+	dev.spr = spr_amplifier;
+	var stats = dev.stats;
+	
+	//bad stuff
+	stats.reloadSpeed = -10 - floor(min(level, 100) * 0.1);
+	stats.gunFireRate = -20 - floor(min(level, 100) * 0.12);
+	
+	//good stuff
+	stats.gunDamPerc = 18 + min(level, 25) + ceil(max(0, level - 25) * 0.5);
+	stats.oa = 12 + min(level, 25) + floor(max(0, level - 25) * 0.5);
+	
+	stats.kinDam = 2 + floor(level * 0.18);
+	stats.kinDamPerc = 5 + floor(level * 0.25);
+	
+	//extra
+	var extraChance = 2 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) stats.gunDamPerc += 1;
+	if (scr_random_chance(extraChance)) stats.oa += 1;
+	
+	if (scr_random_chance(extraChance * 0.5)) stats.gunDamPerc += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.oa += 1;
+	
+	if (scr_random_chance(extraChance * 0.2)) stats.gunDamPerc += 1;
+	if (scr_random_chance(extraChance * 0.2)) stats.oa += 1;
+	
+	return dev;
 	
 }

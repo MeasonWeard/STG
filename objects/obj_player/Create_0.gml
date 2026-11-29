@@ -76,7 +76,7 @@ scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 
 //randomise();
-//var dev = scr_genDevices_thermos(15, 1);
+//var dev = scr_genUnique_bigBulletMod(13);
 //gear.device1 = dev;
 //dev = scr_genDevices_thermos(15, 5);
 //dev.stats.meleeAttackSpeed = 200;
@@ -88,8 +88,7 @@ scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 //hg.stats.radDamPerc = 1000;
 //gear.headgear = hg;
 
-randomise();
-//gear.tie = scr_genUnique_drOutlawTie(20);
+//gear.tie = scr_genUnique_drCurieTie(20);
 //gear.coat = scr_genUnique_botanistCoat(13);
 
 //STATS

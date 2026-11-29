@@ -95,6 +95,18 @@ function scr_loot_dropUnique(chance, func) {
 	
 }
 
+function scr_loot_dropUniqueFromList(arr) {
+
+	if (!is_array(arr)) return noone;
+
+	var func = scr_randomElement(arr);
+	
+	var loot = scr_loot_dropUnique(100, func);
+	
+	return loot;
+	
+}
+
 function scr_loot_getRarityInfo(rarity) {
 
 	static rarities = global.data.rarities;

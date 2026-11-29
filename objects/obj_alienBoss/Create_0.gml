@@ -29,6 +29,11 @@ sprites = {
 
 //stats
 baseStats.maxHp = 6000;
+
+baseStats.kinRes = 1;
+baseStats.chemRes = 1;
+baseStats.fireRes = 1;
+baseStats.elecRes = 1;
 baseStats.radRes = 10;
 
 baseStats.da += 15;
@@ -68,9 +73,20 @@ levelUpFunc = function() {
 		baseStats.da ++;
 	
 	}
+	
+	if (level mod 5 == 0) {
+	
+		baseStats.kinRes += 1;
+		baseStats.chemRes += 1;
+		baseStats.fireRes += 1;
+		baseStats.elecRes += 1;
+		baseStats.radRes += 1;
+	
+	}
 
 	baseStats.chemDamPerc += 12;
 	baseStats.kinDamPerc += 12;
+	
 	baseStats.radResPerc += 4;
 	
 	baseStats.oa ++;
