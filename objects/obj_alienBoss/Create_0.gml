@@ -3,7 +3,7 @@ event_inherited();
 boss = true;
 
 name = undefined;
-tags = ["bio"];
+tags = ["bio", "boss"];
 bloodCol = c_purple;
 
 bulletHitFunc = scr_effects_bulletHitFlesh;
