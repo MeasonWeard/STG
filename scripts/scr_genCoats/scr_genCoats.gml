@@ -22,19 +22,23 @@ function scr_genCoats_addBasicStats(coat, level, rarity) {
 		
 	}
 	
-	var effLevel = level - 4 + rarity - 1;
-	var chance = effLevel * 2;
-	
-	if (level > 4 and scr_random_chance(chance)) {
-	
-		var regenType = choose("hpRegen", "energyRegen");
-	
-		var minAmount = effLevel * 0.05;
-		var maxAmount = effLevel * 0.1;
+	if (rarity != -1) {
 		
-		var amount = random_range_biased(minAmount, maxAmount, LOOT_BIAS);
+		var effLevel = level - 4 + rarity - 1;
+		var chance = effLevel * 2;
+	
+		if (level > 4 and scr_random_chance(chance)) {
+	
+			var regenType = choose("hpRegen", "energyRegen");
+	
+			var minAmount = effLevel * 0.05;
+			var maxAmount = effLevel * 0.1;
 		
-		scr_loot_addStat(coat, regenType, amount);
+			var amount = random_range_biased(minAmount, maxAmount, LOOT_BIAS);
+		
+			scr_loot_addStat(coat, regenType, amount);
+	
+		}
 	
 	}
 	

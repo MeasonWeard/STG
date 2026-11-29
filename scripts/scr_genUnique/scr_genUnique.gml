@@ -52,7 +52,7 @@ function scr_genUnique_botanistTie(level) {
 	
 	//energy regen
 	
-	var regen = 1 + level * 0.1;
+	var regen = 1 + min(level, 15) * 0.1 + max(0, level - 15) * 0.05;
 	extraChance = 2 + level * 0.4;
 	
 	if (scr_random_chance(extraChance)) regen += 0.2;
@@ -64,6 +64,52 @@ function scr_genUnique_botanistTie(level) {
 	//return
 	
 	return tie;
+	
+}
+
+function scr_genUnique_botanistCoat(level) {
+
+	var coat = new coatInst(level, -1);
+	coat.name = "Botanist's Coat";
+	coat.spr = spr_coatChem;
+	
+	var stats = coat.stats;
+	
+	scr_genCoats_addBasicStats(coat, level, -1);
+	
+	//hp
+	stats.maxHp = 10 + floor(level * 0.5);
+	
+	//resistances
+	stats.meleeRes += 2 + level div 8;
+	
+	stats.kinRes = 5 + level div 5;
+	stats.chemRes = 5 + level div 5;
+	
+	var extraChance = 4 + level * 0.8;
+	
+	if (scr_random_chance(extraChance)) stats.kinRes += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.kinRes += 1;
+	
+	if (scr_random_chance(extraChance)) stats.chemRes += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.chemRes += 1;
+	
+	//melee lifesteal
+	
+	stats.meleeLifeSteal = 1;
+	
+	extraChance = 2 + level * 0.7;
+	
+	if (scr_random_chance(extraChance)) stats.meleeLifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.meleeLifeSteal += 1;
+	
+	//energy regen
+	stats.energyRegen = 0.5;
+	
+	if (scr_random_chance(extraChance)) stats.energyRegen += 0.1;
+	if (scr_random_chance(extraChance * 0.5)) stats.energyRegen += 0.1;
+	
+	return coat;
 	
 }
 

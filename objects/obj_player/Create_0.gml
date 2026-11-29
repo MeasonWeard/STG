@@ -70,7 +70,8 @@ var weaponsData = scr_data_loadEquippedWeapons();
 //weaponsData.weapon2 = scr_genGuns_assassinatorAutoShotgun(15, 4);
 //weaponsData.weapon2 = scr_genMelee_electricHammer(10, 3);
 
-weaponsData.weapon1 = scr_genUnique_clippers(1);
+//weaponsData.weapon1 = scr_genUnique_clippers(13);
+
 scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 
@@ -87,7 +88,8 @@ scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 //hg.stats.radDamPerc = 1000;
 //gear.headgear = hg;
 
-//gear.tie = scr_genUnique_botanistTie(20);
+//gear.tie = scr_genUnique_botanistTie(13);
+//gear.coat = scr_genUnique_botanistCoat(13);
 
 //STATS
 baseStats.maxHp = 300;

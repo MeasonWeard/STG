@@ -451,7 +451,7 @@ function scr_stats_getName(statKey) {
 		
 		case "meleeRes": return "Melee Resistance";
 		case "projRes": return "Projectile Resistance";
-
+		
         default: return "???" + statKey + "???";
 
     }
@@ -594,6 +594,11 @@ function scr_stats_formatCharDefence(finalStats) {
 	// attack-type resistances
 	str = scr_stats_formatStat(str, finalStats, "meleeRes");
 	str = scr_stats_formatStat(str, finalStats, "projRes");
+	str += "\n";
+	
+	//lifesteal
+	str = scr_stats_formatStat(str, finalStats, "meleeLifeSteal");
+	str = scr_stats_formatStat(str, finalStats, "rangedLifeSteal");
 
 	return str;
 }
