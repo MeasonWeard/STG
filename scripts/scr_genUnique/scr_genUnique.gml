@@ -9,6 +9,8 @@ function scr_genUnique_funnyHammer(level){
 
 }
 
+//MELEE LIFESTEAL
+
 function scr_genUnique_botanistTie(level) {
 
 	var tie = new tieInst(level, -1);
@@ -173,5 +175,61 @@ function scr_genUnique_clippers(level) {
 	melee.damage.kin += bonusDamage;
 	
 	return melee;
+	
+}
+
+//DR OUTLAW
+
+function scr_genUnique_drOutlawTie(level) {
+
+	var tie = new tieInst(level, -1);
+	
+	var stats = tie.stats;
+	
+	tie.name = "Dr. Outlaw's Tie";
+	tie.spr = spr_tiePhysics;
+	
+	//hp and energy
+	var low = 10 * max(0.5, level);
+	var high = 12 * max(0.5, level);
+	stats.maxHp = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	low = 13 * max(0.5, level);
+	high = 15 * max(0.5, level);
+	stats.maxEnergy = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	//da
+	stats.da = 8 + floor(level * 0.42);
+	
+	var extraChance = 4 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) stats.da += 2;
+	if (scr_random_chance(extraChance * 0.5)) stats.da += 3;
+	
+	//damage
+	
+	stats.radDamPerc = 6 + floor(level * 0.55);
+	stats.fireDamPerc = 6 + floor(level * 0.55);
+	
+	if (scr_random_chance(extraChance)) stats.radDamPerc += 1;
+	if (scr_random_chance(extraChance)) stats.fireDamPerc += 1;
+	
+	if (scr_random_chance(extraChance * 0.5)) stats.radDam = 3;
+	if (scr_random_chance(extraChance * 0.5)) stats.fireDam = 3;
+	
+	//energy regen
+	
+	var regen = 1 + min(level, 15) * 0.1 + max(0, level - 15) * 0.05;
+	extraChance = 2 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) regen += 0.1;
+	if (scr_random_chance(extraChance * 0.25)) regen += 0.1;
+	if (scr_random_chance(extraChance * 0.1)) regen += 0.1;
+	
+	stats.energyRegen = regen;
+	
+	//return
+	
+	return tie;
 	
 }

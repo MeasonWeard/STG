@@ -88,7 +88,8 @@ scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 //hg.stats.radDamPerc = 1000;
 //gear.headgear = hg;
 
-//gear.tie = scr_genUnique_botanistTie(13);
+randomise();
+//gear.tie = scr_genUnique_drOutlawTie(20);
 //gear.coat = scr_genUnique_botanistCoat(13);
 
 //STATS
