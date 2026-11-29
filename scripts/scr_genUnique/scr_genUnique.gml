@@ -326,3 +326,62 @@ function scr_genUnique_bigBulletMod(level) {
 	return dev;
 	
 }
+
+//COOL WEAPONS
+
+function scr_genUnique_falloutGun(level) {
+
+	var gun = new gun_shotgun(level, -1);
+	gun.name = "Fallout Gun";
+	gun.spr = spr_falloutGun;
+
+	//damage
+	gun.baseDamage -= 1;
+	var baseDamage = gun.baseDamage;
+
+	var damageRange = scr_weapons_calculateBonusDamage(baseDamage, level);
+	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
+	
+	var totalDamage = baseDamage + bonusDamage;
+	var halfDamage = ceil(totalDamage * 0.5);
+	
+	gun.damage.kin = 0;
+	gun.damage.rad = halfDamage;
+	gun.damage.chem = halfDamage;
+	
+	//base stats
+	gun.spd = 10;
+	gun.blastSpread = 15;
+	gun.blastProjectiles = 12;
+	gun.projSprite = spr_bulletLarge;
+	gun.range = 950;
+	gun.shootSounds = global.data.soundProfiles.sprayGun;
+	gun.clipSize += 1;
+	gun.reloadTime += 0.12;
+	gun.fireRate += 0.1;
+	
+	//extra stats
+	
+	if (level > 1) {
+		
+		gun.bonusStats.chemDamPerc = floor(level * 0.5);
+		gun.bonusStats.radDamPerc = floor(level * 0.5);
+	
+	}
+	
+	var extraChance = 6 + level * 0.8;
+	
+	if (scr_random_chance(extraChance)) gun.clipSize += 1;
+	if (scr_random_chance(extraChance * 0.5)) gun.clipSize += 1;
+	
+	if (scr_random_chance(extraChance)) gun.fireRate += 0.1;
+	if (scr_random_chance(extraChance * 0.5)) gun.fireRate += 0.1;
+	
+	if (scr_random_chance(extraChance)) gun.blastProjectiles += 0.1;
+	if (scr_random_chance(extraChance * 0.5)) gun.blastProjectiles += 0.1;
+	
+	//return
+	
+	return gun;
+	
+}

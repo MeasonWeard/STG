@@ -878,6 +878,7 @@
     {"id":{"name":"spr_engPit","path":"sprites/spr_engPit/spr_engPit.yy",},},
     {"id":{"name":"spr_engPortrait","path":"sprites/spr_engPortrait/spr_engPortrait.yy",},},
     {"id":{"name":"spr_engSign","path":"sprites/spr_engSign/spr_engSign.yy",},},
+    {"id":{"name":"spr_falloutGun","path":"sprites/spr_falloutGun/spr_falloutGun.yy",},},
     {"id":{"name":"spr_faradayCrown","path":"sprites/spr_faradayCrown/spr_faradayCrown.yy",},},
     {"id":{"name":"spr_fireHydrant","path":"sprites/spr_fireHydrant/spr_fireHydrant.yy",},},
     {"id":{"name":"spr_fireSprayShotgun","path":"sprites/spr_fireSprayShotgun/spr_fireSprayShotgun.yy",},},
