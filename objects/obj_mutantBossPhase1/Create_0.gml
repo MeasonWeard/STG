@@ -1,6 +1,9 @@
 event_inherited();
 
-boss = true;
+dropOnDestroy = false;
+player = global.player;
+
+//boss = true;
 
 name = undefined;
 tags = ["bio", "boss"];
@@ -35,7 +38,7 @@ gunDist = 80;
 
 //stats
 
-baseStats.maxHp = 1200;
+baseStats.maxHp = 2200;
 
 baseStats.kinRes = 5;
 baseStats.fireRes = 5;
@@ -46,12 +49,10 @@ baseStats.elecRes = 1;
 baseStats.projRes += 1;
 baseStats.meleeRes += 1;
 
-baseStats.spd += 1.8;
+baseStats.spd += 2.4;
 
 baseStats.da += 25;
 baseStats.oa += 35;
-
-baseStats.kinDam += 4;
 
 levelUpFunc = function() {
 
@@ -72,13 +73,8 @@ levelUpFunc = function() {
 		baseStats.chemResPerc ++;
 		baseStats.fireResPerc ++;
 		baseStats.radResPerc ++;
-	
-	}
-	
-	if (level mod 4 == 0) {
-	
-		baseStats.oa += 4;
-		baseStats.da += 2;
+		
+		baseStats.da ++;
 	
 	}
 	
@@ -94,7 +90,7 @@ levelUpFunc = function() {
 	
 	baseStats.kinDamPerc += 12;
 	
-	baseStats.oa ++;
+	baseStats.oa += 2;
 	baseStats.da ++;
 	
 	baseStats.hpRegen += 0.15;
@@ -103,14 +99,31 @@ levelUpFunc = function() {
 
 standardAI = false;
 
-chooseDestTimer = 0;
-destX = 0;
-destY = 0;
+chooseDestTimer = 200;
+destX = x;
+destY = y;
 
-//minData = 1024;
-//maxData = 1280;
+//spawn his brothers
 
-//lootChance = 100;
-//lootAmount = 4;
-//lootMaxRarity = 6;
-//lootImproveChance = 45;
+if (instance_number(obj_mutantBossPhase1) == 1) {
+
+	repeat(2) {
+	
+		var point = scr_randomPointInCircle(x, y, 200);
+		
+		var px = point.xx;
+		var py = point.yy;
+	
+		var bro = scr_char_spawnChar(obj_mutantBossPhase1, px, py);
+		
+		scr_movement_updateCollisionHitBox(bro);
+		scr_movement_updateMovementHitBox(bro);
+		
+		point = scr_char_chooseSpawnPoint(bro, x, y, 75, 300);
+		
+		bro.destX = point.xx;
+		bro.destY= point.yy;
+	
+	}
+	
+}

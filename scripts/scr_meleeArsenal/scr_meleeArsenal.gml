@@ -129,6 +129,29 @@ function melee_tree(level, rarity) : meleeInst(level, rarity) constructor {
 	
 }
 
+function melee_mutantBoss(level, rarity) : meleeInst(level, rarity) constructor {
+
+	maxCharges = 2;
+	
+	attackSprites = [spr_slam];
+	
+	damage.kin = 22;
+	
+	attackRate = 1.3;
+	
+	size = 1.6;
+	range = 148;
+	hitDelay = 14;
+	damageInRadius = true;
+	stopOnHit = true;
+	
+	rechargeTime = 1.9;
+	
+	swingSounds = global.data.soundProfiles.swish;
+	hitSounds = global.data.soundProfiles.hammerHit;
+	
+}
+
 
 function melee_symbiontSlash(level, rarity) : meleeInst(level, rarity) constructor {
 

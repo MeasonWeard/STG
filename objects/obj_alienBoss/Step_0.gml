@@ -48,7 +48,7 @@ if (eggs > 0) {
 		eggTimer = eggTime;
 		eggs--;
 		
-		instance_create_layer(x, y, "Instances", obj_alienEgg);
+		scr_char_spawnChar(obj_alienEgg, x, y);
 		
 		scr_audio_playSoundAt(snd_layEgg, x, y);
 	

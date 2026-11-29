@@ -31,7 +31,7 @@ if (chooseDestTimer > 0) {
 	
 } else {
 
-	chooseDestTimer = 300 + irandom_range(-30, 30);
+	chooseDestTimer = 280 + irandom_range(-30, 30);
 	
 	var tries = 0;
 	var valid = false;
@@ -45,11 +45,38 @@ if (chooseDestTimer > 0) {
 		
 		var dist = point_distance(destX, destY, newDestX, newDestY);
 	
-		if (dist > 600) {
+		if (dist > 300) {
 			valid = true;
 		} else {
-			continue;	
+			continue;
 		}
+		
+		if (instance_exists(player)) {
+		
+			dist = point_distance(player.x, player.y, newDestX, newDestY);
+	
+			if (dist > 200 and dist < 1600) {
+				valid = true;
+			} else {
+				continue;
+			}
+		
+		}
+		
+		with (obj_mutantBossPhase1) {
+			
+			if (other.id == self.id) continue;
+			
+			dist = point_distance(destX, destY, newDestX, newDestY);
+			
+			if (dist < 120) {
+				valid = false;	
+			}
+			
+		}
+		
+		if (valid == false) continue;
+		
 	
 		var envs = scr_hash_getNearby(global.stageController.envHash, newDestX, newDestY);
 		var envsLen = array_length(envs);
@@ -85,4 +112,4 @@ if (chooseDestTimer > 0) {
 scr_ai_moveTowardsPointAvoid(destX, destY, spd, 200);
 
 var destDist = point_distance(x, y, destX, destY);
-if (destDist < baseStats.spd * 1.2) chooseDestTimer = min(8, chooseDestTimer);
+if (destDist < baseStats.spd * 1.2) chooseDestTimer --;

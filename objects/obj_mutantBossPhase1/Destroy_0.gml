@@ -1,13 +1,29 @@
 event_inherited();
 
-scr_char_standardDrops(self, obj_res_bio, obj_res_alienOrgan, 2);
-scr_char_standardDrops(self, obj_res_bio, obj_res_alienOrgan, 2);
-scr_char_standardDrops(self, obj_res_bio, obj_res_alienOrgan, 2);
+with (obj_mutantBossPhase1) {
 
-var uniques = [];
-array_push(uniques, scr_genUnique_bigBulletMod);
-array_push(uniques, scr_genUnique_drCurieTie);
-array_push(uniques, scr_genUnique_drKhaliliTie);
-array_push(uniques, scr_genUnique_falloutGun);
+	if (id == other.id) continue;
 
-scr_loot_dropUniqueFromList(uniques);
+	//make bros invisible
+
+	hp = maxHp;
+	
+	baseStats.hpRegen += 90;
+	baseStats.projRes = 9999;
+	baseStats.meleeRes = 9999;
+	baseStats.kinRes = 9999;
+	baseStats.chemRes = 9999;
+	baseStats.fireRes = 9999;
+	baseStats.elecRes = 9999;
+	baseStats.radRes = 9999;
+	
+	setupStats = true;
+	
+	//make worms
+	
+	var worm = instance_create_layer(other.x, other.y, "Instances", obj_mutantWorm1);
+	
+	worm.target = self;
+	worm.spd = spd + 2.2;
+	
+}

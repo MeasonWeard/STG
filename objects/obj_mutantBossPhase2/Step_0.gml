@@ -5,15 +5,15 @@ name = name ?? scr_names_alienBoss(level);
 
 alert = true;
 
-//switch weapons
-if (alert and instance_exists(target)) {
+////switch weapons
+//if (alert and instance_exists(target)) {
 
-	var dist = point_distance(x, y, target.x, target.y);
+//	var dist = point_distance(x, y, target.x, target.y);
 	
-	if (weaponIndex == 1 and dist > 290) scr_weapons_equipWeapon(self, 0);
-	if (weaponIndex == 0 and dist <= 290) scr_weapons_equipWeapon(self, 1);
+//	if (weaponIndex == 1 and dist > 290) scr_weapons_equipWeapon(self, 0);
+//	if (weaponIndex == 0 and dist <= 290) scr_weapons_equipWeapon(self, 1);
 	
-}
+//}
 
 //attack
 
@@ -29,54 +29,74 @@ if (chooseDestTimer > 0) {
 
 	chooseDestTimer --;
 	
-} else {
+} else if (rush <= 0) {
 
-	chooseDestTimer = 300 + irandom_range(-30, 30);
+	chooseDestTimer = 90 + irandom_range(-15, 15);
 	
 	var tries = 0;
 	var valid = false;
 	
-	while(tries < 60 and valid == false) {
+	if (instance_exists(target)) {
 	
-		tries++;
+		while(tries < 60 and valid == false) {
 	
-		var newDestX = irandom_range(0, room_width - 1);
-		var newDestY = irandom_range(0, room_height - 1);
+			tries++;
+
+			var point = scr_randomPointInCircle(target.x, target.y, 380);
 		
-		var dist = point_distance(destX, destY, newDestX, newDestY);
+			var newDestX = point.xx;
+			var newDestY = point.yy;
+		
+			var dist = point_distance(destX, destY, newDestX, newDestY);
 	
-		if (dist > 600) {
-			valid = true;
-		} else {
-			continue;	
-		}
-	
-		var envs = scr_hash_getNearby(global.stageController.envHash, newDestX, newDestY);
-		var envsLen = array_length(envs);
-		
-		for (var i = 0; i < envsLen; i ++) {
-		
-			var env = envs[i];
-		
-			if (!instance_exists(env)) continue;
-			if (!env.solid) continue;
-		
-			var col = newDestX >= env.bbox_left and newDestX <= env.bbox_right and newDestY >= env.bbox_top and newDestY <= env.bbox_bottom;
-		
-			if (col) {
-				valid = false;
-				break;
+			if (dist > 40) {
+				valid = true;
+			} else {
+				continue;
 			}
 		
+			with (obj_mutantBossPhase1) {
+			
+				if (other.id == self.id) continue;
+			
+				dist = point_distance(destX, destY, newDestX, newDestY);
+			
+				if (dist < 80) {
+					valid = false;	
+				}
+			
+			}
+		
+			if (valid == false) continue;
+		
+			var envs = scr_hash_getNearby(global.stageController.envHash, newDestX, newDestY);
+			var envsLen = array_length(envs);
+		
+			for (var i = 0; i < envsLen; i ++) {
+		
+				var env = envs[i];
+		
+				if (!instance_exists(env)) continue;
+				if (!env.solid) continue;
+		
+				var col = newDestX >= env.bbox_left and newDestX <= env.bbox_right and newDestY >= env.bbox_top and newDestY <= env.bbox_bottom;
+		
+				if (col) {
+					valid = false;
+					break;
+				}
+		
+			}
+		
+			if (valid) {
+		
+				destX = newDestX;
+				destY = newDestY;
+		
+			}
+		
+	
 		}
-		
-		if (valid) {
-		
-			destX = newDestX;
-			destY = newDestY;
-		
-		}
-		
 	
 	}
 	
@@ -85,4 +105,41 @@ if (chooseDestTimer > 0) {
 scr_ai_moveTowardsPointAvoid(destX, destY, spd, 200);
 
 var destDist = point_distance(x, y, destX, destY);
-if (destDist < baseStats.spd * 1.2) chooseDestTimer = min(8, chooseDestTimer);
+if (destDist < baseStats.spd * 1.2) chooseDestTimer --;
+
+//rush
+
+if (rush > 0) {
+
+	rush--;
+
+	if (rush == 0) {
+
+		rushCool = 198 + irandom_range(-12, 12);
+		//scr_char_addStatMod(source, "spd", spd, life, "combatStimSpd");
+		baseStats.spd *= 0.5;
+		setupStats = true;
+		
+	}
+
+} else if (rushCool > 0) {
+
+	rushCool--;
+
+} else {
+
+	rush = 102;
+	baseStats.spd *= 2;
+	
+	if (instance_exists(target)) {
+		
+		var point = scr_randomPointInCircle(target.x, target.y, 80);
+		
+		destX = point.xx;
+		destY = point.yy;
+		
+	}
+	
+	setupStats = true;
+
+}

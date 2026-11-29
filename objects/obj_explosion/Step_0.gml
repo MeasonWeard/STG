@@ -18,7 +18,8 @@ if (firstStep) {
 	
 			var char = nearby[i];
 
-			//no need to check if the instance exists. circleDistSq checks that and returns -1 if it doesn't
+			if (!instance_exists(char)) continue;
+
 			var distSq = scr_obj_circleDistSq(x, y, radius, char);
 			
 			if (char.faction == faction) continue;

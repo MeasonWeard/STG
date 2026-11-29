@@ -26,7 +26,7 @@
   "origin":4,
   "parent":{
     "name":"Utility",
-    "path":"folders/Sprites/Utility.yy",
+    "path":"folders/Sprites/Chars/Enemies/Utility.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
