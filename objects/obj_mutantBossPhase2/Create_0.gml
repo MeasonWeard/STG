@@ -1,9 +1,26 @@
 event_inherited();
 
 dropOnDestroy = false;
-//player = global.player;
+player = global.player;
 
-//boss = true;
+with (obj_trapDoor) {
+
+	var lvl = global.runController.runLevel;
+
+	active = true;
+	
+	maxEnemies = min(36, 12 + floor(lvl * 0.5));
+	spawnTime = max(90, 300 - lvl * 3);
+	
+	spawnTimer = irandom_range(0, spawnTime);
+	
+	spawnMin = 2 + min(4, floor(lvl * 0.1));
+	spawnMax = 4 + min(4, floor((lvl + 5) * 0.1));
+	
+	celiaChance = min(35, 15 + lvl * 0.5);
+	fourGunsChance = min(25, 5 + lvl * 0.5);
+	
+}
 
 name = undefined;
 tags = ["bio", "boss"];

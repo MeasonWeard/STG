@@ -1,0 +1,114 @@
+event_inherited();
+
+dropOnDestroy = false;
+//player = global.player;
+
+//boss = true;
+
+name = undefined;
+tags = ["bio", "boss"];
+bloodCol = c_red;
+
+bulletHitFunc = scr_effects_bulletHitFlesh;
+deathFunc = scr_char_fleshExplosion;
+
+w1 = new melee_mutantBoss(1, 1);
+scr_weapons_collectWeapon(self, w1, true);
+
+sprites = {
+
+	up: spr_mutantBossPhase2,
+	down: spr_mutantBossPhase2,
+	left: spr_mutantBossPhase2,
+	right: spr_mutantBossPhase2,
+	death: spr_mutantBossPhase2,
+	spawn: spr_mutantBossPhase2
+	
+}
+
+///bees!
+
+targetMinDist = 120;
+targetMaxDist = 240;
+targetReaquireDist = 320;
+
+gunDist = 80;
+
+//stats
+
+baseStats.maxHp = 4600;
+
+baseStats.kinRes = 5;
+baseStats.fireRes = 5;
+baseStats.chemRes = 5;
+baseStats.radRes = 5;
+baseStats.elecRes = 1;
+
+baseStats.projRes += 1;
+baseStats.meleeRes += 1;
+
+baseStats.spd += 1.6;
+
+baseStats.da += 15;
+baseStats.oa += 40;
+
+levelUpFunc = function() {
+
+	if (level > 2) baseStats.maxHpPerc += 12;
+	
+	if (level mod 5 == 0) {
+		
+		baseStats.kinDam += 1;
+		
+	}
+	
+	if (level mod 2 == 0) {
+	
+		baseStats.projRes ++;
+		baseStats.meleeRes ++;
+		
+		baseStats.kinResPerc ++;
+		baseStats.chemResPerc ++;
+		baseStats.fireResPerc ++;
+		baseStats.radResPerc ++;
+		
+		baseStats.da ++;
+		
+		baseStats.meleeAttackSpeed += 1;
+		baseStats.meleeRechargeSpeed += 1;
+		baseStats.meleeDamPerc += 1;
+	
+	}
+	
+	if (level mod 5 == 0) {
+	
+		baseStats.kinRes += 1;
+		baseStats.chemRes += 1;
+		baseStats.fireRes += 1;
+		baseStats.radRes += 1;
+		baseStats.elecRes += 1;
+		
+		baseStats.meleeRechargeSpeed += 1;
+		baseStats.meleeDamPerc += 1;
+	
+	}
+	
+	baseStats.kinDamPerc += 12;
+
+	baseStats.oa += 2;
+	baseStats.da ++;
+	
+	baseStats.hpRegen += 0.15;
+	
+	baseStats.spd += 0.012;
+
+}
+
+standardAI = false;
+
+chooseDestTimer = 60;
+destX = x;
+destY = y;
+
+rushCool = 300 + irandom_range(-30, 30);
+rush = 0;
