@@ -798,6 +798,7 @@
     {"name":"spr_flamingHammer","order":11,"path":"sprites/spr_flamingHammer/spr_flamingHammer.yy",},
     {"name":"spr_floorBlood1","order":76,"path":"sprites/spr_floorBlood1/spr_floorBlood1.yy",},
     {"name":"spr_floorBlood2","order":77,"path":"sprites/spr_floorBlood2/spr_floorBlood2.yy",},
+    {"name":"spr_floorDoor","order":10,"path":"sprites/spr_floorDoor/spr_floorDoor.yy",},
     {"name":"spr_foodCourtStool","order":30,"path":"sprites/spr_foodCourtStool/spr_foodCourtStool.yy",},
     {"name":"spr_foodCourtTable","order":29,"path":"sprites/spr_foodCourtTable/spr_foodCourtTable.yy",},
     {"name":"spr_foodStall","order":20,"path":"sprites/spr_foodStall/spr_foodStall.yy",},

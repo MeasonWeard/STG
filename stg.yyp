@@ -894,6 +894,7 @@
     {"id":{"name":"spr_flamingHammer","path":"sprites/spr_flamingHammer/spr_flamingHammer.yy",},},
     {"id":{"name":"spr_floorBlood1","path":"sprites/spr_floorBlood1/spr_floorBlood1.yy",},},
     {"id":{"name":"spr_floorBlood2","path":"sprites/spr_floorBlood2/spr_floorBlood2.yy",},},
+    {"id":{"name":"spr_floorDoor","path":"sprites/spr_floorDoor/spr_floorDoor.yy",},},
     {"id":{"name":"spr_foodCourtStool","path":"sprites/spr_foodCourtStool/spr_foodCourtStool.yy",},},
     {"id":{"name":"spr_foodCourtTable","path":"sprites/spr_foodCourtTable/spr_foodCourtTable.yy",},},
     {"id":{"name":"spr_foodStall","path":"sprites/spr_foodStall/spr_foodStall.yy",},},
