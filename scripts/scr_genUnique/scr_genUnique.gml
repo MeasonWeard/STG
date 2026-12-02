@@ -390,9 +390,13 @@ function scr_genUnique_chazwazza(level) {
 	var stats = dev.stats;
 	dev.name = "Chazwazza";
 	
-	var meleeDam = level;
+	var meleeDamPerc = level;
 	var da = 5 + ceil(level * 0.8);
 	var oa = 2 + ceil(level * 0.6);
+	
+	stats.meleeDamPerc = meleeDamPerc;
+	stats.da = da;
+	stata.oa = oa;
 	
 	return dev;
 	
