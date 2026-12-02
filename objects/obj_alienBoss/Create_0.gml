@@ -2,7 +2,7 @@ event_inherited();
 
 boss = true;
 
-charName = scr_names_alienBoss(level);
+//charName = scr_names_alienBoss(level);
 
 tags = ["bio", "boss"];
 bloodCol = c_purple;

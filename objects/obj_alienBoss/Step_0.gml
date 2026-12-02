@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+charName  = charName ?? scr_names_alienBoss(level);
+
 alert = true;
 
 //switch weapons

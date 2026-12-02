@@ -3,7 +3,7 @@ event_inherited();
 dropOnDestroy = false;
 player = global.player;
 
-charName = "MB1";
+charName = scr_names_mutantBossPhase1(level);
 
 //boss = true;
 

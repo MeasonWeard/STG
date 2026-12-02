@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-//name = name ?? scr_names_alienBoss(level);
+charName  = charName ?? scr_names_mutantBossPhase1(level);
 
 if (sc.alertDelay > 0) exit;
 

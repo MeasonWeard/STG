@@ -45,3 +45,38 @@ function scr_names_alienBoss(level){
 	return newName;
 
 }
+
+function scr_names_mutantBossPhase1(level) {
+	
+	var title = "Enforcer";
+	
+	if (level >= 10) title = "Luitenant";
+	
+	if (level >= 20) title = "Don";
+	
+	static names = [
+		"Cheeg",
+		"Skeeg",
+		"Meeb",
+		"Skadeeb",
+		"Feeg",
+		"Fneeg",
+		"Garbo",
+		"Marbo",
+		"Fnarbo",
+		"Skarbo",
+		"Sgoop",
+		"Fnoop",
+		"Skoop",
+		"Hogg",
+		"Bogg",
+		"Fnogg",
+		"Skogg",
+		"Aaron"
+	]
+	
+	var fullName = title + " " + scr_randomElement(names);
+	
+	return fullName;
+	
+}

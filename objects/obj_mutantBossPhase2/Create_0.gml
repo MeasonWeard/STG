@@ -22,7 +22,7 @@ with (obj_trapDoorController) {
 	
 }
 
-charName = "MB2";
+charName = "Big Boi";
 tags = ["bio", "boss"];
 bloodCol = c_red;
 
