@@ -14,6 +14,7 @@ pictureMode = false;
 restartOnDeath = instance_exists(rc) ? rc.restartOnDeath : false;
 restart = false;
 
+checkProgressDelay = 8;
 deathCountdown = 90;
 alertDelay = 30;
 checkPlayerMoveToSide = true;

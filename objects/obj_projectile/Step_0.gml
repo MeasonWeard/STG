@@ -158,6 +158,8 @@ if (damageDestructibles) {
 		var dest = nearby[i];
 	
 		if (!instance_exists(dest)) continue;
+		
+		if (!dest.projCanHit) continue;
 	
 		var col = point_in_rectangle(nextX, nextY, dest.colLeft, dest.colTop, dest.colRight, dest.colBottom);
 	

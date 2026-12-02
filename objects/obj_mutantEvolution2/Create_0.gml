@@ -3,6 +3,8 @@ event_inherited();
 
 owner = noone;
 
+charName = "";
+
 blockedByEnv = false;
 
 scale = 1;

@@ -22,4 +22,6 @@ if (boss) {
 		hp = 0;	
 	}
 	
+	scr_stages_completeStage();
+	
 }

@@ -11,3 +11,18 @@ array_push(uniques, scr_genUnique_drKhaliliTie);
 array_push(uniques, scr_genUnique_falloutGun);
 
 scr_loot_dropUniqueFromList(uniques);
+
+with(obj_trapDoorController) {
+
+	active = false;
+	
+}
+
+with(obj_trapDoor) {
+
+	spawnAmount = 0;
+	spawnTimer = 600;
+	
+	state = "closing";
+	
+}

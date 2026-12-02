@@ -135,7 +135,7 @@ function melee_mutantBoss(level, rarity) : meleeInst(level, rarity) constructor 
 	
 	attackSprites = [spr_slam];
 	
-	damage.kin = 22;
+	damage.kin = 18;
 	
 	attackRate = 1.3;
 	

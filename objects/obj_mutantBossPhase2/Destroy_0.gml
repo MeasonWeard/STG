@@ -19,4 +19,5 @@ with (obj_mutantBossPhase2) {
 	
 }
 
-instance_create_layer(x, y, "Instances", obj_mutantWorm2);
+var worm = instance_create_layer(x, y, "Instances", obj_mutantWorm2);
+worm.charName = charName;

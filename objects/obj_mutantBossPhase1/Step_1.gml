@@ -5,6 +5,8 @@ event_inherited();
 
 if (spawnBros) {
 
+	global.stageController.scripted = true;
+
 	spawnBros = false;
 
 	repeat(2) {

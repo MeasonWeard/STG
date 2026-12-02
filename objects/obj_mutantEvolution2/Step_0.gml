@@ -6,6 +6,8 @@ if (scale > 1.75) {
 
 	instance_destroy();
 	
-	scr_char_spawnChar(obj_mutantBossPhase3, x, y);
+	var char = scr_char_spawnChar(obj_mutantBossPhase3, x, y);
+	char.charName = charName;
+	
 	
 }

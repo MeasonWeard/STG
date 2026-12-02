@@ -57,25 +57,6 @@ if (global.devControls) {
 	
 }
 
-////screenshot
-//if (keyboard_check_pressed(vk_f12)) {
-	
-//	var count = instance_number(obj_screenshot);
-	
-//	if (count == 0) {
-	
-//		var filename = "screenshot_" + string(current_time) + ".png";
-//		screen_save(filename);
-//		audio_play_sound(snd_screenshot, 0, false);
-	
-//		var sr = instance_create_layer(x, y, "Instances", obj_screenshot);
-	
-//		sr.filename = filename;
-	
-//	}
-	
-//}
-
 //user controls
 var c = instance_number(obj_statsPlate);
 if (global.hud.bigMap) c++;
@@ -118,24 +99,32 @@ if (!paused) {
 	}
 
 	//stage progress
-	if (!hub and !scripted) {
+	if (checkProgressDelay > 0) {
+		
+		checkProgressDelay--;
+		
+	} else {
 	
-			var enemies = instance_number(obj_enemy);
-
-			if (!createdArrows and enemies < 16) {
-
-				createdArrows = true;
+		if (!hub and !scripted) {
 	
-				scr_obj_createEnemyArrows();
+				var enemies = instance_number(obj_enemy);
+
+				if (!createdArrows and enemies < 16) {
+
+					createdArrows = true;
+
+					scr_obj_createEnemyArrows();
 	
-			}
+				}
 
-			if (enemies == 0 and stageInProgress) {
+				if (enemies == 0 and stageInProgress) {
 
-				scr_stages_completeStage();
+					scr_stages_completeStage();
 
-			}
+				}
 
+		}
+	
 	}
 	
 	if (scripted and is_callable(scriptFunc)) scriptFunc();

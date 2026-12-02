@@ -6,3 +6,5 @@ blockedByEnv = false;
 target = noone;
 
 spd = 8;
+
+charName = "";

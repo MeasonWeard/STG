@@ -44,6 +44,7 @@ baseStats.chemRes = 4;
 baseStats.radRes = 4;
 baseStats.spd += 1.5;
 baseStats.da += 15;
+baseStats.oa += 5;
 
 levelUpFunc = function() {
 
@@ -67,6 +68,7 @@ levelUpFunc = function() {
 	
 	baseStats.oa ++;
 	baseStats.da ++;
+	
 	if (level mod 2 == 0) baseStats.da ++;
 	
 }

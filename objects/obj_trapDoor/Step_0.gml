@@ -35,6 +35,7 @@ if (state == "opening") {
 			
 			var char = scr_char_spawnChar(obj, xx, yy);
 			char.alert = true;
+			char.dropOnDestroy = false;
 		
 		}
 		

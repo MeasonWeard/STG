@@ -30,3 +30,6 @@ dropOnDestroy = true;
 destroyWhenStageOver = false;
 
 spawnChance = 100;
+
+projCanHit = true;
+meleeCanHit = true;

@@ -80,3 +80,28 @@ function scr_names_mutantBossPhase1(level) {
 	return fullName;
 	
 }
+
+function scr_names_mutantBossPhase2(name1, name2) {
+	
+	var words = string_split(name1, " ", true);
+	var lastWord1 = array_length(words) > 0 ? words[array_length(words) - 1] : "";
+	
+	words = string_split(name2, " ", true);
+	var lastWord2 = array_length(words) > 0 ? words[array_length(words) - 1] : "";
+	
+	var fullName = lastWord1 + "-" + lastWord2; 
+	
+	return fullName;
+	
+}
+
+function scr_names_mutantBossPhase3(name1, name2) {
+	
+	var words = string_split(name2, "-", true);
+	var lastWord = array_length(words) > 0 ? words[array_length(words) - 1] : "";
+	
+	var fullName = name1 + "-" + lastWord; 
+	
+	return fullName;
+	
+}

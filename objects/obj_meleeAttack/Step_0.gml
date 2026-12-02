@@ -171,6 +171,8 @@ if (instance_exists(source)) {
 					var dest = nearby[i];
 	
 					if (!instance_exists(dest)) continue;
+					
+					if (!dest.meleeCanHit) continue;
 
 					if (
 						bbox_right > dest.colLeft and

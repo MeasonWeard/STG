@@ -3,6 +3,14 @@ event_inherited();
 
 if (enemySetup) {
 
+	if (boss) {
+	
+		global.stageController.scripted = true;
+		
+		scr_char_createArrow(self, c_red);
+	
+	}
+
 	enemySetup = false;
 
 	xstart = x;

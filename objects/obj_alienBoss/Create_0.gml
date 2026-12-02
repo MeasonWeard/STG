@@ -64,7 +64,12 @@ levelUpFunc = function() {
 	if (level mod 2 == 0) {
 	
 		baseStats.projRes += 1;
-		baseStats.meleeRes += 1;
+	
+	}
+	
+	if (level mod 3 == 0) {
+	
+		baseStats.meleeRes ++;
 	
 	}
 	

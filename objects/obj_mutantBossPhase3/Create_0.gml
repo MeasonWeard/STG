@@ -9,6 +9,8 @@ charName = "Him";
 tags = ["bio", "boss"];
 bloodCol = c_red;
 
+boss = true;
+
 bulletHitFunc = scr_effects_bulletHitFlesh;
 deathFunc = scr_char_fleshExplosion;
 
@@ -56,14 +58,13 @@ baseStats.radRes = 5;
 baseStats.elecRes = 1;
 
 baseStats.projRes += 1;
-baseStats.meleeRes += 1;
 
 baseStats.spd += 1.3;
 
 baseStats.da += 15;
-baseStats.oa += 45;
+baseStats.oa += 35;
 
-baseStats.meleeDamPerc = 20;
+baseStats.meleeDamPerc = 15;
 
 levelUpFunc = function() {
 
@@ -74,7 +75,7 @@ levelUpFunc = function() {
 		
 	}
 	
-	if (level mod 5 == 0) {
+	if (level mod 10 == 0) {
 		
 		baseStats.kinDam += 1;
 		
@@ -83,7 +84,6 @@ levelUpFunc = function() {
 	if (level mod 2 == 0) {
 	
 		baseStats.projRes ++;
-		baseStats.meleeRes ++;
 		
 		baseStats.kinResPerc ++;
 		baseStats.chemResPerc ++;
@@ -97,6 +97,12 @@ levelUpFunc = function() {
 		baseStats.meleeDamPerc += 1;
 		
 		baseStats.energyRegen += 0.15;
+	
+	}
+	
+	if (level mod 3 == 0) {
+	
+		baseStats.meleeRes ++;
 	
 	}
 	

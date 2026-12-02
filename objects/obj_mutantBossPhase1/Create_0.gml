@@ -5,6 +5,8 @@ player = global.player;
 
 charName = scr_names_mutantBossPhase1(level);
 
+scr_char_createArrow(self, c_red);
+
 //boss = true;
 
 name = undefined;
@@ -49,18 +51,17 @@ baseStats.radRes = 5;
 baseStats.elecRes = 1;
 
 baseStats.projRes += 1;
-baseStats.meleeRes += 1;
 
 baseStats.spd += 2.4;
 
 baseStats.da += 25;
-baseStats.oa += 35;
+baseStats.oa += 25;
 
 levelUpFunc = function() {
 
 	if (level >= 2) baseStats.maxHpPerc += 12;
 	
-	if (level mod 5 == 0) {
+	if (level mod 10 == 0) {
 		
 		baseStats.kinDam += 1;
 		
@@ -69,7 +70,6 @@ levelUpFunc = function() {
 	if (level mod 2 == 0) {
 	
 		baseStats.projRes ++;
-		baseStats.meleeRes ++;
 		
 		baseStats.kinResPerc ++;
 		baseStats.chemResPerc ++;
@@ -77,6 +77,12 @@ levelUpFunc = function() {
 		baseStats.radResPerc ++;
 		
 		baseStats.da ++;
+	
+	}
+	
+	if (level mod 3 == 0) {
+	
+		baseStats.meleeRes ++;
 	
 	}
 	

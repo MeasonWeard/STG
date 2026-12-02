@@ -1105,3 +1105,18 @@ function scr_char_standardDrops(char, commonRes, uncommonRes, size = 0) {
 	scr_items_drop(obj_res_fissiles, char.x, char.y, fissilesChance, 1, true, extraFissilesChance, 1);
 	
 }
+
+function scr_char_createArrow(char, col = c_red, source = global.player) {
+
+	if (!instance_exists(char)) return noone;
+
+	//if (source == noone) source = global.player;
+
+	var arr = instance_create_layer(x, y, "Instances", obj_arrow);
+	arr.target = char;
+	arr.source = source;
+	arr.col = col;
+	
+	return arr;
+	
+}

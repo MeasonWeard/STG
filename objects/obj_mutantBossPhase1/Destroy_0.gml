@@ -25,5 +25,6 @@ with (obj_mutantBossPhase1) {
 	
 	worm.target = self;
 	worm.spd = spd + 2.2;
+	worm.charName = other.charName;
 	
 }
