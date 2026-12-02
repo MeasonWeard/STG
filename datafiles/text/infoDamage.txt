@@ -5,6 +5,7 @@ For example, +10 Fire Damage adds 10 Fire damage to an attack.
 
 Damage % increases existing damage of the corresponding type by a percentage. 
 For example, +20% Fire Damage increases 50 Fire damage to 60.
+% bonuses apply to your summons' damage.
 
 Flat Damage is added before percentage bonuses are applied, 
 so Damage % also increases any Flat Damage added to the attack.

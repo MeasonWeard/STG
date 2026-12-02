@@ -340,6 +340,8 @@ function gun_bigMutantPulseGun(level, rarity) : gun_pulseRifle(level, rarity) co
 
 	name = "Four Guns"
 	
+	projSprite = spr_bulletLarge;
+	
 	clipSize = 4;
 	damage.kin = 16;
 	

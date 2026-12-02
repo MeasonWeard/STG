@@ -18,3 +18,5 @@ reducing the total damage of Melee or Projectile attacks respectively.
 
 Resistance can never reduce incoming damage to 0. An attack will always deal at least 1 damage 
 for each elemental damage type it contains.
+
+Resistances also apply to your summons.

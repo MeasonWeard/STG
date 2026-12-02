@@ -67,17 +67,17 @@ function scr_stats_blankCharStats() {
 		chemRes: 0,
 		elecRes: 0,
 		radRes: 0,
+		
+		projRes: 0,
+		meleeRes: 0,
 	
 		//resistance percent increase
 		kinResPerc: 0,
 		fireResPerc: 0,
 		chemResPerc: 0,
 		elecResPerc: 0,
-		radResPerc: 0,
+		radResPerc: 0
 		
-		projRes: 0,
-		meleeRes: 0
-	
 	};
 	
 	return stats;
@@ -848,6 +848,9 @@ function scr_stats_copyResistanceBonuses(source, dest) {
 	dest.chemRes = source.chemRes;
 	dest.elecRes = source.elecRes;
 	dest.radRes = source.radRes;
+	
+	dest.projRes = source.projRes;
+	dest.meleeRes = source.meleeRes;
 	
 }
 

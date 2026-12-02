@@ -15,6 +15,4 @@ if (fungalSetup) {
 	
 	scr_weapons_collectWeapon(self, gun1, true);
 	
-	
-
 }

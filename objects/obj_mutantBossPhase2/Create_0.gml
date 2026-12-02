@@ -44,7 +44,7 @@ meleeRange += 40;
 
 //stats
 
-baseStats.maxHp = 4600;
+baseStats.maxHp = 4400;
 
 baseStats.kinRes = 5;
 baseStats.fireRes = 5;
