@@ -9,5 +9,6 @@ array_push(uniques, scr_genUnique_bigBulletMod);
 array_push(uniques, scr_genUnique_drCurieTie);
 array_push(uniques, scr_genUnique_drKhaliliTie);
 array_push(uniques, scr_genUnique_falloutGun);
+array_push(uniques, scr_genUnique_chazwazza);
 
 scr_loot_dropUniqueFromList(uniques);

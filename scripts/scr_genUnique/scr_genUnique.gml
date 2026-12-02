@@ -9,7 +9,7 @@ function scr_genUnique_funnyHammer(level){
 
 }
 
-//MELEE LIFESTEAL
+//PLANT BOSS
 
 function scr_genUnique_botanistTie(level) {
 
@@ -178,7 +178,7 @@ function scr_genUnique_clippers(level) {
 	
 }
 
-//DR TIES
+//ALIEN BOSS
 
 function scr_genUnique_drKhaliliTie(level) {
 
@@ -327,8 +327,6 @@ function scr_genUnique_bigBulletMod(level) {
 	
 }
 
-//COOL WEAPONS
-
 function scr_genUnique_falloutGun(level) {
 
 	var gun = new gun_shotgun(level, -1);
@@ -385,3 +383,19 @@ function scr_genUnique_falloutGun(level) {
 	return gun;
 	
 }
+
+function scr_genUnique_chazwazza(level) {
+	
+	var dev = new deviceInst(level, -1);
+	var stats = dev.stats;
+	dev.name = "Chazwazza";
+	
+	var meleeDam = level;
+	var da = 5 + ceil(level * 0.8);
+	var oa = 2 + ceil(level * 0.6);
+	
+	return dev;
+	
+}
+
+//MUTANT BOSS

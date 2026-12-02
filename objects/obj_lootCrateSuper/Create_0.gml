@@ -38,7 +38,7 @@ scr_env_addDrop(self, obj_lootOrb, 10, 1);
 spawnChance = 100;
 
 lootMaxRarity = 6;
-lootImproveChance = 60;
+lootImproveChance = 65;
 
 image_speed = 0.25;
 
