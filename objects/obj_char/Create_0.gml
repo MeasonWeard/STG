@@ -3,7 +3,7 @@ event_inherited();
 
 step = 0;
 
-name = "none";
+charName = "none";
 owner = noone;
 spawnTime = current_time;
 spawning = false;

@@ -1,6 +1,6 @@
 event_inherited();
 
-name = "Plant";
+charName = "Plant";
 tags = ["bio","plant"];
 bloodCol = #C3D9B6;
 

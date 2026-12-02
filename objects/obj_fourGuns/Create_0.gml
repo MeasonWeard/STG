@@ -1,6 +1,6 @@
 event_inherited();
 
-name = "Four Guns";
+charName = "Four Guns";
 tags = ["bio","mech"];
 bloodCol = c_red;
 

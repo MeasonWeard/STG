@@ -309,7 +309,7 @@ if (instance_exists(enemy)) {
 	
 	var enemyHp = enemy.hp;
 	var enemyMaxHp = enemy.maxHp;
-	var enemyName = enemy.name;
+	var enemyName = enemy.charName;
 	var enemyLevel = enemy.level;
 	var enemyMaxShield = enemy.maxShield;
 	var enemyShield = enemy.shield;

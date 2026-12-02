@@ -1,6 +1,6 @@
 event_inherited();
 
-name = "Alien";
+charName = "Alien";
 tags = ["bio"];
 bloodCol = c_navy;
 

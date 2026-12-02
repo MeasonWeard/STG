@@ -1,6 +1,6 @@
 event_inherited();
 
-name = "Alien Egg";
+charName = "Alien Egg";
 tags = ["bio"];
 bloodCol = #197B30;
 

@@ -1,6 +1,6 @@
 event_inherited();
 
-name = "Bertha";
+charName = "Bertha";
 tags = ["bio"];
 bloodCol = c_red;
 

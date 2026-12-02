@@ -3,6 +3,8 @@ event_inherited();
 dropOnDestroy = false;
 player = global.player;
 
+charName = "MB1";
+
 //boss = true;
 
 name = undefined;

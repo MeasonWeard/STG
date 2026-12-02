@@ -5,7 +5,7 @@ dropOnDestroy = false;
 image_xscale = 2;
 image_yscale = 2;
 
-name = undefined;
+charName = "MB3";
 tags = ["bio", "boss"];
 bloodCol = c_red;
 

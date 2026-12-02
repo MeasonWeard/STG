@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-name = "Celia";
+charName = "Celia";
 tags = ["bio"];
 
 

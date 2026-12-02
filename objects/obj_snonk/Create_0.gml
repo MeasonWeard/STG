@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-name = "Snonk";
+charName = "Snonk";
 tags = ["bio"];
 baseStats.maxHp = 3200;
 baseStats.spd = 1;

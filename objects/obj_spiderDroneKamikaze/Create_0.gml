@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-name = "Kamikaze Spider Drone";
+charName = "Kamikaze Spider Drone";
 tags = ["mech"];
 bulletHitSounds = global.data.soundProfiles.bulletHitMetalHigh;
 

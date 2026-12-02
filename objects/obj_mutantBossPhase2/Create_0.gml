@@ -22,7 +22,7 @@ with (obj_trapDoorController) {
 	
 }
 
-name = undefined;
+charName = "MB2";
 tags = ["bio", "boss"];
 bloodCol = c_red;
 
