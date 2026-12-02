@@ -119,7 +119,7 @@ if (rush > 0) {
 
 } else {
 
-	rush = 116;
+	rush = 108;
 	baseStats.spd = normalSpeed;
 	
 	if (instance_exists(target)) {
