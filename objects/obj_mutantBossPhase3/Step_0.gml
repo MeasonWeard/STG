@@ -115,9 +115,8 @@ if (rush > 0) {
 
 	if (rush == 0) {
 
-		rushCool = 198 + irandom_range(-12, 12);
-		//scr_char_addStatMod(source, "spd", spd, life, "combatStimSpd");
-		baseStats.spd *= 0.5;
+		rushCool = 192 + irandom_range(-16, 16);
+		baseStats.spd = rushSpeed;
 		setupStats = true;
 		
 	}
@@ -128,8 +127,8 @@ if (rush > 0) {
 
 } else {
 
-	rush = 102;
-	baseStats.spd *= 2;
+	rush = 116;
+	baseStats.spd = normalSpeed;
 	
 	if (instance_exists(target)) {
 		
@@ -142,4 +141,10 @@ if (rush > 0) {
 	
 	setupStats = true;
 
+}
+
+//skill
+if (scr_timeSlicing_isMyTurn("skillCheck", skillCheckIndex)) {
+	warning.radius = skills.skill1.radius;
+	scr_char_castSkillAtDist(self, skills.skill1, 200, true, warning);
 }

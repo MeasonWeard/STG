@@ -34,35 +34,13 @@ if (state == "opening") {
 			var yy = irandom_range(bbox_top, bbox_bottom);
 			
 			var char = scr_char_spawnChar(obj, xx, yy);
-			
-			char.active = true;
+			char.alert = true;
 		
 		}
 		
 		spawnAmount = 0;
 		state = "closing";
 	
-	}
-	
-}
-
-//active
-if (active) {
-	
-	if (spawnTimer > 0) {
-	
-		spawnTimer --;
-	
-	} else {
-		
-		spawnTimer = spawnTime + irandom_range(-15, 15);
-		
-		var enemies = instance_number(obj_enemy) - instance_number(obj_mutantBossPhase2) - instance_number(obj_mutantBossPhase3);
-		
-		var average = (spawnMin + spawnMax) * 0.5;
-		
-		if (enemies < maxEnemies - average) spawn();
-		
 	}
 	
 }

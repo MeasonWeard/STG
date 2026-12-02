@@ -586,8 +586,8 @@ function scr_char_animateLRMirror(alwaysAnimate) {
 
 	sprite_index = sprites.right;
 
-	if (aimX < x) image_xscale = -1;
-	if (aimX > x) image_xscale = 1;
+	if (aimX < x) image_xscale = -abs(image_xscale);
+	if (aimX > x) image_xscale = abs(image_xscale);
 	
 	if (movedThisStep or alwaysAnimate) {
 		image_speed = 1	

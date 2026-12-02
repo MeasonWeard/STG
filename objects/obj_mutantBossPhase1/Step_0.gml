@@ -31,7 +31,7 @@ if (chooseDestTimer > 0) {
 	
 } else {
 
-	chooseDestTimer = 280 + irandom_range(-30, 30);
+	chooseDestTimer = 250 + irandom_range(-30, 30);
 	
 	var tries = 0;
 	var valid = false;

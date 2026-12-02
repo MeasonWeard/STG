@@ -2,6 +2,8 @@ event_inherited();
 
 if (instance_exists(target)) {
 
+	if (spd != target.baseStats.spd) spd = target.baseStats.spd * 1.2 + 0.2;
+
 	var dist = point_distance(x, y, target.x, target.y);
 	
 	scr_obj_moveTowardsPoint(target.x, target.y, spd);

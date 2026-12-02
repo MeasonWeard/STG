@@ -51,7 +51,7 @@ baseStats.spd -= 0.5;
 
 levelUpFunc = function() {
 
-	if (level > 2) baseStats.maxHpPerc += 11;
+	if (level >= 2) baseStats.maxHpPerc += 11;
 	
 	if (level mod 10 == 0) {
 		

@@ -3,22 +3,22 @@ event_inherited();
 dropOnDestroy = false;
 player = global.player;
 
-with (obj_trapDoor) {
+with (obj_trapDoorController) {
 
-	var lvl = global.runController.runLevel;
+	//var lvl = global.runController.runLevel;
 
 	active = true;
 	
-	maxEnemies = min(36, 12 + floor(lvl * 0.5));
-	spawnTime = max(90, 300 - lvl * 3);
+	//maxEnemies = min(36, 12 + floor(lvl * 0.5));
+	//spawnTime = max(90, 300 - lvl * 3);
 	
-	spawnTimer = irandom_range(0, spawnTime);
+	//spawnTimer = irandom_range(0, spawnTime);
 	
-	spawnMin = 2 + min(4, floor(lvl * 0.1));
-	spawnMax = 4 + min(4, floor((lvl + 5) * 0.1));
+	//spawnMin = 2 + min(4, floor(lvl * 0.1));
+	//spawnMax = 4 + min(4, floor((lvl + 5) * 0.1));
 	
-	celiaChance = min(35, 15 + lvl * 0.5);
-	fourGunsChance = min(25, 5 + lvl * 0.5);
+	//celiaChance = min(35, 15 + lvl * 0.5);
+	//fourGunsChance = min(25, 5 + lvl * 0.5);
 	
 }
 
@@ -49,7 +49,9 @@ targetMinDist = 120;
 targetMaxDist = 240;
 targetReaquireDist = 320;
 
-gunDist = 80;
+gunDist = 70;
+
+meleeRange += 40;
 
 //stats
 
@@ -71,7 +73,7 @@ baseStats.oa += 40;
 
 levelUpFunc = function() {
 
-	if (level > 2) baseStats.maxHpPerc += 12;
+	if (level >= 2) baseStats.maxHpPerc += 12;
 	
 	if (level mod 5 == 0) {
 		
@@ -110,6 +112,18 @@ levelUpFunc = function() {
 	
 	}
 	
+	if (level <= 50) {
+		
+		baseStats.meleeAttackSpeed += 0.45;
+		baseStats.meleeRechargeSpeed += 0.15;
+		
+	} else {
+		
+		baseStats.meleeAttackSpeed += 0.22;
+		baseStats.meleeRechargeSpeed += 0.1;
+		
+	}
+	
 	baseStats.kinDamPerc += 12;
 
 	baseStats.oa += 2;
@@ -127,5 +141,9 @@ chooseDestTimer = 60;
 destX = x;
 destY = y;
 
-rushCool = 300 + irandom_range(-30, 30);
+rushCool = 198 + irandom_range(-12, 12);
 rush = 0;
+
+setupRushSpeeds = true;
+normalSpeed = baseStats.spd;
+rushSpeed = normalSpeed * 2;

@@ -56,7 +56,7 @@ baseStats.oa += 35;
 
 levelUpFunc = function() {
 
-	if (level > 2) baseStats.maxHpPerc += 12;
+	if (level >= 2) baseStats.maxHpPerc += 12;
 	
 	if (level mod 5 == 0) {
 		
@@ -103,27 +103,4 @@ chooseDestTimer = 200;
 destX = x;
 destY = y;
 
-//spawn his brothers
-
-if (instance_number(obj_mutantBossPhase1) == 1) {
-
-	repeat(2) {
-	
-		var point = scr_randomPointInCircle(x, y, 200);
-		
-		var px = point.xx;
-		var py = point.yy;
-	
-		var bro = scr_char_spawnChar(obj_mutantBossPhase1, px, py);
-		
-		scr_movement_updateCollisionHitBox(bro);
-		scr_movement_updateMovementHitBox(bro);
-		
-		point = scr_char_chooseSpawnPoint(bro, x, y, 75, 300);
-		
-		bro.destX = point.xx;
-		bro.destY= point.yy;
-	
-	}
-	
-}
+spawnBros = true;
