@@ -76,10 +76,10 @@ scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 
 //randomise();
-//var dev = scr_genDevices_pen(20, 3);
-//gear.device1 = dev;
-//dev = scr_genDevices_pen(30, 4);
-//gear.device2 = dev;
+var dev = scr_genUnique_keyboard(6);
+gear.device1 = dev;
+dev = scr_genUnique_keyboard(13);
+gear.device2 = dev;
 //dev.stats.meleeAttackSpeed = 200;
 
 //var c = scr_genCoats_reflexCoat(12, 3);

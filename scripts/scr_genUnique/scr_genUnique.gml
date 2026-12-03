@@ -291,8 +291,6 @@ function scr_genUnique_drCurieTie(level) {
 	
 }
 
-//WEAPON MODS
-
 function scr_genUnique_bigBulletMod(level) {
 	
 	var dev = new deviceInst(level, -1);
@@ -384,12 +382,61 @@ function scr_genUnique_falloutGun(level) {
 	
 }
 
-function scr_genUnique_chazwazza(level) {
+function scr_genUnique_keyboard(level) {
 	
 	var dev = new deviceInst(level, -1);
 	var stats = dev.stats;
 	
-	dev.name = "Chazwazza";
+	dev.name = "Keyboard";
+	dev.spr = spr_chazwazza;
+	
+	var meleeDamPerc = 3 + level div 2;
+	var meleeRechargeSpeed = 2 + min(level, 50) * 0.2 + max(0, level - 50) * 0.1;
+	
+	var maxHpPerc = 3 + level;
+	var hpRegenPerc = 5 + level div 3 + level div 5;
+	
+	var projRes = 1 + level div 8;
+	var meleeRes = 2 + level div 6;
+	
+	var extraChance = 5 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) meleeDamPerc ++;
+	if (scr_random_chance(extraChance * 0.5)) meleeDamPerc ++;
+	if (scr_random_chance(extraChance * 0.25)) meleeDamPerc ++;
+	
+	if (scr_random_chance(extraChance)) maxHpPerc += 1;
+	if (scr_random_chance(extraChance * 0.5)) maxHpPerc += 2;
+	
+	extraChance = 10 + level * 0.5;
+	
+	if (scr_random_chance(extraChance)) projRes ++;
+	if (scr_random_chance(extraChance * 0.5)) projRes ++;
+	if (scr_random_chance(extraChance * 0.25)) projRes ++;
+	
+	if (scr_random_chance(extraChance)) meleeRes ++;
+	if (scr_random_chance(extraChance * 0.5)) meleeRes ++;
+	if (scr_random_chance(extraChance * 0.25)) meleeRes += 2;
+	
+	stats.meleeDamPerc = meleeDamPerc;
+	stats.meleeRechargeSpeed = meleeRechargeSpeed;
+	stats.maxHpPerc = maxHpPerc;
+	stats.hpRegenPerc = hpRegenPerc;
+	stats.projRes = projRes;
+	stats.meleeRes = meleeRes;
+	
+	return dev;
+	
+}
+
+//MUTANT BOSS
+
+function scr_genUnique_mouse(level) {
+	
+	var dev = new deviceInst(level, -1);
+	var stats = dev.stats;
+	
+	dev.name = "Mouse";
 	dev.spr = spr_chazwazza;
 	
 	var meleeDamPerc = 2 + level;
@@ -428,5 +475,3 @@ function scr_genUnique_chazwazza(level) {
 	return dev;
 	
 }
-
-//MUTANT BOSS
