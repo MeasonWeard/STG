@@ -345,6 +345,142 @@ function scr_genDevices_calculator(level, rarity) {
 	
 }
 
+function scr_genDevices_pen(level, rarity) {
+	
+	var device = new deviceInst(level, rarity);
+	var stats = device.stats;
+	device.spr = spr_pen;
+	
+	var rarityFactor = max(0, rarity - 1);
+	var rarityMod = 1 + rarityFactor * 0.2;
+	
+	var adj = "";
+	var typeStat = undefined;
+	
+	var type = choose("fountain", "ballpoint", "felt");
+
+
+	//base OA
+	var baseHigh = ceil((level + 10));
+	var baseLow = max(1, baseHigh - 5);
+	
+	stats.oa = irandom_range_biased(
+		baseLow * rarityMod,
+		baseHigh * rarityMod,
+		LOOT_BIAS,
+		true
+	);
+	
+	switch (type) {
+		
+		case "fountain":
+			adj = "Fountain";
+			typeStat = "meleeDamPerc";
+			break;
+			
+		case "ballpoint":
+			adj = "Ballpoint";
+			typeStat = "meleeAttackSpeed";
+			break;
+			
+		case "felt":
+			adj = "Felt Tip";
+			typeStat = "meleeRechargeSpeed";
+			break;
+		
+	}
+	
+	//guaranteed
+	var amount = 0;
+
+	if (typeStat == "meleeDamPerc") {
+
+		var low = 1 + rarity + ceil(level * 0.3);
+		var high = low + 5;
+		
+		amount = irandom_range_biased(
+			low,
+			high,
+			LOOT_BIAS,
+			true
+		);
+
+	}
+
+	if (typeStat == "meleeAttackSpeed" or typeStat == "meleeRechargeSpeed") {
+
+		var low = 1 + rarity + floor(level * 0.25);
+		var high = low + 4;
+
+		amount = irandom_range_biased(
+			low,
+			high,
+			LOOT_BIAS,
+			true
+		);
+
+	}
+
+	scr_loot_addStat(device, typeStat, amount);
+
+	//rarity
+	repeat (rarity - 1) {
+		
+		var stat = choose("da", "meleeRes", "hpRegenPerc");
+		amount = 0;
+		
+		if (stat == "da") {
+			
+			var high = max(2, round(baseHigh * 0.4));
+			var low = max(1, high - 5);
+			
+			amount = irandom_range_biased(
+				low,
+				high,
+				LOOT_BIAS,
+				true
+			);
+			
+		}
+		
+		if (stat == "meleeRes") {
+			
+			var high = 2 + floor(level * 0.1 * rarityMod);
+			var low = 1;
+			
+			amount = irandom_range_biased(
+				low,
+				high,
+				LOOT_BIAS,
+				true
+			);
+			
+		}
+		
+		if (stat == "hpRegenPerc") {
+			
+			var high = 3 + floor(level * 0.1 * rarityMod);
+			var low = 2;
+			
+			amount = irandom_range_biased(
+				low,
+				high,
+				LOOT_BIAS,
+				true
+			);
+			
+		}
+		
+		scr_loot_addStat(device, stat, amount);
+		
+	}
+		
+	device.name = adj + " Pen";
+	
+	return device;
+	
+}
+
 function scr_genDevices_thermos(level, rarity) {
 	
 	var device = new deviceInst(level, rarity);

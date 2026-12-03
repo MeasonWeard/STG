@@ -388,29 +388,40 @@ function scr_genUnique_chazwazza(level) {
 	
 	var dev = new deviceInst(level, -1);
 	var stats = dev.stats;
-	dev.name = "Chazwazza";
-	dev.spr = spr_resModFire;
 	
-	var meleeDamPerc = level;
-	var da = 10 + ceil(level * 0.8);
-	var oa = 5 + ceil(level * 0.6);
+	dev.name = "Chazwazza";
+	dev.spr = spr_chazwazza;
+	
+	var meleeDamPerc = 2 + level;
+	var meleeAttackSpeed = 2 + min(level, 50) * 0.2 + max(0, level - 50) * 0.1;
+	
+	var maxHealth = 10 + level * 4;
+	
+	var da = 15 + ceil(level * 1.4);
+	var oa = 10 + ceil(level * 1.2);
 	
 	var extraChance = 5 + level * 0.4;
 	
 	if (scr_random_chance(extraChance)) meleeDamPerc ++;
 	if (scr_random_chance(extraChance * 0.5)) meleeDamPerc ++;
+	if (scr_random_chance(extraChance * 0.25)) meleeDamPerc ++;
+	
+	if (scr_random_chance(extraChance)) maxHealth += 2;
+	if (scr_random_chance(extraChance * 0.5)) maxHealth += 3;
 	
 	extraChance = 10 + level * 0.5;
 	
-	if (scr_random_chance(extraChance)) da += 5;
-	if (scr_random_chance(extraChance * 0.5)) da += 5;
-	if (scr_random_chance(extraChance * 0.25)) da += 5;
+	if (scr_random_chance(extraChance)) da += 1;
+	if (scr_random_chance(extraChance * 0.5)) da += 2;
+	if (scr_random_chance(extraChance * 0.25)) da += 3;
 	
-	if (scr_random_chance(extraChance)) oa += 5;
-	if (scr_random_chance(extraChance * 0.5)) oa += 5;
-	if (scr_random_chance(extraChance * 0.25)) oa += 5;
+	if (scr_random_chance(extraChance)) oa += 1;
+	if (scr_random_chance(extraChance * 0.5)) oa += 2;
+	if (scr_random_chance(extraChance * 0.25)) oa += 3;
 	
 	stats.meleeDamPerc = meleeDamPerc;
+	stats.meleeAttackSpeed = meleeAttackSpeed;
+	stats.maxHp = maxHealth;
 	stats.da = da;
 	stats.oa = oa;
 	

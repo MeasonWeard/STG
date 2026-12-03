@@ -1106,6 +1106,23 @@ function scr_char_standardDrops(char, commonRes, uncommonRes, size = 0) {
 	
 }
 
+function scr_char_dropUnique(list, level) {
+	
+	var lvl = max(1, level);
+	
+	if (!is_array(list)) return undefined;
+	if (array_length(list)) < 1 return undefined;
+	
+	var uniqueChance = min(UNIQUE_DROP_CHANCE_MAX, UNIQUE_DROP_CHANCE_BASE + UNIQUE_DROP_CHANCE_INC * lvl);
+
+	if(!scr_random_chance(uniqueChance)) return undefined;
+
+	var loot = scr_loot_dropUniqueFromList(list);
+	
+	return loot;
+	
+}
+
 function scr_char_createArrow(char, col = c_red, source = global.player) {
 
 	if (!instance_exists(char)) return noone;

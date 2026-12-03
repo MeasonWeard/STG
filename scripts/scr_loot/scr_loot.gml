@@ -221,7 +221,7 @@ function scr_loot_generateGenericLoot(maxLevel, rarity) {
 	if (type == "device") {
 		
 		var func = choose(scr_genDevices_laserPointer, scr_genDevices_watch, scr_genDevices_powerBank,
-		scr_genDevices_calculator, scr_genDevices_thermos);
+		scr_genDevices_calculator, scr_genDevices_pen, scr_genDevices_thermos);
 		loot = func(level, rarity);
 		
 	}
