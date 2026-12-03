@@ -389,14 +389,30 @@ function scr_genUnique_chazwazza(level) {
 	var dev = new deviceInst(level, -1);
 	var stats = dev.stats;
 	dev.name = "Chazwazza";
+	dev.spr = spr_resModFire;
 	
 	var meleeDamPerc = level;
-	var da = 5 + ceil(level * 0.8);
-	var oa = 2 + ceil(level * 0.6);
+	var da = 10 + ceil(level * 0.8);
+	var oa = 5 + ceil(level * 0.6);
+	
+	var extraChance = 5 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) meleeDamPerc ++;
+	if (scr_random_chance(extraChance * 0.5)) meleeDamPerc ++;
+	
+	extraChance = 10 + level * 0.5;
+	
+	if (scr_random_chance(extraChance)) da += 5;
+	if (scr_random_chance(extraChance * 0.5)) da += 5;
+	if (scr_random_chance(extraChance * 0.25)) da += 5;
+	
+	if (scr_random_chance(extraChance)) oa += 5;
+	if (scr_random_chance(extraChance * 0.5)) oa += 5;
+	if (scr_random_chance(extraChance * 0.25)) oa += 5;
 	
 	stats.meleeDamPerc = meleeDamPerc;
 	stats.da = da;
-	stata.oa = oa;
+	stats.oa = oa;
 	
 	return dev;
 	
