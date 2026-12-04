@@ -36,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_lootOrb",
-    "path":"sprites/spr_lootOrb/spr_lootOrb.yy",
+    "name":"spr_lootOrbWithMarker",
+    "path":"sprites/spr_lootOrbWithMarker/spr_lootOrbWithMarker.yy",
   },
   "spriteMaskId":null,
   "visible":true,

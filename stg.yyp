@@ -1012,6 +1012,7 @@
     {"id":{"name":"spr_lootCrate","path":"sprites/spr_lootCrate/spr_lootCrate.yy",},},
     {"id":{"name":"spr_lootCrateBetter","path":"sprites/spr_lootCrateBetter/spr_lootCrateBetter.yy",},},
     {"id":{"name":"spr_lootOrb","path":"sprites/spr_lootOrb/spr_lootOrb.yy",},},
+    {"id":{"name":"spr_lootOrbWithMarker","path":"sprites/spr_lootOrbWithMarker/spr_lootOrbWithMarker.yy",},},
     {"id":{"name":"spr_machine","path":"sprites/spr_machine/spr_machine.yy",},},
     {"id":{"name":"spr_machine2","path":"sprites/spr_machine2/spr_machine2.yy",},},
     {"id":{"name":"spr_magnetron","path":"sprites/spr_magnetron/spr_magnetron.yy",},},
