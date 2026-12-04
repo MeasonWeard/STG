@@ -20,7 +20,6 @@ function scr_statRolls_damagePerc(level, modVal = 1) {
 	
 }
 
-
 function scr_statRolls_resistance(level, modVal = 1) {
 
 	var low = max(1, round(level * 0.6));

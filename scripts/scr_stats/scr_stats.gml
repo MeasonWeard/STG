@@ -76,7 +76,11 @@ function scr_stats_blankCharStats() {
 		fireResPerc: 0,
 		chemResPerc: 0,
 		elecResPerc: 0,
-		radResPerc: 0
+		radResPerc: 0,
+		
+		//summons
+		summonHpPerc: 0,
+		summonDamPerc: 0
 		
 	};
 	
@@ -107,15 +111,6 @@ function scr_stats_calculateStat(flat, perc, roundProduct = false) {
 	if (roundProduct) amount = round(amount);
 
 	return amount;
-
-	//var dec = perc * 0.01;
-	//var add = dec * flat;
-	
-	//var amount = flat + add;
-	
-	//if (roundProduct) amount = round(amount);
-	
-	//return amount;
 	
 }
 
@@ -452,6 +447,9 @@ function scr_stats_getName(statKey) {
 		case "meleeRes": return "Melee Resistance";
 		case "projRes": return "Projectile Resistance";
 		
+		case "summonHpPerc": return "Summons HP %";
+		case "summonDamPerc": return "Summons Damage %";
+		
         default: return "???" + statKey + "???";
 
     }
@@ -571,6 +569,10 @@ function scr_stats_formatCharCore(finalStats) {
 	str = scr_stats_formatStat(str, finalStats, "spd");
 	str = scr_stats_formatStat(str, finalStats, "dashRegen", " p/s");
 	str = scr_stats_formatStat(str, finalStats, "maxDashes");
+	str += "\n";
+	
+	//summons
+	str = scr_stats_formatStat(str, finalStats, "summonHpPerc", "%");
 
 	return str;
 }
@@ -637,6 +639,10 @@ function scr_stats_formatCharOffence(finalStats) {
 	str = scr_stats_formatStat(str, finalStats, "gunFireRate", "%");
 	str = scr_stats_formatStat(str, finalStats, "meleeAttackSpeed", "%");
 	str = scr_stats_formatStat(str, finalStats, "meleeRechargeSpeed", "%");
+	str += "\n";
+	
+	//summons
+	str = scr_stats_formatStat(str, finalStats, "summonDamPerc", "%");
 
 	return str;
 }
@@ -836,6 +842,9 @@ function scr_stats_copyDamageMultipliers(source, dest) {
 	dest.chemDamPerc = source.chemDamPerc;
 	dest.elecDamPerc = source.elecDamPerc;
 	dest.radDamPerc = source.radDamPerc;
+	
+	dest.meleeDamPerc = source.meleeDamPerc;
+	dest.gunDamPerc = source.gunDamPerc;
 	
 }
 

@@ -455,26 +455,6 @@ function scr_skills_applyVolatile(inst, source) {
 	
 }
 	
-function scr_skills_applyCrisper(inst, source) {
-
-	if (!instance_exists(inst)) exit;
-	if (!scr_char_hasTag(inst, "bio")) exit;
-
-	var sk = scr_skills_findCharSkill("crisper", source);
-	
-	if (is_struct(sk)) {
-	
-		var damPerc = sk.damPerc;
-		var hpPerc = sk.hpPerc;
-		
-		inst.baseStats.meleeDamPerc += damPerc;
-		inst.baseStats.gunDamPerc += damPerc;
-		inst.baseStats.maxHpPerc += hpPerc;
-
-	}
-	
-}
-	
 function scr_skills_getRadiationSicknessData(source, needsDecay) {
 	
 	var dat = {
@@ -1580,9 +1560,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//bio bomb
 			scr_skills_applyBioBomb(inst, source, 2);
 			
-			//crisper
-			scr_skills_applyCrisper(inst, source);
-			
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
@@ -1696,9 +1673,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//bioBomb - applies bio
 			scr_skills_applyBioBomb(inst, source, 3);
 			
-			//crisper
-			scr_skills_applyCrisper(inst, source);
-			
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
@@ -1787,9 +1761,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			//bioBomb - applies bio
 			scr_skills_applyBioBomb(inst, source, 4);
-			
-			//crisper
-			scr_skills_applyCrisper(inst, source);
 			
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
@@ -1949,9 +1920,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 				//bio bomb
 				scr_skills_applyBioBomb(inst, source, 1);
-			
-				//crisper
-				scr_skills_applyCrisper(inst, source);
 			
 				//irradiated
 				scr_skills_applyIonizingField(inst, source);
@@ -2255,9 +2223,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//bioBomb - applies bio
 			scr_skills_applyBioBomb(inst, source, 3);
 			
-			//crisper
-			scr_skills_applyCrisper(inst, source);
-			
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
@@ -2340,9 +2305,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			//bioBomb - applies bio
 			scr_skills_applyBioBomb(inst, source, 5);
-			
-			//crisper
-			scr_skills_applyCrisper(inst, source);
 			
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
@@ -3073,22 +3035,29 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		key = "crisper";
 		icon = spr_icon_crisper;
 		maxLevel = 10;
-		damPerc = 8;
-		hpPerc = 8;
+		//damPerc = 8;
+		//hpPerc = 8;
 	
 		description = "Edit your biological summons' genes\nto make them deadlier and crisper.";
 	
-		static formatStatsDescription = function() {
+		//static formatStatsDescription = function() {
 		
-			statsDescription = "Damage: +" + string(damPerc) + "%";
-			statsDescription += "\nHealth: +" + string(hpPerc) + "%";
+		//	//statsDescription = "Damage: +" + string(damPerc) + "%";
+		//	//statsDescription += "\nHealth: +" + string(hpPerc) + "%";
 		
-		}
+		//}
 	
 		static setupFunc = function(source) {
 
-			damPerc = 8 + (level - 1) * 2;
-			hpPerc = 8 + (level - 1) * 2;
+			var damPerc = 6 + (level - 1) * 4;
+			var hpPerc = 6 + (level - 1) * 4;
+			
+			passives = {
+		
+				summonHpPerc: hpPerc,
+				summonDamPerc: damPerc
+		
+			}
 	
 		}
 	

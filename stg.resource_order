@@ -898,6 +898,7 @@
     {"name":"spr_item_slot","order":7,"path":"sprites/spr_item_slot/spr_item_slot.yy",},
     {"name":"spr_junk","order":11,"path":"sprites/spr_junk/spr_junk.yy",},
     {"name":"spr_kamikazeDrone","order":6,"path":"sprites/spr_kamikazeDrone/spr_kamikazeDrone.yy",},
+    {"name":"spr_keyboard","order":1,"path":"sprites/spr_keyboard/spr_keyboard.yy",},
     {"name":"spr_label","order":9,"path":"sprites/spr_label/spr_label.yy",},
     {"name":"spr_laserPointerBright","order":8,"path":"sprites/spr_laserPointerBright/spr_laserPointerBright.yy",},
     {"name":"spr_laserPointerPrecise","order":1,"path":"sprites/spr_laserPointerPrecise/spr_laserPointerPrecise.yy",},

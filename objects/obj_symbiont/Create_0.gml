@@ -9,6 +9,7 @@ symbiontSetup = true;
 
 //lifeStealForSelf = false;
 lifeStealForOwner = true;
+getOwnerMeleeFuncs = true;
 
 bloodCol = #D8EA8A;
 bulletHitFunc = scr_effects_bulletHitFlesh;

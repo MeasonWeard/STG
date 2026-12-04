@@ -63,7 +63,7 @@ if (global.debug) {
 	draw_set_colour(prevCol);
 	
 	draw_set_colour(c_yellow);
-	//draw_text(x, y + 64, string(finalStats.da));
+	draw_text(x, y + 64, string(finalStats.maxHp));
 	
 	
 	if (is_struct(finalStats) and variable_struct_exists(finalStats, "meleeDamPerc")) {

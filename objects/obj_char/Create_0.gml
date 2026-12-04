@@ -52,6 +52,7 @@ getOwnerResMults = true;
 getOwnerOA = false;
 getOwnerDA = false;
 getOwnerBulletFuncs = false;
+getOwnerMeleeFuncs = false;
 getOwnerConstantFuncs = false;
 
 sprites = {

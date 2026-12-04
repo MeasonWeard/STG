@@ -906,5 +906,64 @@ function scr_genTies_radiologist(level, rarity) {
 	return tie;
 	
 }
+
+function scr_genTies_biomancer(level, rarity) {
+
+	var tie = new tieInst(level, rarity);
+	tie.name = "Biomancer's Tie";
+	tie.spr = spr_tieBiology;
+	
+	var stats = tie.stats;
+	
+	var keys = ["maxHp","maxHpPerc","kinDamPerc","chemDamPerc","summonHpPerc","summonDamPerc"];
+	keys = array_concat(keys, keys);
+	
+	var low = 11 * max(0.5, level);
+	var high = 15 * max(0.5, level);
+	stats.maxHp = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	low = 5 * max(0.5, level);
+	high = 9 * max(0.5, level);
+	stats.maxEnergy = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	var baseStat = choose("summonHpPerc", "summonDamPerc");
+	var baseStatAmount = 1 + (rarity - 1) + floor(level * 0.25);
+	
+	scr_loot_addStat(tie, baseStat, baseStatAmount);
+	
+	repeat(rarity) {
+	
+		var key = scr_randomElementRemove(keys);
+		var amount = 0;
+		
+		if (key == "maxHp") {
+			amount = scr_statRolls_maxHp(level);
+		}
+		
+		if (key == "maxHpPerc") {
+			amount = scr_statRolls_maxHpPerc(level);
+		}
+		
+		if (key == "kinDamPerc" or key == "chemDamPerc") {
+			amount = scr_statRolls_damagePerc(level, 0.9);
+		}
+		
+		if (key == "summonDamPerc") {
+			amount = scr_statRolls_damagePerc(level, 0.65);
+		}
+	
+		if (key == "summonHpPerc") {
+			amount = scr_statRolls_maxHpPerc(level, 0.8);
+		}
+		
+
+		if (amount != 0) scr_loot_addStat(tie, key, amount);
+	
+	}
+	
+	return tie;
+	
+}
+
 	
 #endregion

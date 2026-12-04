@@ -388,7 +388,7 @@ function scr_genUnique_keyboard(level) {
 	var stats = dev.stats;
 	
 	dev.name = "Keyboard";
-	dev.spr = spr_chazwazza;
+	dev.spr = spr_keyboard;
 	
 	var meleeDamPerc = 3 + level div 2;
 	var meleeRechargeSpeed = 2 + min(level, 50) * 0.2 + max(0, level - 50) * 0.1;
@@ -437,7 +437,7 @@ function scr_genUnique_mouse(level) {
 	var stats = dev.stats;
 	
 	dev.name = "Mouse";
-	dev.spr = spr_chazwazza;
+	dev.spr = spr_mouse;
 	
 	var meleeDamPerc = 2 + level;
 	var meleeAttackSpeed = 2 + min(level, 50) * 0.2 + max(0, level - 50) * 0.1;

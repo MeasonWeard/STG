@@ -151,10 +151,25 @@ if (setupStats) {
 		if (getOwnerDamMults) scr_stats_copyDamageMultipliers(owner.stats, stats);
 		if (getOwnerResBonuses) scr_stats_copyResistanceBonuses(owner.stats, stats);
 		if (getOwnerResMults) scr_stats_copyResistanceMultipliers(owner.stats, stats);
+		
 		if(getOwnerOA) stats.oa = owner.stats.oa;
 		if(getOwnerDA) stats.da = owner.stats.da;
+		
 		if(getOwnerBulletFuncs) bulletFuncs = owner.bulletFuncs;
+		if(getOwnerMeleeFuncs) meleeFuncs = owner.meleeFuncs;
 		if(getOwnerConstantFuncs) constantFuncs = owner.constantFuncs;
+
+		var hpPerc = owner.stats.summonHpPerc;
+		var damPerc = owner.stats.summonDamPerc;
+		var damMult = 1 + damPerc * 0.01;
+		
+		stats.maxHpPerc += hpPerc;
+
+		stats.kinDamPerc = (100 + stats.kinDamPerc) * damMult - 100;
+		stats.chemDamPerc = (100 + stats.chemDamPerc) * damMult - 100;
+		stats.fireDamPerc = (100 + stats.fireDamPerc) * damMult - 100;
+		stats.elecDamPerc = (100 + stats.elecDamPerc) * damMult - 100;
+		stats.radDamPerc = (100 + stats.radDamPerc) * damMult - 100;
 
 	}
 	
