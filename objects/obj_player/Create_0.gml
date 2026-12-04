@@ -90,7 +90,7 @@ scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 //gear.headgear = hg;
 
 //gear.tie = scr_genTies_biomancer(7, 3);
-//gear.coat = scr_genUnique_botanistCoat(13);
+//gear.coat = scr_genUnique_drGreenCoat(10);
 
 //STATS
 baseStats.maxHp = 300;

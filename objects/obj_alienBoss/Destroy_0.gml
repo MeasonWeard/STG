@@ -12,4 +12,3 @@ array_push(uniques, scr_genUnique_falloutGun);
 array_push(uniques, scr_genUnique_keyboard);
 
 scr_char_dropUnique(uniques, level);
-

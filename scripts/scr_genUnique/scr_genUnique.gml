@@ -475,3 +475,44 @@ function scr_genUnique_mouse(level) {
 	return dev;
 	
 }
+
+function scr_genUnique_drGreenCoat(level) {
+
+	var coat = new coatInst(level, -1);
+	var stats = coat.stats;
+	
+	coat.spr = spr_coatReflex;
+	
+	scr_genCoats_addBasicStats(coat, level, -1);
+	
+	stats.projRes = max(1, stats.projRes - 1);
+	stats.meleeRes = max(1, stats.meleeRes - 1);
+	
+	var hp = 8 + level;
+	var dam = 8 + floor(level * 0.4);
+	
+	var spd = min(1, 0.1 + (level div 5) * 0.06);
+	var energy = 40 + level * 2;
+	var regen = 1 + min(level, 50) * 0.04 + max(0, level - 50) * 0.02;
+	
+	var extraChance = 5 + level * 0.15;
+	
+	if (scr_random_chance(extraChance)) dam ++;
+	if (scr_random_chance(extraChance * 0.5)) dam ++;
+	
+	if (scr_random_chance(extraChance)) hp ++;
+	if (scr_random_chance(extraChance * 0.5)) hp ++;
+	if (scr_random_chance(extraChance * 0.25)) hp ++;
+	
+	if (scr_random_chance(extraChance * 0.8)) regen += 0.1;
+	if (scr_random_chance(extraChance * 0.4)) regen += 0.1;
+	
+	stats.summonHpPerc = hp;
+	stats.summonDamPerc = dam;
+	stats.spd = spd;
+	stats.maxEnergy = energy;
+	stats.energyRegen = regen;
+	
+	return coat;
+	
+}
