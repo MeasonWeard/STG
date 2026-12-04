@@ -151,8 +151,8 @@ createOrb = function() {
 	
 }
 
-minData = 1024;
-maxData = 1280;
+minData = 1600;
+maxData = 1760;
 
 lootChance = 100;
 lootAmount = 4;

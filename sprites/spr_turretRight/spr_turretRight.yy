@@ -26,7 +26,7 @@
   "origin":9,
   "parent":{
     "name":"Pets",
-    "path":"folders/Sprites/Chars/Pets.yy",
+    "path":"folders/Chars/Pets.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

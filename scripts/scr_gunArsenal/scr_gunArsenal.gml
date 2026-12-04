@@ -343,7 +343,7 @@ function gun_bigMutantPulseGun(level, rarity) : gun_pulseRifle(level, rarity) co
 	projSprite = spr_bulletLarge;
 	
 	clipSize = 4;
-	damage.kin = 16;
+	damage.kin = 14;
 	
 }
 
@@ -452,7 +452,7 @@ function gun_blobGun(level, rarity) : gunInst(level, rarity) constructor {
 	
 	projSprite = spr_bullet_blobSpit;
 	lockProjSprite = true;
-	range = 216;
+	range = 228;
 	auto = false;
 	clipSize = 1;
 	fireRate = 1.2;

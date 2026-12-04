@@ -17,7 +17,14 @@ with (obj_mutantBossPhase1) {
 	baseStats.elecRes = 9999;
 	baseStats.radRes = 9999;
 	
+	weapons = [];
+	
+	equippedWeapon = undefined;
+	equippedWeaponStats = undefined;
+	
 	setupStats = true;
+	
+	
 	
 	//make worms
 	

@@ -19,6 +19,7 @@ deathFunc = scr_char_fleshExplosion;
 gun1 = new gun_bigMutantPulseGun(1, 1);
 gun1.range += 60;
 gun1.clipSize += 2;
+gun1.fireRate -= 0.2;
 scr_weapons_collectWeapon(self, gun1, true);
 
 sprites = {
@@ -42,7 +43,7 @@ gunDist = 80;
 
 //stats
 
-baseStats.maxHp = 2200;
+baseStats.maxHp = 2100;
 
 baseStats.kinRes = 5;
 baseStats.fireRes = 5;
@@ -55,7 +56,7 @@ baseStats.projRes += 1;
 baseStats.spd += 2.4;
 
 baseStats.da += 25;
-baseStats.oa += 25;
+baseStats.oa += 16;
 
 levelUpFunc = function() {
 

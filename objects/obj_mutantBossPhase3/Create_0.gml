@@ -171,8 +171,8 @@ warning.useAim = false;
 
 //rewards
 
-minData = 1280;
-maxData = 1536;
+minData = 1920;
+maxData = 2080;
 
 lootChance = 100;
 lootAmount = 5;

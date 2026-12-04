@@ -27,7 +27,7 @@
   "origin":7,
   "parent":{
     "name":"Chars",
-    "path":"folders/Sprites/Chars.yy",
+    "path":"folders/Chars.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

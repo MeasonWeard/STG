@@ -296,7 +296,7 @@ function scr_loot_generateSpecialLoot(maxLevel, rarity) {
 		
 		var func = choose(scr_genDevices_magnetron, scr_genDevices_amplifier, scr_genDevices_catalystCartridge,
 		scr_genDevices_accelerant, scr_genDevices_petRock, scr_genDevices_powerRegulator, scr_genDevices_regenerativeImplant,
-		scr_genDevices_resistanceModule, scr_genDevices_firstAidKit, scr_genDevices_shieldGenerator);
+		scr_genDevices_resistanceModule, scr_genDevices_firstAidKit, scr_genDevices_shieldGenerator, scr_genDevices_collar);
 		loot = func(level, rarity);
 		
 	}

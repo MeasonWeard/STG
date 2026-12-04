@@ -15,7 +15,7 @@ level = 1;
 
 target = noone;
 
-baseStats.spd = 5;
+baseStats.spd = 5.1;
 
 sprites = {
 

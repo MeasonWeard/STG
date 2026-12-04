@@ -15,3 +15,7 @@ progress = 0;
 active = false;
 
 isCurrent = false;
+
+levelupReady = false;
+lurX = x + sprite_width + sprite_get_width(spr_lvlUp) * 0.5 + 2;
+lurY = y - 4;

@@ -724,7 +724,7 @@ function scr_genDevices_shieldGenerator(level, rarity) {
 		}
 		
 		if (key == "energyRegenPerc") {
-			amount = scr_statRolls_regenPerc(level, 0.75);
+			amount = scr_statRolls_regenPerc(level);
 		}
 		
 		if (key == "shieldRegen") {
@@ -786,7 +786,7 @@ function scr_genDevices_firstAidKit(level, rarity) {
 		}
 		
 		if (key == "hpRegenPerc") {
-			amount = scr_statRolls_regenPerc(level, 0.75);
+			amount = scr_statRolls_regenPerc(level);
 		}
 		
 		if (key == "healingPerc") {
@@ -909,7 +909,7 @@ function scr_genDevices_regenerativeImplant(level, rarity) {
 	keys = array_concat(keys, keys);
 	
 	//guaranteed effect
-	stats.hpRegenPerc = scr_statRolls_regenPerc(level, 1.5);
+	stats.hpRegenPerc = scr_statRolls_regenPerc(level, 1.6);
 	
 	//extra stats
 	repeat(rarity - 1) {
@@ -966,7 +966,7 @@ function scr_genDevices_powerRegulator(level, rarity) {
 	keys = array_concat(keys, keys);
 	
 	//guaranteed effect
-	stats.energyRegenPerc = scr_statRolls_regenPerc(level, 1.5);
+	stats.energyRegenPerc = scr_statRolls_regenPerc(level, 1.6);
 	
 	//extra stats
 	repeat(rarity - 1) {
@@ -1256,6 +1256,80 @@ function scr_genDevices_magnetron(level, rarity) {
 		
 		if (key == "oa" or key == "da") {
 			amount = scr_statRolls_combatAbility(level, 0.75);
+		}
+		
+		if (amount != 0) {
+			scr_loot_addStat(device, key, amount);
+		}
+		
+	}
+	
+	return device;
+	
+}
+
+function scr_genDevices_collar(level, rarity) {
+
+	var device = new deviceInst(level, rarity);
+	device.name = "Collar";
+	device.spr = spr_shieldGenerator_1;
+	
+	var stats = device.stats;
+	
+	var keys = ["energyRegenPerc", "energyRegenPerc", "summonHpPerc", "summonDamPerc", "kinDamPerc", "chemDamPerc", "fireDamPerc", "elecDamPerc", "radDamPerc"];
+	keys = array_concat(keys, keys);
+	
+	//guaranteed effect
+	var mainStat = choose("summonHpPerc", "summonDamPerc");
+	
+	var amount = 1 + rarity + floor(level * 0.1);
+	
+	var extraChance = min(90, level + rarity);
+	
+	if (scr_random_chance(extraChance)) amount ++;
+	if (scr_random_chance(extraChance * 0.5)) amount ++;
+	
+	scr_loot_addStat(device, mainStat, amount);
+	
+	extraChance = min(level, 40) * 2 + max(0, level - 40);
+
+	//extra stats
+	repeat(rarity - 1) {
+		
+		var key = scr_randomElement(keys);
+
+		amount = 0;
+		
+		if (key == "kinDamPerc" or key == "chemDamPerc" or key == "fireDamPerc" or key == "elecDamPerc" or key == "radDamPerc") {
+			
+			amount = choose(1, 1, 2);
+			
+			if (scr_random_chance(extraChance)) amount ++;
+			if (scr_random_chance(extraChance * 0.5)) amount ++;
+			if (scr_random_chance(extraChance * 0.25)) amount ++;
+			if (scr_random_chance(extraChance * 0.1)) amount ++;
+			
+			array_push(keys, key);
+			array_push(keys, key);
+				
+		}
+		
+		if (key == "energyRegenPerc") {
+			
+			amount = scr_statRolls_regenPerc(level, 0.75);
+			
+			array_push(keys, key);
+			
+		}
+		
+		if (key == "summonDamPerc" or key == "summonHpPerc") {
+		
+			amount = choose(1, 1, 1, 1, 2);
+			
+			if (scr_random_chance(extraChance * 0.75)) amount ++;
+			if (scr_random_chance(extraChance * 0.33)) amount ++;
+			if (scr_random_chance(extraChance * 0.08)) amount ++;
+		
 		}
 		
 		if (amount != 0) {

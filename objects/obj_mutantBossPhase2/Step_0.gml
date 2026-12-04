@@ -107,7 +107,7 @@ if (rush > 0) {
 
 	if (rush == 0) {
 
-		rushCool = 198 + irandom_range(-12, 12);
+		rushCool = 202 + irandom_range(-12, 12);
 		//scr_char_addStatMod(source, "spd", spd, life, "combatStimSpd");
 		baseStats.spd = rushSpeed;
 		setupStats = true;

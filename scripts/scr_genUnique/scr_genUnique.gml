@@ -439,8 +439,10 @@ function scr_genUnique_mechanistCoat(level) {
 	
 	scr_genCoats_addBasicStats(coat, level, -1);
 	
-	stats.projRes = max(1, stats.projRes - 2);
-	stats.meleeRes = max(1, stats.meleeRes - 2);
+	var reduction = irandom_range(1, 2);
+
+	stats.projRes = max(1, stats.projRes - reduction);
+	stats.meleeRes = max(1, stats.meleeRes - (3 - reduction));
 	
 	var reload = 2 + floor(min(level, 22) * 0.42 + max(0, level - 22) * 0.32);
 	var dam = 9 + floor(level * 0.4);

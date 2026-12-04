@@ -39,5 +39,7 @@ if (setup) {
 		active = false;	
 	}
 	
+	levelupReady = scr_research_hasRequirements(project);
+	
 }
 

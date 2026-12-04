@@ -76,11 +76,10 @@ scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 
 //randomise();
-//var dev = scr_genUnique_keyboard(6);
+//var dev = scr_genDevices_collar(10, 3);
 //gear.device1 = dev;
-//dev = scr_genUnique_mouse(13);
+//dev = scr_genDevices_collar(15, 4);
 //gear.device2 = dev;
-
 
 //var c = scr_genCoats_reflexCoat(12, 3);
 //gear.coat = c;

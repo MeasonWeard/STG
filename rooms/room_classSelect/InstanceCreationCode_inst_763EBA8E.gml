@@ -34,6 +34,8 @@ leftFunc = function() {
 		if (selectedClass == classes.biology) room_goto(room_biology);
 		if (selectedClass == classes.engineering) room_goto(room_engineering);
 		
+		global.selectedClass = class;
+		
 	}
 	
 	

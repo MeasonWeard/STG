@@ -49,3 +49,5 @@ if (active == true) {
 	//}
 	
 }
+
+if (levelupReady) draw_sprite(spr_lvlUp, 0, lurX, lurY);

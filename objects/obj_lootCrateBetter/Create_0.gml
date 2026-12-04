@@ -34,7 +34,7 @@ scr_env_addDrop(self, obj_lootOrb, 65, 1);
 scr_env_addDrop(self, obj_lootOrb, 20, 1);
 scr_env_addDrop(self, obj_lootOrb, 10, 1);
 
-spawnChance = 50;
+spawnChance = 60;
 
 lootMaxRarity = 5;
 lootImproveChance = 55;

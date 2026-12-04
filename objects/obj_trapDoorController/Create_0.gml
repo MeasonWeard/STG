@@ -6,7 +6,7 @@ var lvl = 10;
 if (instance_exists(global.runController)) lvl = global.runController.runLevel;
 
 maxEnemies = min(36, 12 + floor(lvl * 0.5));
-spawnTime = max(90, 300 - lvl * 3);
+spawnTime = max(90, 315 - lvl * 3);
 	
 spawnTimer = irandom_range(0, spawnTime);
 	

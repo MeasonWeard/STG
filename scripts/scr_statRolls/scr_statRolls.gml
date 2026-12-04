@@ -61,8 +61,8 @@ function scr_statRolls_regen(level, modVal = 1) {
 
 function scr_statRolls_regenPerc(level, modVal = 1) {
 
-	var low = max(1, level);
-	var high = low + 8;
+	var low = max(1, round(level * 0.8));
+	var high = low + 5;
 	
 	var amount = irandom_range_biased(low, high, LOOT_BIAS, true);
 	

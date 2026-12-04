@@ -10,7 +10,7 @@ minorLabel = noone;
 
 class1 = playerData.class1;
 
-if (instance_exists(global.player)) instance_destroy(global.player);
+//if (instance_exists(global.player)) instance_destroy(global.player);
 scr_char_removeAllPets();
 
 setup = true;
