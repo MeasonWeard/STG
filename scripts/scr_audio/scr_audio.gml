@@ -161,3 +161,24 @@ function scr_audio_playSoundAt(snd, xx, yy, loops = false) {
 	return s;
 	
 }
+
+function scr_audio_soundScheduleCreate(xx, yy, sounds = [], delay = 12) {
+
+	var sch = instance_create_layer(xx, yy, "Instances", obj_soundSchedule);
+	
+	sch.sounds = sounds;
+	sch.delay = delay;
+	
+	return sch;
+	
+}
+
+function scr_audio_soundScheduleAdd(sch, snd) {
+
+    if (!instance_exists(sch)) exit;
+
+    if (!is_array(snd)) snd = [snd];
+
+    array_push(sch.sounds, snd);
+
+}

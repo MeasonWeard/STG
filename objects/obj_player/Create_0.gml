@@ -70,7 +70,7 @@ var weaponsData = scr_data_loadEquippedWeapons();
 //weaponsData.weapon2 = scr_genGuns_assassinatorAutoShotgun(15, 4);
 //weaponsData.weapon2 = scr_genMelee_electricHammer(10, 3);
 
-//weaponsData.weapon1 = scr_genUnique_falloutGun(50);
+weaponsData.weapon1 = new melee_chain(10, 2);
 
 scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);

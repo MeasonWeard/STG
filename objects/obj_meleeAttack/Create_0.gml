@@ -12,6 +12,7 @@ hitY = y;
 collisionFuncs = [];
 missedChars = [];
 
+hits = 12;
 hitDelay = 0;
 attackFrames = 4;
 tick = 0;
@@ -34,3 +35,7 @@ setRadius = true;
 setLineLength = true;
 lineLength = 0;
 radius = 0;
+
+scheduleHitSounds = false;
+scheduleHitSoundsDelay = 4;
+soundSchedule = noone;

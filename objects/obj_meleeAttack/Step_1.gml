@@ -1,6 +1,3 @@
-image_xscale = size;
-image_yscale = size;
-
 if (damageInRadius and setRadius) {
 
 	setRadius = false;

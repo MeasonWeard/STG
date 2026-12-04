@@ -10,6 +10,8 @@ function meleeInst(level, rarity) : weaponInst(level, rarity) constructor {
 	spr = spr_cleaver;
 	description = undefined;
 	col = c_white;
+	scheduleHitSounds = false;
+	scheduleHitSoundsDelay = 16;
 		
 	//combat
 	attackRate = 2.8;
@@ -19,6 +21,7 @@ function meleeInst(level, rarity) : weaponInst(level, rarity) constructor {
 	stopOnHit = false;
 	range = 0;
 	size = 1;
+	maxHits = 12;
 		
 	damage.kin = 35;
 	baseDamage = 35;
@@ -78,7 +81,10 @@ function scr_melee_attack(char) {
 	att.lifeSteal = lifeSteal;
 	att.size = melee.size;
 	att.col = melee.col;
-	
+	att.hits = melee.maxHits;
+	att.scheduleHitSounds = melee.scheduleHitSounds;
+	att.scheduleHitSoundsDelay = melee.scheduleHitSoundsDelay;
+
 	att.collisionFuncs = char.meleeFuncs;
 	
 	att.sprite_index = melee.attackSprites[melee.attackSpriteIndex];
@@ -196,9 +202,11 @@ function scr_melee_formatDescription(melee) {
 	var rechargeTime = string_trimDecimals(melee.rechargeTime, 2);
 	var killThreshold = melee.killThreshold;
 	var size = melee.size;
+	var maxHits = melee.maxHits;
 
 	txt += "\n\nAttack Rate: " + string(attackRate) + " p/s";
 	txt += "\nCharges: " + string(charges);
+	txt += "\nMax Hits: " + string(maxHits);
 	txt += "\nRecharge Time: " + string(rechargeTime) + " seconds";
 	txt += "\nKill Threshold: " + string(killThreshold) + "% max health";
 	

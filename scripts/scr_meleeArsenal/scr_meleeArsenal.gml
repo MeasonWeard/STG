@@ -5,22 +5,58 @@ function melee_cleaver(level, rarity) : meleeInst(level, rarity) constructor {
 	
 	attackRate = 2.4;
 	rechargeTime = 1.4;
-	//appearance
+	
+	maxHits = 10;
+	
+	////appearance
 	//name = "Cleaver";
 	//swingSounds = global.data.soundProfiles.cleaverSwing;
 	//hitSounds = global.data.soundProfiles.cleaverHit;
 	//attackSprites = [spr_slashUp, spr_slashDown];
-	//spr = spr_melee;
+	//spr = spr_cleaver;
 	//description = undefined;
+	//col = c_white;
 		
 	////combat
 	//attackRate = 2.8;
 	//maxCharges = 6;
 	//rechargeTime = 1.75;
+	//hitDelay = 0;
+	//stopOnHit = false;
+	//range = 0;
+	//size = 1;
 		
 	//damage.kin = 35;
+	//baseDamage = 35;
 		
 	//killThreshold = 10;
+	//damageInRadius = false;
+	//damageInLine = false;
+
+}
+
+function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
+
+	name = "Chain";
+	
+	attackSprites = [spr_spinRight, spr_spinLeft];
+	
+	swingSounds = global.data.soundProfiles.swish;
+	hitSounds = global.data.soundProfiles.chainHit;
+	
+	scheduleHitSounds = true;
+	
+	damage.kin = 32;
+	baseDamage = 32;
+	
+	maxCharges = 4;
+	
+	attackRate = 1.8;
+	rechargeTime = 1.4;
+	
+	range = -16;
+	
+	maxHits = 8;
 
 }
 
@@ -57,6 +93,8 @@ function melee_prod(level, rarity) : meleeInst(level, rarity) constructor {
 	baseDamage = 15;
 	damageInLine = true;
 	
+	maxHits = 8;
+	
 	spr = spr_prod;
 	attackSprites = [spr_prodAttack];
 	swingSounds = global.data.soundProfiles.prod;
@@ -80,6 +118,8 @@ function melee_shieldAndBaton(level, rarity) : meleeInst(level, rarity) construc
 	baseDamage = 20;
 	
 	hitDelay = 6;
+	
+	maxHits = 6;
 	
 	spr = spr_shieldAndBaton;
 	attackSprites = [spr_slashUp, spr_slashDown];

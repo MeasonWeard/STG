@@ -14,7 +14,7 @@ if (instance_exists(source)) {
 
 		move = !stopOnHit;
 
-		if (tick < attackFrames) {
+		if (hits > 0 and tick < attackFrames) {
 	
 			var lineStartX;
 			var lineStartY;
@@ -38,7 +38,7 @@ if (instance_exists(source)) {
 			var len = array_length(nearby);
 			var doCollisionFuncs = false;
 
-			for (var i = 0; i < len; i++) {
+			for (var i = 0; i < len and hits > 0; i++) {
 
 				var char = nearby[i];
 	
@@ -106,11 +106,17 @@ if (instance_exists(source)) {
 						
 						if (hitOutcome != 0) {
 							
+							hits --;
+							
 							doCollisionFuncs = true;
+							var sounds = [];
+							
 						
 							if (char.shield > 0) {
+								
 								var snd = scr_audio_randomSoundFromProfile(shieldSounds);
-								if (snd != undefined) audio_play_sound_at(snd, x, y, 0, MIN_FALLOFF, MAX_FALLOFF, FALLOFF_FACTOR, false, 0);
+								if (snd != undefined) array_push(sounds, snd);
+								
 							}
 						
 							var dealt = scr_char_damage(char, damage, damageTypes.melee, false, hitOutcome);
@@ -129,7 +135,26 @@ if (instance_exists(source)) {
 							if (char.hp <= threshHp) char.hp = 0;
 				
 							var snd = scr_audio_randomSoundFromProfile(hitSounds);
-							if (snd != undefined) audio_play_sound_at(snd, x, y, 0, MIN_FALLOFF, MAX_FALLOFF, FALLOFF_FACTOR, false, 0);
+							if (snd != undefined) array_push(sounds, snd);
+					
+							var slen = array_length(sounds);
+					
+							if (slen > 0) {
+									
+									if (scheduleHitSounds) {
+
+										if (!instance_exists(soundSchedule)) soundSchedule = scr_audio_soundScheduleCreate(x, y, [], scheduleHitSoundsDelay);
+										scr_audio_soundScheduleAdd(soundSchedule, sounds);
+					
+									} else {
+										
+										for (var s = 0; s < slen; s++) {
+											audio_play_sound_at(sounds[s], x, y, 0, MIN_FALLOFF, MAX_FALLOFF, FALLOFF_FACTOR, false, 0);
+										}
+										
+									}
+
+							}
 					
 							array_push(char.meleeHitList, self);
 					
@@ -161,12 +186,12 @@ if (instance_exists(source)) {
 			}
 		
 			//destructibles
-			if (damageDestructibles) {
+			if (damageDestructibles and hits > 0) {
 		
 				nearby = scr_hash_getNearby(global.stageController.destHash, x, y);
 				len = array_length(nearby);
 
-				for (var i = 0; i < len; i++) {
+				for (var i = 0; i < len and hits > 0; i++) {
 
 					var dest = nearby[i];
 	
@@ -183,10 +208,29 @@ if (instance_exists(source)) {
 			
 						if (!scr_melee_alreadyHit(dest, self)) {
 					
+							hits --;
+					
 							scr_env_damage(dest, damage, damageTypes.melee, false);
 					
 							var snd = scr_audio_randomSoundFromProfile(hitSounds);
-							if (snd != undefined) audio_play_sound_at(snd, x, y, 0, MIN_FALLOFF, MAX_FALLOFF, FALLOFF_FACTOR, false, 0);
+							
+							if (snd != undefined) {
+
+							    if (scheduleHitSounds) {
+
+							        if (!instance_exists(soundSchedule)) {
+							            soundSchedule = scr_audio_soundScheduleCreate(x, y, [], scheduleHitSoundsDelay);
+							        }
+
+							        scr_audio_soundScheduleAdd(soundSchedule, snd);
+
+							    } else {
+
+							        audio_play_sound_at(snd, x, y, 0, MIN_FALLOFF, MAX_FALLOFF, FALLOFF_FACTOR, false, 0);
+
+							    }
+
+							}
 
 							array_push(dest.meleeHitList, self);
 					
