@@ -429,6 +429,48 @@ function scr_genUnique_keyboard(level) {
 	
 }
 
+function scr_genUnique_mechanistCoat(level) {
+
+	var coat = new coatInst(level, -1);
+	var stats = coat.stats;
+	coat.name = "Mechanist's Coat";
+	
+	coat.spr = spr_coatBattery;
+	
+	scr_genCoats_addBasicStats(coat, level, -1);
+	
+	stats.projRes = max(1, stats.projRes - 2);
+	stats.meleeRes = max(1, stats.meleeRes - 2);
+	
+	var reload = 2 + floor(min(level, 22) * 0.42 + max(0, level - 22) * 0.32);
+	var dam = 9 + floor(level * 0.4);
+	
+	var spd = min(1, 0.1 + (level div 5) * 0.06);
+	var energy = 50 + level * 2;
+	var regen = 0.08 + min(level, 30) * 0.005 + max(0, level - 30) * 0.0025;
+	
+	var extraChance = 5 + level * 0.15;
+	
+	if (scr_random_chance(extraChance)) dam ++;
+	if (scr_random_chance(extraChance * 0.5)) dam ++;
+	if (scr_random_chance(extraChance * 0.25)) dam ++;
+	
+	if (scr_random_chance(extraChance)) reload ++;
+	if (scr_random_chance(extraChance * 0.5)) reload ++;
+	
+	if (scr_random_chance(extraChance * 0.8)) regen += 0.025;
+	if (scr_random_chance(extraChance * 0.4)) regen += 0.025;
+	
+	stats.reloadSpeed = reload;
+	stats.summonDamPerc = dam;
+	stats.spd = spd;
+	stats.maxEnergy = energy;
+	stats.energyPackRegen = regen;
+	
+	return coat;
+	
+}
+
 //MUTANT BOSS
 
 function scr_genUnique_mouse(level) {
@@ -480,6 +522,7 @@ function scr_genUnique_drGreenCoat(level) {
 
 	var coat = new coatInst(level, -1);
 	var stats = coat.stats;
+	coat.name = "Dr. Green's Coat";
 	
 	coat.spr = spr_coatReflex;
 	

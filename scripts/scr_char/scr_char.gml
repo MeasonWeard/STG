@@ -353,7 +353,7 @@ function scr_char_getNearest(xx, yy, needsLos = false) {
 	
 }
 
-function scr_char_getNearestToSource(source, needsLos = false, opposingFaction = true,) {
+function scr_char_getNearestToSource(source, needsLos = false, opposingFaction = true) {
 
 	if (!instance_exists(source)) return noone;
 
@@ -376,6 +376,8 @@ function scr_char_getNearestToSource(source, needsLos = false, opposingFaction =
 			if (!instance_exists(char)) continue;
 			
 			if (opposingFaction and char.faction == source.faction) continue;
+			
+			if (source.pet and char.petsIgnore) continue;
 			
 			if (needsLos) {
 				if (!scr_physics_hasLineOfSight(xx, yy, char.x, char.y)) continue;	

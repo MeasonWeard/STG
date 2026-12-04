@@ -177,4 +177,4 @@ maxData = 1536;
 lootChance = 100;
 lootAmount = 5;
 lootMaxRarity = 6;
-lootImproveChance = 47;
+lootImproveChance = 52;

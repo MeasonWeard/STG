@@ -10,5 +10,6 @@ array_push(uniques, scr_genUnique_drCurieTie);
 array_push(uniques, scr_genUnique_drKhaliliTie);
 array_push(uniques, scr_genUnique_falloutGun);
 array_push(uniques, scr_genUnique_keyboard);
+array_push(uniques, scr_genUnique_mechanistCoat);
 
 scr_char_dropUnique(uniques, level);

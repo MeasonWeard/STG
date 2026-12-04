@@ -29,11 +29,11 @@ var fissChance = 8 + runLevel;
 var fissVal = scr_random_chance(fissChance * 0.25) ? 5 : 3;
 scr_env_addDrop(self, obj_res_fissiles, fissChance, fissVal);
 
-scr_env_addDrop(self, obj_lootOrb, 100, 3);
+scr_env_addDrop(self, obj_lootOrb, 100, 4);
 scr_env_addDrop(self, obj_lootOrb, 80, 2);
+scr_env_addDrop(self, obj_lootOrb, 60, 2);
 scr_env_addDrop(self, obj_lootOrb, 40, 1);
 scr_env_addDrop(self, obj_lootOrb, 20, 1);
-scr_env_addDrop(self, obj_lootOrb, 10, 1);
 
 spawnChance = 100;
 

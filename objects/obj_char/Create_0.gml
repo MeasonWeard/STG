@@ -41,6 +41,7 @@ shieldRegenDelay = 240;
 hurtTick = 0;
 
 pet = false;
+petsIgnore = false;
 life = undefined;
 lifeStealForSelf = true;
 lifeStealForOwner = false;

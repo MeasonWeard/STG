@@ -880,33 +880,38 @@ function scr_stats_orderStatKeys(keysArray) {
 	static order = [
 
 		"maxHp",
+		"maxHpPerc",
 		"maxShield",
-		"hpRegen",
-		"shieldRegen",
-		"shieldRegenDelay",
+		"maxShieldPerc",
 		"maxEnergy",
+		"maxEnergyPerc",
+		
+		"projRes",
+		"meleeRes",
+		
+		"hpRegen",
+		"hpRegenPerc",
+		"healingPerc",
+		
+		"shieldRegen",
+		"shieldRegenPerc",
+		"shieldRegenDelay",
+		
 		"energyRegen",
+		"energyRegenPerc",
 
 		"maxStimPacks",
 		"maxEnergyPacks",
 		"stimPackRegen",
 		"energyPackRegen",
-
-		"oa",
-		"da",
-
+		
 		"spd",
 		"dashRegen",
 		"maxDashes",
-
-		"maxHpPerc",
-		"maxShieldPerc",
-		"hpRegenPerc",
-		"shieldRegenPerc",
-		"maxEnergyPerc",
-		"energyRegenPerc",
-		"healingPerc",
 		
+		"oa",
+		"da",
+
 		"rangedLifeSteal",
 		"meleeLifeSteal",
 
@@ -935,7 +940,10 @@ function scr_stats_orderStatKeys(keysArray) {
 		"fireResPerc",
 		"chemResPerc",
 		"elecResPerc",
-		"radResPerc"
+		"radResPerc",
+		
+		"summonHpPerc",
+		"summonDamPerc"
 
 	];
 

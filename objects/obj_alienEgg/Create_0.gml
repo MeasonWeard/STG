@@ -9,8 +9,7 @@ deathFunc = scr_char_fleshExplosion;
 
 deathSounds = [snd_hatch];
 
-//gun1 = new gun_alienSpit(1, 1);
-//scr_weapons_collectWeapon(self, gun1, true);
+petsIgnore = true;
 
 sprites = {
 
