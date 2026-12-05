@@ -8,7 +8,7 @@ function scr_genGuns_applyGenericDamage(gun, level, rarity, damTypes) {
 	var baseDamage = gun.baseDamage;
 	var damageRange = scr_weapons_calculateBonusDamage(baseDamage, level);
 	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
-	var baseDamType = scr_weapons_getHighestDamageType(gun);
+	var baseDamType = scr_weapons_getHighestDamageType(gun).key;
 
 	if (level == 1) {
 		bonusDamage = choose(0, bonusDamage);
