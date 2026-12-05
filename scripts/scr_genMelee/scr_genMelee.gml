@@ -8,7 +8,7 @@ function scr_genMelee_applyGenericDamage(melee, level, rarity, damTypes) {
 	var baseDamage = melee.baseDamage;
 	var damageRange = scr_weapons_calculateBonusDamage(baseDamage, level);
 	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
-	var baseDamType = scr_weapons_getHighestDamageType(melee);
+	var baseDamType = scr_weapons_getHighestDamageType(melee).key;
 
 	if (level == 1) {
 		bonusDamage = choose(0, bonusDamage);
@@ -21,7 +21,7 @@ function scr_genMelee_applyGenericDamage(melee, level, rarity, damTypes) {
 	}
 
 	scr_weapons_addDamageToTypesSpread(melee, bonusDamage, [baseDamType, newDamType]);
-	
+
 	return melee;
 	
 }
