@@ -37,5 +37,5 @@ lineLength = 0;
 radius = 0;
 
 scheduleHitSounds = false;
-scheduleHitSoundsDelay = 4;
+scheduleHitSoundsDelay = 16;
 soundSchedule = noone;

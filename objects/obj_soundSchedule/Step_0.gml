@@ -3,7 +3,7 @@ if (soundIndex >= array_length(sounds)) {
 	exit;
 }
 
-if (tick > delay) {
+if (tick > 0) {
 	
 	tick --;
 	

@@ -12,7 +12,7 @@ function meleeInst(level, rarity) : weaponInst(level, rarity) constructor {
 	col = c_white;
 	scheduleHitSounds = false;
 	scheduleHitSoundsDelay = 16;
-		
+	
 	//combat
 	attackRate = 2.8;
 	maxCharges = 6;

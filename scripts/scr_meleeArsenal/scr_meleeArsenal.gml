@@ -6,7 +6,7 @@ function melee_cleaver(level, rarity) : meleeInst(level, rarity) constructor {
 	attackRate = 2.4;
 	rechargeTime = 1.4;
 	
-	maxHits = 10;
+	maxHits = 6;
 	
 	////appearance
 	//name = "Cleaver";
@@ -48,7 +48,8 @@ function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
 	damageInRadius = true;
 	
 	scheduleHitSounds = true;
-	
+	scheduleHitSoundsDelay = 2;
+
 	damage.kin = 32;
 	baseDamage = 32;
 	
@@ -59,7 +60,7 @@ function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
 	
 	range = -16;
 	
-	maxHits = 6;
+	maxHits = 5;
 	
 	killThreshold = 9;
 
@@ -86,6 +87,7 @@ function melee_hammer(level, rarity) : meleeInst(level, rarity) constructor {
 	rechargeTime = 2;
 	killThreshold = 20;
 	damageInRadius = true;
+	maxHits = 8;
 	
 }
 
@@ -98,7 +100,7 @@ function melee_prod(level, rarity) : meleeInst(level, rarity) constructor {
 	baseDamage = 15;
 	damageInLine = true;
 	
-	maxHits = 8;
+	maxHits = 6;
 	
 	spr = spr_prod;
 	attackSprites = [spr_prodAttack];
@@ -124,7 +126,7 @@ function melee_shieldAndBaton(level, rarity) : meleeInst(level, rarity) construc
 	
 	hitDelay = 6;
 	
-	maxHits = 6;
+	maxHits = 5;
 	
 	spr = spr_shieldAndBaton;
 	attackSprites = [spr_slashUp, spr_slashDown];
@@ -137,6 +139,9 @@ function melee_shieldAndBaton(level, rarity) : meleeInst(level, rarity) construc
 	killThreshold = 8;
 	
 	bonusStats.da = 10;
+	
+	scheduleHitSounds = true;
+	scheduleHitSoundsDelay = 3;
 	
 }
 

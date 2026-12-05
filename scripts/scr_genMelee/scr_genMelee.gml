@@ -117,6 +117,12 @@ function scr_genMelee_applyStandardStat(melee, key, level, baseStats) {
 
 		break;
 		
+		case "maxHits":
+
+			amount = 1;
+
+		break;
+		
 		case "rechargeTime":
 
 			amount = -scr_stats_rollSteppedBonus(0.05, baseStats.rechargeTime * 0.5, level);
@@ -255,7 +261,7 @@ function scr_genMelee_cleaver(level, rarity) {
 			"attackRate",
 			"maxCharges",
 			"rechargeTime",
-			"killThreshold"
+			"killThreshold",
 		],
 
 		bonusStats: [
@@ -385,7 +391,7 @@ function scr_genMelee_hammer(level, rarity) {
 			"maxCharges",
 			"rechargeTime",
 			"killThreshold",
-			"killThreshold"
+			"killThreshold",
 		],
 
 		bonusStats: [
@@ -431,7 +437,6 @@ function scr_genMelee_prod(level, rarity) {
 
 		repeat(1) { array_push(damTypes, "kin"); }
 		repeat(3) { array_push(damTypes, "fire"); }
-		//repeat(3) { array_push(damTypes, "chem"); }
 		repeat(4) { array_push(damTypes, "elec"); }
 		repeat(2) { array_push(damTypes, "rad"); }
 		
@@ -446,7 +451,7 @@ function scr_genMelee_prod(level, rarity) {
 			"maxCharges",
 			"maxCharges",
 			"rechargeTime",
-			"killThreshold"
+			"killThreshold",
 		],
 
 		bonusStats: [
@@ -702,7 +707,8 @@ function scr_genMelee_bigCleaver(level, rarity) {
 			"maxCharges",
 			"rechargeTime",
 			"killThreshold",
-			"size"
+			"size",
+			"maxHits"
 		],
 
 		bonusStats: [
@@ -996,7 +1002,8 @@ function scr_genMelee_heavyHammer(level, rarity) {
 			"rechargeTime",
 			"killThreshold",
 			"killThreshold",
-			"size"
+			"size",
+			"maxHits"
 		],
 
 		bonusStats: [
@@ -1344,7 +1351,8 @@ function scr_genMelee_longProd(level, rarity) {
 			"maxCharges",
 			"rechargeTime",
 			"killThreshold",
-			"size"
+			"size",
+			"maxHits"
 		],
 
 		bonusStats: [

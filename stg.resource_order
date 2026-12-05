@@ -35,7 +35,7 @@
     {"name":"Intro","order":13,"path":"folders/Rooms/Stages/Intro.yy",},
     {"name":"Waste Dispoal","order":8,"path":"folders/Rooms/Stages/Waste Dispoal.yy",},
     {"name":"Scripts","order":1,"path":"folders/Scripts.yy",},
-    {"name":"Shaders","order":9,"path":"folders/Shaders.yy",},
+    {"name":"Shaders","order":70,"path":"folders/Sounds/SFX/Shaders.yy",},
     {"name":"Sounds","order":3,"path":"folders/Sounds.yy",},
     {"name":"Bullet Hit Sounds","order":6,"path":"folders/Sounds/Bullet Hit Sounds.yy",},
     {"name":"Char sounds","order":5,"path":"folders/Sounds/Char sounds.yy",},

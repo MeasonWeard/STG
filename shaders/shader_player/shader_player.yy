@@ -4,7 +4,7 @@
   "name":"shader_player",
   "parent":{
     "name":"Shaders",
-    "path":"folders/Shaders.yy",
+    "path":"folders/Sounds/SFX/Shaders.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",
