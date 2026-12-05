@@ -44,6 +44,8 @@ function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
 	swingSounds = global.data.soundProfiles.swish;
 	hitSounds = global.data.soundProfiles.chainHit;
 	
+	damageInRadius = true;
+	
 	scheduleHitSounds = true;
 	
 	damage.kin = 32;
@@ -57,6 +59,8 @@ function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
 	range = -16;
 	
 	maxHits = 8;
+	
+	killThreshold = 9;
 
 }
 

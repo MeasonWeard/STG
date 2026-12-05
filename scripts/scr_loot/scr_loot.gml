@@ -213,7 +213,7 @@ function scr_loot_generateGenericLoot(maxLevel, rarity) {
 	
 	if (type == "melee") {
 		
-		var func = choose(scr_genMelee_cleaver, scr_genMelee_hammer, scr_genMelee_prod, scr_genMelee_shieldAndBaton);
+		var func = choose(scr_genMelee_cleaver, scr_genMelee_hammer, scr_genMelee_prod, scr_genMelee_shieldAndBaton, scr_genMelee_chain);
 		loot = func(level, rarity);
 
 	}

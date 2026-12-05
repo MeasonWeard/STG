@@ -34,7 +34,7 @@ function scr_genMelee_applyGenericBonuses(melee, level, rarity, config, bonusCha
 
 	var baseDamage = scr_weapons_getBaseDamage(melee);
 
-	// Store original values before modifying anything
+	//store original values before modifying anything
 	var baseStats = {
 		attackRate: melee.attackRate,
 		maxCharges: melee.maxCharges,
@@ -125,14 +125,14 @@ function scr_genMelee_applyStandardStat(melee, key, level, baseStats) {
 		
 		case "size":
 
-			amount = scr_stats_rollSteppedBonus(0.05, 2, level);
+			amount = scr_stats_rollSteppedBonus(0.05, 0.75, level);
 
 		break;
 
 		case "killThreshold":
 		
 			var inc = ceil(baseStats.killThreshold * 0.1);
-			amount = scr_stats_rollSteppedBonus(inc, baseStats.killThreshold * 4, level);
+			amount = scr_stats_rollSteppedBonus(inc, baseStats.killThreshold * 2, level);
 
 		break;
 
@@ -145,7 +145,7 @@ function scr_genMelee_applyStandardStat(melee, key, level, baseStats) {
 	//limit stats
 	melee.rechargeTime = max(melee.rechargeTime, baseStats.rechargeTime * 0.25);
 	melee.attackRate = clamp(melee.attackRate, 0.1, 30);
-	melee.killThreshold = max(melee.killThreshold, baseStats.baseDamage * 0.5);
+	melee.killThreshold = min(melee.killThreshold, baseStats.killThreshold * 4);
 	melee.size = clamp(melee.size, 0.1, 4);
 
 }
@@ -201,6 +201,30 @@ function scr_genMelee_applyBonusStat(melee, key, level) {
 	}
 
 }
+
+function scr_genMelee_applyChainSizeBonus(chain, level, rarity) {
+
+	if (level > 4 or rarity > 1) {
+		
+		var factor = 1 + ((level + rarity * 5) * 0.02);
+		var minBonus = 0.1 * factor;
+		var maxBonus = 0.2 * factor;
+	
+		var bonus = random_range_biased(minBonus, maxBonus, LOOT_BIAS);
+	
+		chain.size += bonus;
+		
+	}
+	
+	if (chain.size >= 1.3) chain.maxHits ++;
+	if (chain.size >= 1.6) chain.maxHits ++;
+	if (chain.size >= 1.9) chain.maxHits ++;
+	if (chain.size >= 2.2) chain.maxHits ++;
+	
+	return chain;
+	
+}
+
 #endregion
 
 #region //GENERIC
@@ -263,6 +287,72 @@ function scr_genMelee_cleaver(level, rarity) {
 		rarity,
 		config
 	);
+
+}
+
+function scr_genMelee_chain(level, rarity) {
+
+	var melee = new melee_chain(level, rarity);
+
+	var damTypes = ["kin"];
+
+	if (level > 3) {
+
+		damTypes = [];
+
+		repeat(6) { array_push(damTypes, "kin"); }
+		repeat(2) { array_push(damTypes, "fire"); }
+		repeat(2) { array_push(damTypes, "chem"); }
+		repeat(2) { array_push(damTypes, "elec"); }
+		repeat(2) { array_push(damTypes, "rad"); }
+		
+	}
+	
+	melee = scr_genMelee_applyGenericDamage(melee, level, rarity, damTypes);
+
+	var config = {
+
+		standardStats: [
+			"attackRate",
+			"size",
+			"size",
+			"maxCharges",
+			"rechargeTime",
+			"killThreshold"
+		],
+
+		bonusStats: [
+			"da",
+			"elemantal",
+			"elemental",
+			"lifeSteal"
+		],
+
+		//damTypes: damTypes
+
+	};
+
+	if (rarity > 2) {
+		array_push(config.standardStats, "dam");
+	}
+
+	if (rarity > 3) {
+		array_push(
+			config.standardStats,
+			"dam",
+			"maxCharges",
+			"size"
+		);
+	}
+
+	melee = scr_genMelee_applyGenericBonuses(
+		melee,
+		level,
+		rarity,
+		config
+	);
+	
+	return scr_genMelee_applyChainSizeBonus(melee, level, rarity);
 
 }
 
