@@ -202,7 +202,7 @@ function scr_genMelee_applyBonusStat(melee, key, level) {
 
 }
 
-function scr_genMelee_applyChainSizeBonus(chain, level, rarity) {
+function scr_genMelee_applyChainSizeBonus(chain, level, rarity, modi = 1) {
 
 	if (level > 4 or rarity > 1) {
 		
@@ -212,7 +212,7 @@ function scr_genMelee_applyChainSizeBonus(chain, level, rarity) {
 	
 		var bonus = random_range_biased(minBonus, maxBonus, LOOT_BIAS);
 	
-		chain.size += bonus;
+		chain.size += bonus * modi;
 		
 	}
 	
@@ -300,7 +300,7 @@ function scr_genMelee_chain(level, rarity) {
 
 		damTypes = [];
 
-		repeat(6) { array_push(damTypes, "kin"); }
+		repeat(8) { array_push(damTypes, "kin"); }
 		repeat(2) { array_push(damTypes, "fire"); }
 		repeat(2) { array_push(damTypes, "chem"); }
 		repeat(2) { array_push(damTypes, "elec"); }
@@ -323,7 +323,9 @@ function scr_genMelee_chain(level, rarity) {
 
 		bonusStats: [
 			"da",
-			"elemantal",
+			"da",
+			"oa",
+			"elemental",
 			"elemental",
 			"lifeSteal"
 		],
@@ -794,6 +796,89 @@ function scr_genMelee_toxicCleaver(level, rarity) {
 
 }
 
+
+#endregion
+
+#region//chains
+
+function scr_genMelee_twoChains(level, rarity) {
+
+	var melee = new melee_chain(level, rarity);
+	melee.name = "Two-Chains";
+	melee.spr = spr_twoChains;
+	
+	melee.damage.kin += 4;
+	melee.baseDamage += 4;
+	
+	melee.maxCharges = 2;
+	melee.rechargeTime = melee.rechargeTime * 0.8;
+	melee.attackRate = 4.6;
+	melee.size += 0.2;
+	
+	melee.attackSprites = [spr_spinRight, spr_spinRight, spr_spinLeft, spr_spinLeft];
+
+	var damTypes = ["kin"];
+
+	if (level > 3) {
+
+		damTypes = [];
+
+		repeat(9) { array_push(damTypes, "kin"); }
+		repeat(2) { array_push(damTypes, "fire"); }
+		repeat(2) { array_push(damTypes, "chem"); }
+		repeat(2) { array_push(damTypes, "elec"); }
+		repeat(2) { array_push(damTypes, "rad"); }
+		
+	}
+	
+	melee = scr_genMelee_applyGenericDamage(melee, level, rarity, damTypes);
+
+	var config = {
+
+		standardStats: [
+			"dam",
+			"size",
+			"size",
+			"rechargeTime",
+			"rechargeTime",
+			"killThreshold"
+		],
+
+		bonusStats: [
+			"da",
+			"da",
+			"oa",
+			"elemental",
+			"elemental",
+			"lifeSteal"
+		],
+
+		//damTypes: damTypes
+
+	};
+
+	if (rarity > 2) {
+		array_push(config.standardStats, "dam");
+	}
+
+	if (rarity > 3) {
+		array_push(
+			config.standardStats,
+			"dam",
+			"size"
+		);
+	}
+
+	melee = scr_genMelee_applyGenericBonuses(
+		melee,
+		level,
+		rarity,
+		config
+	);
+	
+	return scr_genMelee_applyChainSizeBonus(melee, level, rarity, 1.2);
+
+}
 
 #endregion
 

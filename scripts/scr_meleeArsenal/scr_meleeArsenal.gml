@@ -38,6 +38,7 @@ function melee_cleaver(level, rarity) : meleeInst(level, rarity) constructor {
 function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
 
 	name = "Chain";
+	spr = spr_chain;
 	
 	attackSprites = [spr_spinRight, spr_spinLeft];
 	
@@ -54,11 +55,11 @@ function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
 	maxCharges = 4;
 	
 	attackRate = 1.8;
-	rechargeTime = 1.4;
+	rechargeTime = 1.5;
 	
 	range = -16;
 	
-	maxHits = 8;
+	maxHits = 6;
 	
 	killThreshold = 9;
 
