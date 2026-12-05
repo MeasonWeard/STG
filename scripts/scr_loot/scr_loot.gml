@@ -288,7 +288,7 @@ function scr_loot_generateSpecialLoot(maxLevel, rarity) {
 		scr_genMelee_heavyHammer, scr_genMelee_littleHammer, scr_genMelee_flamingHammer, scr_genMelee_electricHammer,
 		scr_genMelee_rapidProd, scr_genMelee_longProd, scr_genMelee_radioactiveProd,
 		scr_genMelee_aspisAndBaton, scr_genMelee_towerShieldAndBaton, scr_genMelee_electrifiedBaton,
-		scr_genMelee_twoChains);
+		scr_genMelee_twoChains, scr_genMelee_lightChain);
 		loot = func(level, rarity);
 
 	}

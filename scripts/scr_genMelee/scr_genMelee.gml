@@ -880,6 +880,82 @@ function scr_genMelee_twoChains(level, rarity) {
 
 }
 
+function scr_genMelee_lightChain(level, rarity) {
+
+	var melee = new melee_chain(level, rarity);
+	melee.name = "Light Chain";
+	melee.spr = spr_chain;
+	
+	melee.damage.kin -= 10;
+	melee.baseDamage -= 10;
+	
+	melee.maxCharges = 12;
+	melee.attackRate += 0.8;
+	melee.size += 0.1;
+	
+	melee.attackSprites = [spr_spinRight];
+
+	var damTypes = ["kin"];
+
+	if (level > 3) {
+
+		damTypes = [];
+
+		repeat(9) { array_push(damTypes, "kin"); }
+		repeat(2) { array_push(damTypes, "fire"); }
+		repeat(2) { array_push(damTypes, "chem"); }
+		repeat(2) { array_push(damTypes, "elec"); }
+		repeat(2) { array_push(damTypes, "rad"); }
+		
+	}
+	
+	melee = scr_genMelee_applyGenericDamage(melee, level, rarity, damTypes);
+
+	var config = {
+
+		standardStats: [
+			"dam",
+			"size",
+			"maxCharges",
+			"attackRate",
+		],
+
+		bonusStats: [
+			"da",
+			"da",
+			"oa",
+			"elemental",
+			"elemental",
+			"lifeSteal"
+		],
+
+		//damTypes: damTypes
+
+	};
+
+	if (rarity > 2) {
+		array_push(config.standardStats, "dam");
+	}
+
+	if (rarity > 3) {
+		array_push(
+			config.standardStats,
+			"dam",
+			"size"
+		);
+	}
+
+	melee = scr_genMelee_applyGenericBonuses(
+		melee,
+		level,
+		rarity,
+		config
+	);
+	
+	return scr_genMelee_applyChainSizeBonus(melee, level, rarity, 1.1);
+
+}
+
 #endregion
 
 #region// hammers
