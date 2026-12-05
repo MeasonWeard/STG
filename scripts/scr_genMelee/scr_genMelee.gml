@@ -336,8 +336,6 @@ function scr_genMelee_chain(level, rarity) {
 			"lifeSteal"
 		],
 
-		//damTypes: damTypes
-
 	};
 
 	if (rarity > 2) {

@@ -1,9 +1,10 @@
 global.skillsMainMenuController.class1Button = self;
+
 font = fnt_large;
 active = false;
 
 leftFunc = function() {
-
+	
 	var class = global.gameData.playerData.class1;
 	global.selectedClass = class;
 	

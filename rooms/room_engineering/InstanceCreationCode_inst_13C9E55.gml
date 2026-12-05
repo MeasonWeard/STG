@@ -6,7 +6,9 @@ major = classBonuses.major;
 
 txt = major;
 
-if (global.selectedClass.classNum == 2) {
+var classNum = scr_data_safeStructGet(global.selectedClass, "classNum", 1);
+
+if (classNum == 2) {
 
 	col = c_grey;
 	
