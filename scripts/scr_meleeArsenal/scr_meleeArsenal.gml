@@ -6,7 +6,7 @@ function melee_cleaver(level, rarity) : meleeInst(level, rarity) constructor {
 	attackRate = 2.4;
 	rechargeTime = 1.4;
 	
-	maxHits = 6;
+	maxHits = 5;
 	
 	////appearance
 	//name = "Cleaver";
@@ -60,7 +60,7 @@ function melee_chain(level, rarity) : meleeInst(level, rarity) constructor {
 	
 	range = -16;
 	
-	maxHits = 5;
+	maxHits = 6;
 	
 	killThreshold = 9;
 

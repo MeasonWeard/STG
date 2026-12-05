@@ -365,6 +365,45 @@ function scr_stages_completeStage() {
 		
 	}
 
+	
+
+	//with (obj_door) {
+		
+	//	open = true;
+		
+	//	var arrow = instance_create_layer(x, y, "Instances", obj_arrow);
+	//	arrow.target = self;
+	//	arrow.source = global.player;
+	//	arrow.text = "EXIT";
+	//	arrow.col = c_lime;
+		
+	//}
+		
+	with (obj_destructible) {
+		if (destroyWhenStageOver) instance_destroy();
+	}
+	
+	var crates = instance_number(obj_lootCrateGeneric) + instance_number(obj_lootCrateBetter) + instance_number(obj_lootCrateSuper);
+	
+	if (crates == 0) {
+	
+		scr_stages_openDoors();
+	
+	} else {
+		
+		instance_create_layer(x, y, "Instances", obj_lootCrateDestroyer);
+		
+	}
+	
+	rc.currentCell.cleared = true;
+	
+	if (!variable_struct_exists(pd, "clearedRooms")) pd.clearedRooms = 0;
+	pd.clearedRooms ++;
+	
+}
+
+function scr_stages_openDoors() {
+	
 	with (obj_door) {
 		
 		open = true;
@@ -377,15 +416,4 @@ function scr_stages_completeStage() {
 		
 	}
 		
-	with (obj_destructible) {
-		if (destroyWhenStageOver) instance_destroy();
-	}
-				
-	instance_create_layer(x, y, "Instances", obj_lootCrateDestroyer);
-		
-	rc.currentCell.cleared = true;
-	
-	if (!variable_struct_exists(pd, "clearedRooms")) pd.clearedRooms = 0;
-	pd.clearedRooms ++;
-	
 }
