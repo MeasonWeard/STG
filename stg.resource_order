@@ -452,6 +452,7 @@
     {"name":"stage_wasteArenaAcid2","order":5,"path":"rooms/stage_wasteArenaAcid2/stage_wasteArenaAcid2.yy",},
     {"name":"stage_wasteArenaLava1","order":2,"path":"rooms/stage_wasteArenaLava1/stage_wasteArenaLava1.yy",},
     {"name":"stage_wasteBoss1","order":6,"path":"rooms/stage_wasteBoss1/stage_wasteBoss1.yy",},
+    {"name":"stage_wasteBoss2","order":11,"path":"rooms/stage_wasteBoss2/stage_wasteBoss2.yy",},
     {"name":"stage_wasteHall1","order":3,"path":"rooms/stage_wasteHall1/stage_wasteHall1.yy",},
     {"name":"stage_wasteHall2","order":4,"path":"rooms/stage_wasteHall2/stage_wasteHall2.yy",},
     {"name":"stage_wasteIncinerator1","order":7,"path":"rooms/stage_wasteIncinerator1/stage_wasteIncinerator1.yy",},

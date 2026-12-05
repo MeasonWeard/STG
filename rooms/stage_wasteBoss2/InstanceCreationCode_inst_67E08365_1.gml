@@ -1,0 +1,1 @@
+bosses = [[obj_mutantBossPhase1, 100]];
