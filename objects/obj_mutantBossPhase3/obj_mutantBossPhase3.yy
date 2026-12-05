@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_mutantBossPhase2",
-    "path":"sprites/spr_mutantBossPhase2/spr_mutantBossPhase2.yy",
+    "name":"spr_mutantBossPhase3",
+    "path":"sprites/spr_mutantBossPhase3/spr_mutantBossPhase3.yy",
   },
   "spriteMaskId":null,
   "visible":true,

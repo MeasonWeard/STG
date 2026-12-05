@@ -930,6 +930,7 @@
     {"name":"spr_missing","order":2,"path":"sprites/spr_missing/spr_missing.yy",},
     {"name":"spr_mutantBossPhase1","order":24,"path":"sprites/spr_mutantBossPhase1/spr_mutantBossPhase1.yy",},
     {"name":"spr_mutantBossPhase2","order":25,"path":"sprites/spr_mutantBossPhase2/spr_mutantBossPhase2.yy",},
+    {"name":"spr_mutantBossPhase3","order":28,"path":"sprites/spr_mutantBossPhase3/spr_mutantBossPhase3.yy",},
     {"name":"spr_mutantWorm1","order":27,"path":"sprites/spr_mutantWorm1/spr_mutantWorm1.yy",},
     {"name":"spr_neuralInterface","order":14,"path":"sprites/spr_neuralInterface/spr_neuralInterface.yy",},
     {"name":"spr_newDumpster","order":45,"path":"sprites/spr_newDumpster/spr_newDumpster.yy",},

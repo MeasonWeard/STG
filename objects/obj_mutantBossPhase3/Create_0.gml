@@ -21,12 +21,12 @@ scr_weapons_collectWeapon(self, w1, true);
 
 sprites = {
 
-	up: spr_mutantBossPhase2,
-	down: spr_mutantBossPhase2,
-	left: spr_mutantBossPhase2,
-	right: spr_mutantBossPhase2,
-	death: spr_mutantBossPhase2,
-	spawn: spr_mutantBossPhase2
+	up: spr_mutantBossPhase3,
+	down: spr_mutantBossPhase3,
+	left: spr_mutantBossPhase3,
+	right: spr_mutantBossPhase3,
+	death: spr_mutantBossPhase3,
+	spawn: spr_mutantBossPhase3
 	
 }
 
