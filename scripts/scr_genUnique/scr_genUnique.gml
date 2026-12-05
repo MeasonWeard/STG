@@ -561,3 +561,87 @@ function scr_genUnique_drGreenCoat(level) {
 	return coat;
 	
 }
+
+function scr_genUnique_styroLaser(level) {
+
+	var gun = new gun_blaster(level, -1);
+	gun.name = "Styro Laser";
+	
+	gun.projSprite = spr_bulletLaser;
+	gun.shootSounds = [snd_laser1];
+	
+	gun.clipSize = 8;
+	gun.fireRate = 24;
+	gun.reloadTime = 1.2;
+	
+	gun.minAimOff = 0.2;
+	gun.maxAimOff = 0.2;
+	
+	gun.baseDamage = 12;
+	gun.damage.kin = 0;
+	gun.damage.fire = 6;
+	gun.damage.rad = 4;
+	gun.damage.elec = 2;
+	
+	var baseDamage = gun.baseDamage;
+
+	var damageRange = scr_weapons_calculateBonusDamage(baseDamage, level);
+	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
+	
+	repeat(bonusDamage) {
+	
+		var rand = irandom_range(1, 12);
+		
+		if (rand <= 2) {
+			gun.damage.elec ++;
+		} else if (rand <= 6) {
+			gun.damage.rad ++;	
+		} else {
+			gun.damage.fire ++;	
+		}
+	
+	}
+	
+	var oa = 5 + floor(level * 0.3);
+	var maxEnergy = 8 + floor(min(level, 15) * 0.75 + max(0, level - 15) * 0.5);
+	var energyRegenPerc = 2 + floor(level * 0.25);
+	
+	//woah
+	var extraChance = min(70, 8 + level * 0.7);
+	
+	if (scr_random_chance(extraChance)) gun.clipSize ++;
+	if (scr_random_chance(extraChance * 0.75)) gun.clipSize ++;
+	if (scr_random_chance(extraChance * 0.5)) gun.clipSize ++;
+	if (scr_random_chance(extraChance * 0.25)) gun.clipSize ++;
+	
+	if (scr_random_chance(extraChance)) gun.reloadTime -= 0.075;
+	if (scr_random_chance(extraChance * 0.75)) gun.reloadTime -= 0.07;
+	if (scr_random_chance(extraChance * 0.5)) gun.reloadTime -= 0.065;
+	if (scr_random_chance(extraChance * 0.25)) gun.reloadTime -= 0.06;
+	
+	//yeah
+	
+	extraChance = 6 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) oa ++;
+	if (scr_random_chance(extraChance * 0.6)) oa ++;
+	if (scr_random_chance(extraChance * 0.4)) oa ++;
+	if (scr_random_chance(extraChance * 0.1)) oa ++;
+	
+	if (scr_random_chance(extraChance)) maxEnergy += 5;
+	if (scr_random_chance(extraChance * 0.5)) maxEnergy += 4;
+	if (scr_random_chance(extraChance * 0.25)) maxEnergy += 3;
+	if (scr_random_chance(extraChance * 0.1)) maxEnergy += 2;
+	
+	if (scr_random_chance(extraChance)) energyRegenPerc ++;
+	if (scr_random_chance(extraChance * 0.5)) energyRegenPerc ++;
+	if (scr_random_chance(extraChance * 0.2)) energyRegenPerc ++;
+	if (scr_random_chance(extraChance * 0.1)) energyRegenPerc ++;
+	
+	gun.bonusStats.oa = oa;
+	gun.bonusStats.maxEnergy = maxEnergy;
+	gun.bonusStats.energyRegenPerc = energyRegenPerc;
+	
+	return gun;
+	
+}

@@ -7,6 +7,7 @@ scr_char_standardDrops(self, obj_res_bio, obj_res_alienOrgan, 2);
 var uniques = [];
 array_push(uniques, scr_genUnique_mouse);
 array_push(uniques, scr_genUnique_drGreenCoat);
+array_push(uniques, scr_genUnique_styroLaser);
 
 scr_char_dropUnique(uniques, level);
 

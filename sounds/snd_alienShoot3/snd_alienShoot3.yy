@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.54210883,
+  "duration":0.6327438,
   "exportDir":"",
   "name":"snd_alienShoot3",
   "parent":{

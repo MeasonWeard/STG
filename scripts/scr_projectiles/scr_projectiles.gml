@@ -129,6 +129,7 @@ function scr_projectiles_shoot(char) {
 	if (is_array(char.bulletFuncs)) collisionFuncs = array_concat(collisionFuncs,char.bulletFuncs);
 		
 	var dir = point_direction(gunX, gunY, aimX, aimY);
+	
 	var aimOff = random_range(-gun.aimOff, gun.aimOff);
 	dir += aimOff;
 	

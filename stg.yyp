@@ -104,6 +104,7 @@
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":".~lock.gun DPS calculator.ods#","CopyToMask":-1,"filePath":"datafiles","name":".~lock.gun DPS calculator.ods#","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"gun DPS calculator.ods","CopyToMask":-1,"filePath":"datafiles","name":"gun DPS calculator.ods","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":".~lock.New OpenDocument Spreadsheet.ods#","CopyToMask":-1,"filePath":"datafiles/text","name":".~lock.New OpenDocument Spreadsheet.ods#","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"biology.txt","CopyToMask":-1,"filePath":"datafiles/text","name":"biology.txt","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
@@ -674,6 +675,7 @@
     {"id":{"name":"snd_hatch","path":"sounds/snd_hatch/snd_hatch.yy",},},
     {"id":{"name":"snd_hitMarker","path":"sounds/snd_hitMarker/snd_hitMarker.yy",},},
     {"id":{"name":"snd_irradiated","path":"sounds/snd_irradiated/snd_irradiated.yy",},},
+    {"id":{"name":"snd_laser1","path":"sounds/snd_laser1/snd_laser1.yy",},},
     {"id":{"name":"snd_layEgg","path":"sounds/snd_layEgg/snd_layEgg.yy",},},
     {"id":{"name":"snd_levelUp","path":"sounds/snd_levelUp/snd_levelUp.yy",},},
     {"id":{"name":"snd_medkit","path":"sounds/snd_medkit/snd_medkit.yy",},},
@@ -817,6 +819,7 @@
     {"id":{"name":"spr_bulletExplosion","path":"sprites/spr_bulletExplosion/spr_bulletExplosion.yy",},},
     {"id":{"name":"spr_bulletExplosion2","path":"sprites/spr_bulletExplosion2/spr_bulletExplosion2.yy",},},
     {"id":{"name":"spr_bulletLarge","path":"sprites/spr_bulletLarge/spr_bulletLarge.yy",},},
+    {"id":{"name":"spr_bulletLaser","path":"sprites/spr_bulletLaser/spr_bulletLaser.yy",},},
     {"id":{"name":"spr_bulletNormal","path":"sprites/spr_bulletNormal/spr_bulletNormal.yy",},},
     {"id":{"name":"spr_bulletSmall","path":"sprites/spr_bulletSmall/spr_bulletSmall.yy",},},
     {"id":{"name":"spr_burnedGround","path":"sprites/spr_burnedGround/spr_burnedGround.yy",},},
