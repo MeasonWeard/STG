@@ -68,8 +68,8 @@ var weaponsData = scr_data_loadEquippedWeapons();
 //randomise();
 //weaponsData.weapon1 = scr_genGuns_plasmaPulseRifle(10, 3);
 //weaponsData.weapon2 = scr_genGuns_assassinatorAutoShotgun(15, 4);
-//weaponsData.weapon1 = scr_genGuns_railGun(1, 1);
-//weaponsData.weapon2 = scr_genGuns_zapGun(1, 1);
+//weaponsData.weapon1 = scr_genUnique_heavyShotgun(10);
+//weaponsData.weapon2 = scr_genUnique_heavyShotgun(20);
 
 scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);

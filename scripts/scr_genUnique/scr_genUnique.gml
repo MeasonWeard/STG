@@ -648,3 +648,59 @@ function scr_genUnique_styroLaser(level) {
 	
 }
 
+function scr_genUnique_heavyShotgun(level) {
+	
+	var gun = new gun_autoShotgun(level, -1);
+	gun.name = "Heavy Shotgun";
+	gun.projSprite = spr_bulletNormal;
+	gun.spd = 16;
+	
+	gun.fireRate = 1.2;
+	gun.reloadTime = 2.8;
+	gun.blastProjectiles = 7;
+	gun.blastSpread = 6.5;
+	gun.range = 780;
+
+	gun.minAimOff = 4;
+	gun.maxAimOff = 10;
+	gun.recoil = 4;
+
+	gun.bonusStats.spd = -1;
+
+	//damage
+	gun.damage.kin = 11;
+	gun.baseDamage = 11;
+	
+	var range = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDam = irandom_range(range.low, range.high);
+	
+	gun.damage.kin += bonusDam;
+	
+	//projRes
+	
+	gun.bonusStats.projRes = 2 + floor(min(level, 40) * 0.2 + max(0, level - 40) * 0.15);
+	
+	var extraChance = 3 + level * 0.25;
+	
+	if (scr_random_chance(extraChance)) gun.bonusStats.projRes ++;
+	if (scr_random_chance(extraChance * 0.5)) gun.bonusStats.projRes ++;
+	if (scr_random_chance(extraChance * 0.25)) gun.bonusStats.projRes ++;
+	
+	extraChance = 6 + level * 0.38;
+	
+	//clip
+	
+	if (scr_random_chance(extraChance)) gun.clipSize ++;
+	if (scr_random_chance(extraChance * 0.5)) gun.clipSize ++;
+	if (scr_random_chance(extraChance * 0.25)) gun.clipSize ++;
+	if (scr_random_chance(extraChance * 0.1)) gun.clipSize ++;
+	
+	//projectiles
+	
+	if (scr_random_chance(extraChance * 0.8)) gun.blastProjectiles ++;
+	if (scr_random_chance(extraChance * 0.4)) gun.blastProjectiles ++;
+	if (scr_random_chance(extraChance * 0.2)) gun.blastProjectiles ++;
+
+	return gun;
+	
+}
