@@ -704,3 +704,66 @@ function scr_genUnique_heavyShotgun(level) {
 	return gun;
 	
 }
+
+function scr_genUnique_rainbowCoat(level) {
+	
+	var coat = new coatInst(level, -1);
+	var stats = coat.stats;
+	coat.name = "Rainbow Coat";
+	
+	var effLevel = max(1, ceil(level * 0.55));
+	
+	scr_genCoats_addBasicStats(coat, effLevel, -1);
+	
+	//base res
+	
+	var baseRes = 1 + floor(min(level, 20) * 0.25 + max(0, level - 20) * 0.15);
+	
+	stats.kinRes = baseRes;
+	stats.chemRes = baseRes;
+	stats.fireRes = baseRes;
+	stats.elecRes = baseRes;
+	stats.radRes = baseRes;
+	
+	//extra res
+	var extraRes = floor(min(level, 25) * 0.53 + max(0, level - 25) * 0.43);
+	if (scr_random_chance(10)) extraRes ++;
+	if (scr_random_chance(2)) extraRes ++;
+	
+	repeat(extraRes) {
+	
+		var key = choose("kinRes", "chemRes", "fireRes", "elecRes", "radRes");
+		
+		stats[$ key] ++;
+	
+	}
+	
+	//perc
+	var maxPercBonuses = min(5, 1 + floor(level * 0.08));
+	var chance = min(80, 6 + level * 0.45);
+	var minAmount = 1 + floor(level * 0.33);
+	var maxAmount = 2 + floor(level * 0.45);
+	
+	var percKeys = [
+	    "kinResPerc",
+	    "chemResPerc",
+	    "fireResPerc",
+	    "elecResPerc",
+	    "radResPerc"
+	];
+
+	repeat(maxPercBonuses) {
+
+	    if (!scr_random_chance(chance)) continue;
+
+	    var key = scr_randomElementRemove(percKeys);
+		
+		var amount = irandom_range(minAmount, maxAmount);
+		
+	    stats[$ key] = amount;
+
+	}
+	
+	return coat;
+	
+}

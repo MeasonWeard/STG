@@ -81,7 +81,7 @@ scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 //gear.device2 = dev;
 
 //var c = scr_genCoats_reflexCoat(12, 3);
-//gear.coat = c;
+//gear.coat = scr_genUnique_rainbowCoat(20);
 
 //var hg = new headgearInst(1, 1);
 //hg.stats.radDamPerc = 1000;
