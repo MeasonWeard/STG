@@ -61,6 +61,32 @@ function gun_pistol(level, rarity): gunInst(level, rarity) constructor {
 
 }
 
+function gun_laser(level, rarity): gunInst(level, rarity) constructor {
+
+	name = "Laser";
+	spr = spr_pistol;
+	projSprite = spr_bulletLaser;
+	shootSounds = [snd_laser1];
+	
+	auto = true;
+	
+	range = 1300;
+	
+	clipSize = 8;
+	fireRate = 24;
+	reloadTime = 1.3;
+	
+	minAimOff = 0.4;
+	maxAimOff = 0.6;
+	
+	recoil = 1;
+	
+	baseDamage = 10;
+	damage.kin = 0;
+	damage.rad = 10;
+	
+}
+
 function gun_smg(level, rarity): gunInst(level, rarity) constructor {
 
 	name = "SMG";

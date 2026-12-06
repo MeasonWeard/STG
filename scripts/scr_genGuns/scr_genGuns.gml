@@ -279,6 +279,44 @@ function scr_genGuns_blaster(level, rarity) {
 
 }
 
+function scr_genGuns_laser(level, rarity) {
+
+	var gun = new gun_laser(level, rarity);
+	
+	//damage
+	var damType = "rad";
+	
+	if (scr_random_chance(90)) {
+		damType = choose("rad","fire","elec");
+	}
+	
+	var damRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDam = irandom_range(damRange.low, damRange.high);
+	
+	gun.damage.rad = 0;
+	gun.damage[$ damType] = gun.baseDamage + bonusDam;
+
+	//extras
+	var config = {
+		
+		standardStats: ["clipSize", "reloadTime", "dam"],
+
+		bonusStats: ["oa", "oa", "elemental"],
+		
+	};
+	
+	if (rarity > 3) array_push(config.standardStats, "reloadTime", "clipSize", "fireRate");
+	
+	//name
+	if (damType == "rad") gun.name = "Ionizing Laser";
+	if (damType == "fire") gun.name = "Photothermal Laser";
+	if (damType == "elec") gun.name = "Photoelectric Laser";
+	
+	//return
+	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+
+}
+
 function scr_genGuns_pistol(level, rarity) {
 
 	var gun = new gun_pistol(level, rarity);
@@ -494,6 +532,91 @@ function scr_genGuns_ionBlaster(level, rarity) {
 	
 }
 
+function scr_genGuns_flamegun(level, rarity) {
+
+	var gun = new gun_blaster(level, rarity);
+	gun.name = "Flamegun";
+	gun.spr = spr_fireSprayShotgun;
+	
+	gun.projSprite = spr_bulletLarge;
+	gun.shootSounds = global.data.soundProfiles.sprayGun;
+	
+	gun.fireRate = 11;
+	gun.clipSize = 28;
+	gun.reloadTime = 2.2;
+	gun.range = 950;
+	
+	gun.spd = 10;
+	gun.minAimOff = 5.8;
+	gun.maxAimOff = 9.6;
+	gun.stability = 0.08;
+	
+	gun.baseDamage = 10;
+	gun.damage.kin = 0;
+	gun.damage.fire = gun.baseDamage;
+	
+	var bonusRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDam = irandom_range(bonusRange.low, bonusRange.high);
+	
+	gun.damage.fire += bonusDam;
+	
+	var config = {
+		
+		standardStats: ["clipSize", "fireRate", "reloadTime", "recoil", "range"],
+
+		bonusStats: ["elemental"]
+		
+	};
+	
+	if (rarity > 2) array_push(config.standardStats, "dam", "clipSize");
+	if (rarity > 3) array_push(config.standardStats, "clipSize", "fireRate");
+	
+	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+	
+}
+
+function scr_genGuns_insecticide(level, rarity) {
+
+	var gun = new gun_blaster(level, rarity);
+	gun.name = "Insecticide Spray";
+	gun.spr = spr_chemSprayShotgun;
+	
+	gun.projSprite = spr_bulletLarge;
+	gun.shootSounds = global.data.soundProfiles.sprayGun;
+	
+	gun.fireRate = 13;
+	gun.clipSize = 14;
+	gun.reloadTime = 1.25;
+	gun.range = 950;
+	
+	gun.spd = 10;
+	gun.minAimOff = 5.8;
+	gun.maxAimOff = 9.6;
+	gun.stability = 0.08;
+	
+	gun.baseDamage = 10;
+	gun.damage.kin = 0;
+	gun.damage.chem = gun.baseDamage;
+	
+	var bonusRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDam = irandom_range(bonusRange.low, bonusRange.high);
+	
+	gun.damage.chem += bonusDam;
+	
+	var config = {
+		
+		standardStats: ["clipSize", "fireRate", "reloadTime", "maxAimOff", "range"],
+
+		bonusStats: ["elemental"]
+		
+	};
+	
+	if (rarity > 2) array_push(config.standardStats, "dam", "clipSize");
+	if (rarity > 3) array_push(config.standardStats, "clipSize", "fireRate");
+	
+	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+	
+}
 
 #endregion
 
@@ -1212,6 +1335,78 @@ function scr_genGuns_assassinatorAutoShotgun(level, rarity) {
 	
 	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
 	
+}
+
+#endregion
+
+#region //SPECIAL LASERS
+
+function scr_genGuns_railGun(level, rarity) {
+
+	var gun = new gun_laser(level, rarity);
+	gun.name = "Railgun";
+
+	var damRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDam = irandom_range(damRange.low, damRange.high);
+	
+	gun.damage.rad = 0;
+	gun.damage.kin = gun.baseDamage + bonusDam + 1;
+	gun.bonusStats.oa = 5;
+	gun.clipSize += 1;
+	gun.fireRate += 0.5;
+	gun.range += 100;
+	gun.reloadTime += 0.15;
+	gun.minAimOff += 0.3;
+	gun.maxAimOff += 1.1;
+
+	//extras
+	var config = {
+		
+		standardStats: ["clipSize", "reloadTime", "dam"],
+
+		bonusStats: ["oa"],
+		
+	};
+	
+	if (rarity > 3) array_push(config.standardStats, "reloadTime", "clipSize", "fireRate");
+
+	
+	//return
+	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+
+}
+
+function scr_genGuns_zapGun(level, rarity) {
+
+	var gun = new gun_laser(level, rarity);
+	gun.name = "zapGun";
+
+	var damRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDam = irandom_range(damRange.low, damRange.high);
+	
+	gun.damage.rad = 0;
+	gun.damage.elec = gun.baseDamage + bonusDam + 2;
+	gun.clipSize += 4;
+	gun.fireRate -= 4;
+	gun.reloadTime += 0.25;
+	gun.minAimOff += 1.2;
+	gun.maxAimOff += 1.6;
+
+	//extras
+	var config = {
+		
+		standardStats: ["clipSize", "reloadTime", "dam"],
+
+		bonusStats: ["elemental"],
+		
+	};
+	
+	if (rarity > 3) array_push(config.standardStats, "clipSize", "fireRate");
+
+	
+	//return
+	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+
 }
 
 #endregion

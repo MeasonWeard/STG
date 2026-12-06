@@ -570,6 +570,8 @@ function scr_genUnique_styroLaser(level) {
 	gun.projSprite = spr_bulletLaser;
 	gun.shootSounds = [snd_laser1];
 	
+	gun.range = 1300;
+	
 	gun.clipSize = 8;
 	gun.fireRate = 24;
 	gun.reloadTime = 1.2;
@@ -607,7 +609,7 @@ function scr_genUnique_styroLaser(level) {
 	var energyRegenPerc = 2 + floor(level * 0.25);
 	
 	//woah
-	var extraChance = min(70, 8 + level * 0.7);
+	var extraChance = min(70, 6 + level * 0.7);
 	
 	if (scr_random_chance(extraChance)) gun.clipSize ++;
 	if (scr_random_chance(extraChance * 0.75)) gun.clipSize ++;
@@ -621,7 +623,7 @@ function scr_genUnique_styroLaser(level) {
 	
 	//yeah
 	
-	extraChance = 6 + level * 0.4;
+	extraChance = min(70, 6 + level * 0.4);
 	
 	if (scr_random_chance(extraChance)) oa ++;
 	if (scr_random_chance(extraChance * 0.6)) oa ++;
@@ -645,3 +647,4 @@ function scr_genUnique_styroLaser(level) {
 	return gun;
 	
 }
+

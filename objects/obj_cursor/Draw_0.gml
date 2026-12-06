@@ -44,7 +44,7 @@ if (mode == "aim") {
 			ammoCol = c_white;
 
 			// gun aim reticle
-			rad = weapon.aimOff * 4;
+			rad = max(5, weapon.aimOff * 4);
 
 		}
 
