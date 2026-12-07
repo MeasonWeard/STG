@@ -35,7 +35,7 @@
   "origin":7,
   "parent":{
     "name":"Enemies",
-    "path":"folders/Chars/Enemies.yy",
+    "path":"folders/Sprites/Chars/Enemies.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

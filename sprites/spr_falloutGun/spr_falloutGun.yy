@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Special",
-    "path":"folders/Sprites/Loot/Guns/Special.yy",
+    "name":"Unique",
+    "path":"folders/Sprites/Loot/Guns/Unique.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

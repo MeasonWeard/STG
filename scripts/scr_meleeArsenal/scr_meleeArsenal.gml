@@ -202,6 +202,34 @@ function melee_mutantBoss(level, rarity) : meleeInst(level, rarity) constructor 
 	
 }
 
+function melee_plantBoss(level, rarity) : melee_prod(level, rarity) constructor {
+
+	damage.elec = 0;
+	damage.kin = 16;
+	damage.chem = 6;
+	
+	swingSounds = [snd_whipSwing];
+	hitSounds = [snd_whipCrack];
+	
+	attackRate = 1.8;
+	maxCharges = 4;
+	rechargeTime = 1.4;
+	
+	size = 2;
+
+}
+
+function melee_alienSlap(level, rarity) : melee_prod(level, rarity) constructor {
+
+	damage.elec = 0;
+	damage.kin = 5;
+	damage.chem = 3;
+	swingSounds = [snd_whipSwing];
+	hitSounds = [snd_whipCrack];
+	maxCharges = 6;
+	rechargeTime = 2;
+	
+}
 
 function melee_symbiontSlash(level, rarity) : meleeInst(level, rarity) constructor {
 
@@ -211,17 +239,4 @@ function melee_symbiontSlash(level, rarity) : meleeInst(level, rarity) construct
 	swingSounds = global.data.soundProfiles.swish;
 	hitSounds = global.data.soundProfiles.bulletHitFlesh;
 
-}
-
-
-function melee_alienSlap(level, rarity) : melee_prod(level, rarity) constructor {
-
-	damage.elec = 0;
-	damage.kin = 5;
-	damage.chem = 3;
-	swingSounds = [snd_whipSwing]
-	hitSounds = [snd_whipCrack];
-	maxCharges = 6;
-	rechargeTime = 2;
-	
 }

@@ -64,7 +64,7 @@ function gun_pistol(level, rarity): gunInst(level, rarity) constructor {
 function gun_laser(level, rarity): gunInst(level, rarity) constructor {
 
 	name = "Laser";
-	spr = spr_pistol;
+	spr = spr_laser;
 	projSprite = spr_bulletLaser;
 	shootSounds = [snd_laser1];
 	
@@ -570,5 +570,25 @@ function gun_mechPulseRifle(level, rarity): gunInst(level, rarity) constructor {
 	bonusStats = {
 		oa: 15
 	}
+
+}
+
+function gun_plantBoss(level, rarity): gunInst(level, rarity) constructor {
+
+	projSprite = spr_bullet_plantSpit;
+	shootSounds = global.data.soundProfiles.sprayGun;
+	
+	damage.kin = 5;
+	damage.chem = 12;
+	
+	spd = 14;
+	range = 1440;
+	minAimOff = 4;
+	maxAimOff = 10;
+	recoil = 2.4;
+	
+	clipSize = 23;
+	fireRate = 16;
+	reloadTime = 3.1;
 
 }

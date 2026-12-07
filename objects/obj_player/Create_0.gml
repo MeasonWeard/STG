@@ -68,8 +68,8 @@ var weaponsData = scr_data_loadEquippedWeapons();
 //randomise();
 //weaponsData.weapon1 = scr_genGuns_plasmaPulseRifle(10, 3);
 //weaponsData.weapon2 = scr_genGuns_assassinatorAutoShotgun(15, 4);
-//weaponsData.weapon1 = scr_genUnique_heavyShotgun(10);
-//weaponsData.weapon2 = scr_genUnique_heavyShotgun(20);
+//weaponsData.weapon1 = scr_genGuns_flamegun(10, 3);
+//weaponsData.weapon2 = scr_genGuns_insecticide(10, 3);
 
 scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
@@ -103,7 +103,7 @@ baseStats.maxEnergyPacks = 1;
 
 baseStats.maxShield = 0;
 
-//baseStats.radDamPerc = 500;
+baseStats.radDamPerc = 500;
 
 //SKILLS
 //skills.skill1 = new skill_chainLightning();

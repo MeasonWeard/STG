@@ -426,6 +426,8 @@ function zone_hydro() : zone() constructor {
 
 			map = scr_mapGen_createBlankMap(mapW, mapH);
 
+			//var halls = [stage_hydroBoss1];
+
 			var halls = [
 				stage_hydroHall1,
 				stage_hydroHall2,
@@ -443,7 +445,7 @@ function zone_hydro() : zone() constructor {
 			];
 
 			var endStages = [
-				stage_wasteBoss1
+				stage_hydroBoss1
 			];
 
 			// build the two rings and arena junction

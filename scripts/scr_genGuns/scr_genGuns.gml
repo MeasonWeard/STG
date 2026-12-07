@@ -536,7 +536,7 @@ function scr_genGuns_flamegun(level, rarity) {
 
 	var gun = new gun_blaster(level, rarity);
 	gun.name = "Flamegun";
-	gun.spr = spr_fireSprayShotgun;
+	gun.spr = spr_flameGun;
 	
 	gun.projSprite = spr_bulletLarge;
 	gun.shootSounds = global.data.soundProfiles.sprayGun;
@@ -579,7 +579,7 @@ function scr_genGuns_insecticide(level, rarity) {
 
 	var gun = new gun_blaster(level, rarity);
 	gun.name = "Insecticide Spray";
-	gun.spr = spr_chemSprayShotgun;
+	gun.spr = spr_insecticideGun;
 	
 	gun.projSprite = spr_bulletLarge;
 	gun.shootSounds = global.data.soundProfiles.sprayGun;
@@ -1345,6 +1345,7 @@ function scr_genGuns_railGun(level, rarity) {
 
 	var gun = new gun_laser(level, rarity);
 	gun.name = "Railgun";
+	gun.spr = spr_railGun;
 
 	var damRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
 	var bonusDam = irandom_range(damRange.low, damRange.high);
@@ -1380,6 +1381,7 @@ function scr_genGuns_zapGun(level, rarity) {
 
 	var gun = new gun_laser(level, rarity);
 	gun.name = "zapGun";
+	gun.spr = spr_zapGun;
 
 	var damRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
 	var bonusDam = irandom_range(damRange.low, damRange.high);

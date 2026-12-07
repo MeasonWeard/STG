@@ -566,6 +566,7 @@ function scr_genUnique_styroLaser(level) {
 
 	var gun = new gun_blaster(level, -1);
 	gun.name = "Styro Laser";
+	gun.spr = spr_styroLaser;
 	
 	gun.projSprite = spr_bulletLaser;
 	gun.shootSounds = [snd_laser1];
@@ -580,6 +581,7 @@ function scr_genUnique_styroLaser(level) {
 	gun.maxAimOff = 0.2;
 	
 	gun.baseDamage = 12;
+	
 	gun.damage.kin = 0;
 	gun.damage.fire = 6;
 	gun.damage.rad = 4;
@@ -648,10 +650,11 @@ function scr_genUnique_styroLaser(level) {
 	
 }
 
-function scr_genUnique_heavyShotgun(level) {
+function scr_genUnique_shieldedShotgun(level) {
 	
 	var gun = new gun_autoShotgun(level, -1);
-	gun.name = "Heavy Shotgun";
+	gun.name = "Shielded Shotgun";
+	gun.spr = spr_shieldedShotgun;
 	gun.projSprite = spr_bulletNormal;
 	gun.spd = 16;
 	
@@ -710,6 +713,7 @@ function scr_genUnique_rainbowCoat(level) {
 	var coat = new coatInst(level, -1);
 	var stats = coat.stats;
 	coat.name = "Rainbow Coat";
+	coat.spr = spr_coatRainbow;
 	
 	var effLevel = max(1, ceil(level * 0.55));
 	

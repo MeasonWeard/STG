@@ -40,7 +40,7 @@
   "origin":7,
   "parent":{
     "name":"Chars",
-    "path":"folders/Chars.yy",
+    "path":"folders/Sprites/Chars.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

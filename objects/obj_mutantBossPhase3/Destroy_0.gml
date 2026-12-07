@@ -8,7 +8,7 @@ var uniques = [];
 array_push(uniques, scr_genUnique_mouse);
 array_push(uniques, scr_genUnique_drGreenCoat);
 array_push(uniques, scr_genUnique_styroLaser);
-array_push(uniques, scr_genUnique_heavyShotgun);
+array_push(uniques, scr_genUnique_shieldedShotgun);
 array_push(uniques, scr_genUnique_rainbowCoat);
 
 scr_char_dropUnique(uniques, level);
