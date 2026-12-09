@@ -381,9 +381,9 @@ function scr_genTies_marksman(level, rarity) {
 	high = 11 * max(0.5, level);
 	stats.maxEnergy = irandom_range_biased(low, high, LOOT_BIAS);
 	
-	stats.gunDamPerc = scr_statRolls_damagePerc(level, 1.5);
+	stats.gunDamPerc = scr_statRolls_damagePerc(level, 0.8);
 	
-	stats.oa = scr_statRolls_combatAbility(level, 1.5);
+	stats.oa = scr_statRolls_combatAbility(level, 1.25);
 	
 	repeat(rarity - 1) {
 	
@@ -411,7 +411,7 @@ function scr_genTies_marksman(level, rarity) {
 		}
 		
 		if (key == "oa") {
-			amount = scr_statRolls_combatAbility(level);
+			amount = scr_statRolls_combatAbility(level * 0.8);
 		}
 	
 		if (amount != 0)  scr_loot_addStat(tie, key, amount);

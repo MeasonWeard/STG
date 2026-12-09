@@ -740,6 +740,8 @@ function scr_char_addStatMod(char, statKey, amount, timer, modName) {
 			statMod.timer = timer;
 
 			variable_instance_set(char, modName, statMod);
+			
+			array_push(char.statMods, statMod);
 
 		} else {
 		
@@ -789,17 +791,19 @@ function scr_char_levelUp(char, targetLevel) {
 	
 }
 
-function scr_char_rollLevel() {
+function scr_char_rollLevel(boss) {
 	
 	var rc = global.runController;
 	
 	if (!instance_exists(rc)) return 10;
 	
+	var arr = boss ? rc.bossLevelWeights : rc.levelWeights;
+	
 	var level = 0;
 	
-	if (is_array(rc.levelWeights) and array_length(rc.levelWeights) > 0) {
+	if (is_array(arr) and array_length(arr) > 0) {
 		
-		level = scr_random_weightedPick(rc.levelWeights);
+		level = scr_random_weightedPick(arr);
 		
 	} else {
 	

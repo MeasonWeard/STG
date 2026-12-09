@@ -47,7 +47,7 @@ if (changeTick > 0) {
 	
 	if (ox <= 0 and instance_exists(player)) {
 
-		var amount = ceil(player.maxHp * 0.05);
+		var amount = ceil(player.maxHp * 0.033);
 	
 		player.hp -= amount;
 	

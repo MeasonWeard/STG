@@ -45,6 +45,4 @@ if (active and initialSpawn) {
 						
 	}
 	
-
-	
 }

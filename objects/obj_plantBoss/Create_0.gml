@@ -10,6 +10,7 @@ bloodCol = #C3D9B6;
 
 charHash = global.stageController.charHash;
 
+resistForce = true;
 boss = true;
 
 bulletHitFunc = scr_effects_bulletHitFlesh;
@@ -42,8 +43,8 @@ meleeRange += 200;
 
 //stats
 
-baseStats.maxHp = 13000;
-baseStats.hpRegen = 8;
+baseStats.maxHp = 12000;
+baseStats.hpRegen = 5;
 baseStats.maxEnergy = 250;
 baseStats.energyRegen += 2;
 
@@ -56,7 +57,7 @@ baseStats.radRes = 10;
 baseStats.projRes = 6;
 baseStats.meleeRes = 5;
 
-baseStats.da += 10;
+baseStats.da += 5;
 baseStats.oa += 15;
 
 levelUpFunc = function() {
@@ -74,6 +75,8 @@ levelUpFunc = function() {
 		baseStats.chemDam += 1;
 		
 		baseStats.meleeRes ++;
+		
+		baseStats.da ++;
 		
 	}
 	
@@ -110,8 +113,6 @@ levelUpFunc = function() {
 		baseStats.radRes += 1;
 		baseStats.elecRes += 1;
 		
-		baseStats.da ++;
-		
 	}
 	
 	if (level mod 5 == 0) {
@@ -141,7 +142,7 @@ levelUpFunc = function() {
 	baseStats.oa ++;
 	baseStats.da ++;
 	
-	baseStats.hpRegen += 0.35;
+	baseStats.hpRegen += 0.2;
 	
 	if (level mod 8 == 0) {
 	
@@ -199,9 +200,10 @@ spawns = 0;
 
 minNodes = 0;
 
-plantSpawnTime = 190; 
-plantSpawnTick = 190;
+plantSpawnTime = 204; 
+plantSpawnTick = 204;
 maxPlants = 8;
+treeChance = 8;
 
 emergencySpawn = true;
 

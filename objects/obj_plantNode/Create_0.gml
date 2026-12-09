@@ -13,14 +13,6 @@ standardAI = false;
 
 dir = choose(-1, 1);
 
-metre = noone;
-
-with (obj_oxMetre) {
-
-	other.metre = self;
-	
-}
-
 sprites = {
 
 	up: spr_plantNode,
@@ -40,7 +32,7 @@ baseStats.hpRegen = 6;
 
 baseStats.chemRes = 6;
 baseStats.kinRes = 1;
-baseStats.fireRes = -8;
+baseStats.fireRes = -6;
 baseStats.elecRes = 5;
 baseStats.radRes = 1;
 

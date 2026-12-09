@@ -176,6 +176,24 @@ if (setupStats) {
 	//char stats
 	finalStats = scr_stats_calculateFinalStats(stats);
 	
+	//apply stat mods
+	var statModLen = array_length(statMods);
+	
+	for (var i = statModLen - 1; i >= 0; i--) {
+
+	    var statMod = statMods[i];
+
+	    if (!instance_exists(statMod)) {
+
+	        array_delete(statMods, i, 1);
+	        continue;
+
+	    }
+
+	    statMod.apply();
+
+	}
+	
 	maxHp = finalStats.maxHp;
 	maxShield = finalStats.maxShield;
 	maxEnergy = finalStats.maxEnergy;

@@ -16,7 +16,7 @@ if (enemySetup) {
 	xstart = x;
 	ystart = y;
 
-	var lvl = inheritedLevel ?? scr_char_rollLevel();
+	var lvl = inheritedLevel ?? scr_char_rollLevel(boss);
 	var evolve = false;
 	
 	if (is_real(evolveLevel) and lvl >= evolveLevel and array_length(evolutions) > 0) {

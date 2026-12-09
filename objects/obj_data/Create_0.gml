@@ -48,7 +48,7 @@ defaultSettings = {
 	showAmmo: 1,
 	
 	musicVolume: 1,
-	sfxVolume: 1
+	sfxVolume: 0.5
 	
 }
 

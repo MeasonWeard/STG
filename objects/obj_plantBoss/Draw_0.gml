@@ -9,7 +9,7 @@ if (statWait > 0) {
 	
 } else {
 
-	draw_text(x, y + 130, finalStats.oa);
-	draw_text(x, y + 154, finalStats.da);
+	draw_text(x - 50, y + 140, finalStats.oa);
+	draw_text(x - 50, y + 154, finalStats.da);
 
 }

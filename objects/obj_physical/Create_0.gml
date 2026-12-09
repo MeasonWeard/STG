@@ -18,6 +18,11 @@ nearbyEnv = [];
 xspd = 0;
 yspd = 0;
 
+forceX = 0;
+forceY = 0;
+
+resistForce = false;
+
 colLeft = 0;
 colRight = 0;
 colTop = 0;

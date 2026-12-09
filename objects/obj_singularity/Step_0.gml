@@ -49,8 +49,11 @@ for (var i = 0; i < charsLen; i++) {
 	
 	var dir = point_direction(char.x, char.y, x, y);
 
-	char.xspd += lengthdir_x(pullStrength, dir);
-	char.yspd += lengthdir_y(pullStrength, dir);
+	char.forceX += lengthdir_x(pullStrength, dir);
+	char.forceY += lengthdir_y(pullStrength, dir);
+
+	//char.xspd += lengthdir_x(pullStrength, dir);
+	//char.yspd += lengthdir_y(pullStrength, dir);
 	
 }
 
@@ -61,22 +64,6 @@ if (tick <= 0) {
 	ex.faction = faction;
 	ex.irradiateChance = irradiateChance;
 	ex.irradiateDamage = irradiateDamage;
-	
-	//charsLen = array_length(chars);
-
-	//for (var i = 0; i < charsLen; i++) {
-
-	//	var char = chars[i];
-	
-	//	if (!instance_exists(char)) continue;
-
-	//	var dist = point_distance(x, y, char.x, char.y);
-
-	//	if (dist > pullRange) continue;
-	
-	//	if (scr_random_chance(irradiateChance)) scr_effects_applyIrradiated(char, irradiateDamage);
-	
-	//}
 	
 	instance_destroy();
 	

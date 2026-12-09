@@ -93,7 +93,7 @@ if (spawnAmount <= 0) {
 			spawnAmount = irandom_range(theMin, theMax);
 			spawnWait = spawnWaitTime + irandom_range(-30, 30);
 			
-			var heal = round(maxHp * 0.05);
+			var heal = round(maxHp * 0.03);
 			scr_char_heal(self, heal);
 			
 			emergencySpawn = false;
@@ -176,15 +176,19 @@ if (nodes >= minNodes + 1) {
 	
 	} else {
 	
-		plantSpawnTick = plantSpawnTime + irandom_range(-15, 15);
+		plantSpawnTick = plantSpawnTime + irandom_range(-12, 12);
 		
 		var plants = instance_number(obj_enemy) - nodes - 1;
 		
 		if (plants < maxPlants) {
 		
-			repeat(2) {
+			var amount = 1;
+			if (scr_random_chance(75)) amount ++;
+		
+			repeat(amount) {
 			
-				var obj = choose(obj_plantGuy, obj_plantGuy, obj_plantGuy, obj_plantGuy, obj_treeGuy);
+				var obj = obj_plantGuy;
+				if (scr_random_chance(treeChance)) obj = obj_treeGuy;
 				
 				var xx = x + irandom_range(-10, 10);
 				var yy = y + irandom_range(-10, 10);
@@ -213,7 +217,7 @@ if (hp <= maxHp * 0.75) {
 		
 		var missingPerc = 1 - (hp / maxHp);
 	    var quarters = floor(missingPerc * 4);
-	    var heal = ceil(maxHp * 0.0015 * quarters);
+	    var heal = ceil(maxHp * 0.0012 * quarters);
 		
 		scr_char_heal(self, heal);
 		

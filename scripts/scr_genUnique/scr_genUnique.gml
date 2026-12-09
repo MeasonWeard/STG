@@ -771,3 +771,71 @@ function scr_genUnique_rainbowCoat(level) {
 	return coat;
 	
 }
+
+function scr_genUnique_chungGun(level) {
+
+	var gun = new gun_pistol(level, -1);
+	gun.spr = spr_bigPistol;
+	gun.name = "Chung-Gun";
+
+	gun.auto = true;
+	gun.clipSize = 4;
+	
+	gun.fireRate = 16;
+	gun.reloadTime = 0.9;
+	gun.maxAimOff -= 1;
+	gun.recoil -= 0.6;
+	
+	gun.baseDamage = 16;
+	gun.damage.kin = 0;
+	gun.damage.rad = 8;
+	gun.damage.fire = 8;
+	
+	var bonusRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDam = irandom_range(bonusRange.low, bonusRange.high);
+	
+	repeat(bonusDam) {
+	
+		var key = "fire";
+		
+		if (scr_random_chance(45)) key = "rad";
+		
+		gun.damage[$ key] ++;
+	
+	}
+	
+	gun.damage.fire ++;
+	
+	//extra ammo
+	
+	var extraChance = 3 + level * 0.2;
+	
+	if (scr_random_chance(extraChance))  gun.clipSize ++;
+	if (scr_random_chance(extraChance * 0.25))  gun.clipSize ++;
+	
+	//extra rad dam
+	
+	extraChance = 5 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) gun.damage.rad ++;
+	if (scr_random_chance(extraChance * 0.5)) gun.damage.rad ++;
+	if (scr_random_chance(extraChance * 0.25)) gun.damage.rad ++;
+	
+	//extra fire dam
+	
+	extraChance = 6 + level * 0.35;
+	
+	if (scr_random_chance(extraChance)) gun.damage.fire ++;
+	if (scr_random_chance(extraChance * 0.5)) gun.damage.fire ++;
+	if (scr_random_chance(extraChance * 0.25)) gun.damage.fire ++;
+	
+	//reload
+	
+	extraChance = 4 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) gun.reloadTime -= 0.05;
+	if (scr_random_chance(extraChance * 0.5)) gun.reloadTime -= 0.1;
+	
+	return gun;
+	
+}

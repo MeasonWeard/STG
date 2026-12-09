@@ -14,8 +14,8 @@ textY = barY + 16;
 var barWidth = 16;
 var barHeight = 200;
 
-var hpPerc = clamp(ox / maxOx, 0, 1);
-var fillHeight = barHeight * hpPerc;
+var oxPerc = clamp(ox / maxOx, 0, 1);
+var fillHeight = barHeight * oxPerc;
 
 // Background
 draw_set_color(c_black);
@@ -43,3 +43,34 @@ draw_set_font(fnt_large);
 draw_set_colour(c_white);
 
 draw_text(textX, textY, "02");
+
+//warning
+warningX = camXmid;
+warningY = camY + 120;
+
+if (oxPerc <= 0.4) {
+
+	var warningTxt = oxPerc > 0 ? "! 02 LOW !" : "!!! 02 DEPLETED !!!";
+
+	if (warningFlash > 0) {
+		
+		warningFlash --;
+		
+	} else {
+	
+		warningFlash = 40;
+	
+	}
+	
+	var col = warningFlash > 20 ? c_red : c_white;
+
+	draw_set_font(fnt_hugeBold);
+	draw_set_halign(fa_middle);
+	draw_set_valign(fa_middle);
+	
+	draw_set_colour(c_navy);
+	draw_text(warningX - 2, warningY - 2, warningTxt);
+	draw_set_colour(col);
+	draw_text(warningX, warningY, warningTxt);
+	
+}

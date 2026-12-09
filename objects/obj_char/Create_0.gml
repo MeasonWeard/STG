@@ -91,6 +91,8 @@ baseStats = scr_stats_blankCharStats();
 
 stats = scr_stats_blankCharStats();
 
+statMods = [];
+
 gear = {
 
 	device1: undefined,

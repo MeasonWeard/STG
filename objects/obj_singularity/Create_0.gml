@@ -1,7 +1,7 @@
 damage = undefined;
 owner = noone;
 pullRange = 0;
-minPullRange = 35;
+minPullRange = 48;
 maxPullStrength = 16;
 charHash = global.stageController.charHash;
 faction = undefined;

@@ -6,6 +6,9 @@ bulletHitSounds = global.data.soundProfiles.bulletHitRock;
 
 stats.maxHp = 99999999;
 
+standardAI = false;
+resistForce = true;
+
 sprites = {
 
 	up: spr_dummy,

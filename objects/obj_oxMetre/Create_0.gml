@@ -10,6 +10,10 @@ camW = camera_get_view_width(cam);
 camXmid = camX + camW * 0.5;
 camYmid = camY + camH * 0.5;
 
+warningX = 0;
+warningY = 0;
+warningFlash = 40;
+
 maxOx = 200;
 ox = 200;
 

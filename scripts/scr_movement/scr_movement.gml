@@ -18,6 +18,16 @@ function scr_movement(blockedByEnv, liveEnvLookup = false) {
 	
 	}
 	
+	if (!resistForce) {
+	
+		moveX += forceX;
+		moveY += forceY;
+	
+	}
+	
+	forceX = 0;
+	forceY = 0;
+	
 	//hash
 	if (blockedByEnv) {
 		

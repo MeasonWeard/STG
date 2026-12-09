@@ -74,8 +74,12 @@ if (generateWeights) {
 
 	var minLevel = max(0, runLevel - 5);
 	var maxLevel = runLevel + 2;
+	
+	var bossMinLevel = max(0, runLevel - 2);
+	var bossMaxLevel = runLevel + 2;
 
 	levelWeights = [];
+	bossLevelWeights = [];
 
 	for (var newLevel = minLevel; newLevel <= maxLevel; newLevel++) {
 
@@ -96,6 +100,25 @@ if (generateWeights) {
 		}
 
 		array_push(levelWeights, [newLevel, weight]);
+
+	}
+	
+	for (var newLevel = bossMinLevel; newLevel <= bossMaxLevel; newLevel++) {
+
+		var offset = newLevel - runLevel;
+		var weight = 0;
+
+		switch (offset) {
+
+			case -2: weight = 20;  break;
+			case -1: weight = 40;  break;
+			case  0: weight = 100; break;
+			case  1: weight = 10;  break;
+			case  2: weight = 5;   break;
+
+		}
+
+		array_push(bossLevelWeights, [newLevel, weight]);
 
 	}
 	
