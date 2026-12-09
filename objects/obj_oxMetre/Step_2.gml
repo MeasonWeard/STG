@@ -1,28 +1,53 @@
 var nodes = instance_number(obj_plantNode);
 
-if (nodes > 0) ready = true;
-
-if (supplyTick > 0) {
+if (!ready and nodes > 0) {
 	
-	supplyTick --;
+	ready = true;
+	
+	var lvl = 1;
+	
+	with (obj_plantBoss) {
+	
+		lvl = level;
+	
+	}
+	
+	baseChange = 2 + min(lvl, 20) * 0.03 + max(0, lvl - 20) * 0.01;
+	
+}
+
+if (!ready) exit;
+
+if (changeTick > 0) {
+	
+	changeTick --;
 	
 } else {
 
-	supplyTick = supplyTime;
+	changeTick = changeTime;
 	
-	var gain = supply;
-
 	if (nodes == 0) {
-	    gain = 4;
+		
+	    change = 6;
+		
 	} else {
-	    gain += max(0, 5 - nodes) * 0.1;
+		
+		if (nodes == 1) change = 2.5;
+		if (nodes == 2) change = 1;
+		
+		if (nodes >= 3) {
+		
+			change = -(baseChange + (nodes - 3) * 0.5);
+		
+		}
+		
 	}
 	
-	ox += gain;
+	ox += change;
 	
 	if (ox <= 0 and instance_exists(player)) {
 
-		var amount = player.maxHp * 0.05;
+		var amount = ceil(player.maxHp * 0.05);
 	
 		player.hp -= amount;
 	
@@ -31,3 +56,4 @@ if (supplyTick > 0) {
 }
 
 if (ox > maxOx) ox = maxOx;
+if (ox < 0) ox = 0;

@@ -578,8 +578,8 @@ function gun_plantBoss(level, rarity): gunInst(level, rarity) constructor {
 	projSprite = spr_bullet_plantSpit;
 	shootSounds = global.data.soundProfiles.sprayGun;
 	
-	damage.kin = 5;
-	damage.chem = 12;
+	damage.kin = 4;
+	damage.chem = 9;
 	
 	spd = 14;
 	range = 1440;

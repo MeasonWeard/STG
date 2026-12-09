@@ -2,16 +2,18 @@ event_inherited();
 
 global.o2metre = instance_create_layer(0, 0, "Instances", obj_oxMetre);
 
+statWait = 8;
+
 charName = "Him";
 tags = ["bio", "boss"];
 bloodCol = #C3D9B6;
+
+charHash = global.stageController.charHash;
 
 boss = true;
 
 bulletHitFunc = scr_effects_bulletHitFlesh;
 deathFunc = scr_char_fleshExplosion;
-
-hunger = 1.4 + min(level, 15) * 0.08 + max(0, level - 15) * 0.4;
 
 w1 = new gun_plantBoss(1, 1);
 scr_weapons_collectWeapon(self, w1, true);
@@ -40,21 +42,22 @@ meleeRange += 200;
 
 //stats
 
-baseStats.maxHp = 12000;
-baseStats.hpRegen = 9;
-baseStats.maxEnergy = 200;
+baseStats.maxHp = 13000;
+baseStats.hpRegen = 8;
+baseStats.maxEnergy = 250;
+baseStats.energyRegen += 2;
 
-baseStats.fireRes = -6;
-baseStats.kinRes = 8;
-baseStats.chemRes = 8;
-baseStats.elecRes = 14;
-baseStats.radRes = 6;
+baseStats.fireRes = 4;
+baseStats.kinRes = 12;
+baseStats.chemRes = 12;
+baseStats.elecRes = 16;
+baseStats.radRes = 10;
 
-baseStats.projRes = 4;
-baseStats.meleeRes = 4;
+baseStats.projRes = 6;
+baseStats.meleeRes = 5;
 
-baseStats.da = 0;
-baseStats.oa = 15;
+baseStats.da += 10;
+baseStats.oa += 15;
 
 levelUpFunc = function() {
 
@@ -70,6 +73,8 @@ levelUpFunc = function() {
 		baseStats.kinDam += 1;
 		baseStats.chemDam += 1;
 		
+		baseStats.meleeRes ++;
+		
 	}
 	
 	if (level mod 2 == 0) {
@@ -82,22 +87,22 @@ levelUpFunc = function() {
 		baseStats.radResPerc ++;
 
 		baseStats.oa ++;
-		
+
 		baseStats.meleeAttackSpeed += 1;
 		baseStats.meleeRechargeSpeed += 1;
 		baseStats.meleeDamPerc += 1;
 		
-		baseStats.energyRegen += 0.15;
+		baseStats.energyRegen += 0.2;
 	
 	}
 	
 	if (level mod 3 == 0) {
 	
 		baseStats.meleeRes ++;
-	
+		
 	}
 	
-	if (level mod 5 == 0) {
+	if (level mod 4 == 0) {
 	
 		baseStats.kinRes += 1;
 		baseStats.chemRes += 1;
@@ -105,8 +110,16 @@ levelUpFunc = function() {
 		baseStats.radRes += 1;
 		baseStats.elecRes += 1;
 		
+		baseStats.da ++;
+		
+	}
+	
+	if (level mod 5 == 0) {
+
 		baseStats.meleeRechargeSpeed += 1;
 		baseStats.meleeDamPerc += 1;
+		
+		baseStats.projRes ++;
 	
 	}
 	
@@ -125,10 +138,16 @@ levelUpFunc = function() {
 	baseStats.kinDamPerc += 12;
 	baseStats.chemDamPerc += 12;
 
-	baseStats.oa += 2;
+	baseStats.oa ++;
 	baseStats.da ++;
 	
-	baseStats.hpRegen += 0.45;
+	baseStats.hpRegen += 0.35;
+	
+	if (level mod 8 == 0) {
+	
+		scr_skills_increaseLevel(self, 2);
+		
+	}
 
 }
 
@@ -141,6 +160,9 @@ skills.skill1.level = 5;
 skills.skill1.spr = spr_alienAcid;
 
 skillCheckIndex = scr_timeSlicing_assignTurnIndex("skillCheck");
+
+skills.skill2 = new skill_medicalExosomes();
+skills.skill2.level = 3;
 
 //warning = instance_create_layer(x, y, "Instances", obj_warning);
 
@@ -176,6 +198,15 @@ spawnMax = 6;
 spawns = 0;
 
 minNodes = 0;
+
+plantSpawnTime = 190; 
+plantSpawnTick = 190;
+maxPlants = 8;
+
+emergencySpawn = true;
+
+extraHealTick = 180;
+extraHealTime = 180;
 
 var spawnPad = 250;
 

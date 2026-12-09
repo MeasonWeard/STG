@@ -7,14 +7,11 @@ bloodCol = #C3D9B6;
 bulletHitFunc = scr_effects_bulletHitFlesh;
 deathFunc = scr_char_fleshExplosion;
 
+dropOnDestroy = false;
+
 standardAI = false;
 
 dir = choose(-1, 1);
-
-oxTime = 30;
-oxTick = 30 + irandom_range(-8, 8);
-
-hunger = 1;
 
 metre = noone;
 
@@ -38,7 +35,7 @@ sprites = {
 //stats
 baseStats.spd = 0;
 
-baseStats.maxHp = 220;
+baseStats.maxHp = 180;
 baseStats.hpRegen = 6;
 
 baseStats.chemRes = 6;
@@ -46,6 +43,8 @@ baseStats.kinRes = 1;
 baseStats.fireRes = -8;
 baseStats.elecRes = 5;
 baseStats.radRes = 1;
+
+baseStats.da -= 5;
 
 levelUpFunc = function() {
 
@@ -68,6 +67,7 @@ levelUpFunc = function() {
 
 		baseStats.kinRes ++;
 		baseStats.radRes ++;
+		baseStats.fireRes ++;
 		
 	}
 

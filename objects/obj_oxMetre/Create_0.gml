@@ -10,8 +10,8 @@ camW = camera_get_view_width(cam);
 camXmid = camX + camW * 0.5;
 camYmid = camY + camH * 0.5;
 
-maxOx = 1000;
-ox = 1000;
+maxOx = 200;
+ox = 200;
 
 xPad = 40;
 yPad = 200;
@@ -28,7 +28,8 @@ textY = yPad + 16;
 
 depth = layers.ui;
 
-supply = 0.25;
+baseChange = 1;
+change = 0;
 
-supplyTick = 30;
-supplyTime = 30;
+changeTick = 30;
+changeTime = 30;

@@ -205,7 +205,7 @@ function melee_mutantBoss(level, rarity) : meleeInst(level, rarity) constructor 
 function melee_plantBoss(level, rarity) : melee_prod(level, rarity) constructor {
 
 	damage.elec = 0;
-	damage.kin = 16;
+	damage.kin = 12;
 	damage.chem = 6;
 	
 	swingSounds = [snd_whipSwing];

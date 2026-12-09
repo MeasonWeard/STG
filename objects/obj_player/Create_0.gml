@@ -103,7 +103,7 @@ baseStats.maxEnergyPacks = 1;
 
 baseStats.maxShield = 0;
 
-baseStats.radDamPerc = 500;
+//baseStats.radDamPerc = 500;
 
 //SKILLS
 //skills.skill1 = new skill_chainLightning();

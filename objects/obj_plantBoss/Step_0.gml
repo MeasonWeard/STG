@@ -27,12 +27,55 @@ scr_ai_attackTarget(
 
 //skill
 if (scr_timeSlicing_isMyTurn("skillCheck", skillCheckIndex)) {
-	//warning.radius = skills.skill1.radius;
+
 	scr_char_castSkillAtDist(self, skills.skill1, 840, true);
+	
+	if (skills.skill2.canCast(self)) {
+		
+		var chars = scr_hash_getNearbyCell(charHash, hashCellX, hashCellY);
+		var charsLen = array_length(chars);
+			
+		for (var i = 0; i < charsLen; i ++) {
+			
+			var char = chars[i];
+			
+			if (!instance_exists(char)) continue;
+			if (char.faction != faction) continue;
+			if (!scr_char_hasTag(char, "bio")) continue;
+			
+			if (char.id == id) {
+			
+				if (hp < maxHp * 0.6) {
+					scr_char_castSkill(self, skills.skill2);
+				}
+				
+				continue;
+			
+			}
+			
+			if (char.hp < char.maxHp * 0.8) {
+				scr_char_castSkill(self, skills.skill2);
+				break;
+			}
+				
+		}
+		
+	}
+	
 }
 
-//spawns
+//spawn nodes
 var nodes = instance_number(obj_plantNode);
+
+if (emergencySpawn and hp < maxHp * 0.45) {
+	
+	var heal = round(maxHp * 0.1);
+	scr_char_heal(self, heal);
+
+	spawnWait = 0;
+	emergencySpawn = false;
+	
+}
 
 if (spawnAmount <= 0) {
 
@@ -49,6 +92,11 @@ if (spawnAmount <= 0) {
 
 			spawnAmount = irandom_range(theMin, theMax);
 			spawnWait = spawnWaitTime + irandom_range(-30, 30);
+			
+			var heal = round(maxHp * 0.05);
+			scr_char_heal(self, heal);
+			
+			emergencySpawn = false;
 			
         }
 
@@ -112,10 +160,63 @@ if (spawnAmount <= 0) {
 
 		audio_play_sound(snd_mutantBossTransform1, 0, false); // TO DO: not this sound
         var char = scr_char_spawnChar(obj_plantNode, sx, sy);
-		char.hunger = hunger;
 
 		scr_char_createArrow(char);
 
     }
+
+}
+
+//spawn plants
+if (nodes >= minNodes + 1) {
+
+	if (plantSpawnTick > 0) {
+	
+		plantSpawnTick --;
+	
+	} else {
+	
+		plantSpawnTick = plantSpawnTime + irandom_range(-15, 15);
+		
+		var plants = instance_number(obj_enemy) - nodes - 1;
+		
+		if (plants < maxPlants) {
+		
+			repeat(2) {
+			
+				var obj = choose(obj_plantGuy, obj_plantGuy, obj_plantGuy, obj_plantGuy, obj_treeGuy);
+				
+				var xx = x + irandom_range(-10, 10);
+				var yy = y + irandom_range(-10, 10);
+				
+				var char = scr_char_spawnChar(obj, xx, yy);
+				char.alert = true;
+				char.dropOnDestroy = false;
+			
+			}
+		
+		}
+	
+	}
+	
+}
+
+//extra heal
+if (hp <= maxHp * 0.75) {
+
+	if (extraHealTick > 0) {
+		extraHealTick --;
+		
+	} else {
+		
+		extraHealTick = extraHealTime;
+		
+		var missingPerc = 1 - (hp / maxHp);
+	    var quarters = floor(missingPerc * 4);
+	    var heal = ceil(maxHp * 0.0015 * quarters);
+		
+		scr_char_heal(self, heal);
+		
+	}
 
 }
