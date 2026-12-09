@@ -10,6 +10,7 @@ array_push(uniques, scr_genUnique_drGreenCoat);
 array_push(uniques, scr_genUnique_styroLaser);
 array_push(uniques, scr_genUnique_shieldedShotgun);
 array_push(uniques, scr_genUnique_rainbowCoat);
+array_push(uniques, scr_genUnique_chungGun);
 
 scr_char_dropUnique(uniques, level);
 
