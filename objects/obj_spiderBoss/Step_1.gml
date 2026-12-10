@@ -1,9 +1,11 @@
 // Inherit the parent event
 event_inherited();
 
-if (mineSetup) {
+if (extraSkillsSetup) {
 
-	mineSetup = false;
+	extraSkillsSetup = false;
+	
+	//mines
 	
 	mineDamage = new damageProfile();
 	
@@ -16,10 +18,19 @@ if (mineSetup) {
 	mines = 8 + level mod 4;
 	maxMines = 18 + level mod 3;
 	
+	//electric balls
+	electricBallDamage = new damageProfile();
+	electricBallDamage.elec = 30;
+	electricBallRadius = 112 + min(level, 20) * 0.8 + max(0, level - 20) * 0.32;
+	
+	electricBallDamage = scr_stats_calculateSkillDamage(self, electricBallDamage, ["elec"]);
+	
 }
 
 //auro farming (regen shields but don't fight)
 if (auraFarmingTick > 0) {
+
+	teleportEnemies2 = false;
 
 	auraFarmingTick--;
 
@@ -28,6 +39,11 @@ if (auraFarmingTick > 0) {
 	
 	xspd = 0;
     yspd = 0;
+	
+	if (!instance_exists(auraEffect)) {
+		auraEffect = instance_create_layer(x, y, "Instances", obj_robotBossCharge);
+		auraEffect.owner = self;
+	}
 
 	if (auraShieldRegenTick > 0) {
 		
@@ -53,6 +69,11 @@ if (auraFarmingTick > 0) {
 	
 } else {
 	
+	if (instance_exists(auraEffect)) {
+		instance_destroy(auraEffect);
+	}
+	
+	teleportEnemies2 = true;
 	standardAI = true;
 	
 }

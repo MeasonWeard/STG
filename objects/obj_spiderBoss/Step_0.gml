@@ -163,61 +163,112 @@ if (scr_timeSlicing_isMyTurn("skillCheck", skillCheckIndex)) {
 	
 }
 
-if (teleportEnemies2 and hp < teleportThreshold + teleportChunk * 0.5) {
+if (teleportEnemies2 and hp < teleportThreshold + teleportChunk * 0.75) {
 
-    teleportEnemies2 = false;
-
-    var enemies = [];
-
-    with (obj_enemy) {
-
-        if (id == other.id) continue;
-
-        array_push(enemies, id);
-
-    }
-
-    enemies = array_shuffle(enemies);
-
-    var len = array_length(enemies);
-    var num = ceil(len * 0.5);
-
-    for (var i = 0; i < len and num > 0; i++) {
-
-        var enemy = enemies[i];
-
-        if (!instance_exists(enemy)) continue;
-
-        with (enemy) {
-
-            var see = scr_physics_hasLineOfSight(x, y, other.x, other.y);
-
-            if (see) {
-
-                var dist = point_distance(x, y, other.x, other.y);
-
-                if (dist < 500) continue;
-
-            }
-
-            var loc = other.lastTeleportLocation;
-            var point = scr_randomPointInCircle(loc.xx, loc.yy, 90);
-
-            var m1 = instance_create_layer(x, y, "Instances", obj_teleportMirage);
-            var m2 = instance_create_layer(point.xx, point.yy, "Instances", obj_teleportMirage);
-
-            m1.sprite_index = sprite_index;
-            m1.image_index = image_index;
-
-            m2.sprite_index = sprite_index;
-            m2.image_index = image_index;
-
-            scr_movement_teleport(self, point.xx, point.yy);
-
-            num--;
-
-        }
-
-    }
+	if (teleportEnemies2Tick > 0) {
 	
+		teleportEnemies2Tick --;
+	
+	} else {
+	
+		teleportEnemies2Tick = 420;
+
+	    var enemies = [];
+
+	    with (obj_enemy) {
+
+	        if (id == other.id) continue;
+
+	        array_push(enemies, id);
+
+	    }
+
+	    enemies = array_shuffle(enemies);
+
+	    var len = array_length(enemies);
+	    var num = ceil(len * 0.5);
+
+	    for (var i = 0; i < len and num > 0; i++) {
+
+	        var enemy = enemies[i];
+
+	        if (!instance_exists(enemy)) continue;
+
+	        with (enemy) {
+
+	            var see = scr_physics_hasLineOfSight(x, y, other.x, other.y);
+
+	            if (see) {
+
+	                var dist = point_distance(x, y, other.x, other.y);
+
+	                if (dist < 500) continue;
+
+	            }
+
+	            var loc = other.lastTeleportLocation;
+	            var point = scr_randomPointInCircle(loc.xx, loc.yy, 90);
+
+	            var m1 = instance_create_layer(x, y, "Instances", obj_teleportMirage);
+	            var m2 = instance_create_layer(point.xx, point.yy, "Instances", obj_teleportMirage);
+
+	            m1.sprite_index = sprite_index;
+	            m1.image_index = image_index;
+
+	            m2.sprite_index = sprite_index;
+	            m2.image_index = image_index;
+
+	            scr_movement_teleport(self, point.xx, point.yy);
+
+	            num--;
+
+	        }
+
+	    }
+	
+	}
+	
+}
+
+//electric balls
+if (hp < maxHp * 0.85) {
+
+	var balls = instance_number(obj_robotElectricBall);
+
+	if (hp <= maxHp * 0.5) {
+	
+		electricBallsMax = 3;
+		electricBallChargeRate = 0.005;
+	
+	}
+
+	if (hp <= maxHp * 0.25) {
+	
+		electricBallsMax = 5;
+		electricBallChargeRate = 0.007;
+	
+	}
+
+	if (balls < electricBallsMax and instance_exists(target)) {
+
+		var dist = point_distance(x, y, target.x, target.y);
+	
+		electricBallCharges = min(4, electricBallCharges + electricBallChargeRate);
+	
+		if (dist < 1200 and electricBallCharges >= 1) {
+		
+			electricBallCharges -= 1.01;
+		
+			var point = scr_randomPointInCircle(target.x, target.y, 300);
+		
+			var ball = instance_create_layer(point.xx, point.yy, "Instances", obj_robotElectricBall);
+			ball.owner = self;
+			ball.faction = faction;
+			ball.damage = electricBallDamage;
+			ball.radius = electricBallRadius;
+	
+		}
+	
+	}
+
 }

@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-charName = "Big Spider";
+charName = "Fat Cop";
 tags = ["mech", "boss"];
 bulletHitSounds = global.data.soundProfiles.bulletHitMetalHigh;
 
@@ -28,8 +28,8 @@ scr_weapons_collectWeapon(self, gun1, true);
 gunYoffset = -32;
 
 //stats
-baseStats.maxHp = 9000;
-baseStats.spd = 4;
+baseStats.maxHp = 7000;
+baseStats.spd = 5;
 baseStats.maxShield = 6;
 baseStats.shieldRegenDelay -= 0.32;
 baseStats.shieldRegen += 1.26;
@@ -49,7 +49,7 @@ levelUpFunc = function() {
 
 	if (level > 1) {
 		
-		baseStats.maxHpPerc += 13;
+		baseStats.maxHpPerc += 12;
 		baseStats.maxEnergyPerc += 12;
 		baseStats.energyRegenPerc += 10;
 		
@@ -95,10 +95,12 @@ levelUpFunc = function() {
 	if (level mod 10 == 0) {
 			baseStats.kinDam ++;
 			baseStats.radDam ++;
+			baseStats.elecDam ++;
 			baseStats.da ++;
 	}
 	
 	baseStats.kinDamPerc += 10;
+	baseStats.elecDamPerc += 9;
 	baseStats.radDamPerc += 9;
 	
 	baseStats.oa ++;
@@ -136,13 +138,24 @@ auraFarmingTime = 1200;
 auraFarmingTick = 0;
 auraShieldRegenTime = 12;
 auraShieldRegenTick = 0;
+auraEffect = noone;
+
 teleportEnemies = false;
 teleportEnemies2 = false;
+teleportEnemies2Tick = 0;
+
+extraSkillsSetup = true;
+
+electricBallChargeRate = 0.003;
+electricBallsMax = 2;
+electricBallCharges = 0;
+electricBallDamage = undefined;
+electricBallRadius = 112;
 
 mines = 16;
 maxMines = 24;
 mineDamage = undefined;
-mineSetup = true;
+
 
 //rewards
 minData = 2432;

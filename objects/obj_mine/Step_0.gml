@@ -13,7 +13,7 @@ if (!triggered and charCheck > 0) {
 	
 } else {
 
-	charCheckTick = 16;
+	charCheck = 15;
 	var found = false;
 	
 	for (var k = 0; k < 9; k++) {

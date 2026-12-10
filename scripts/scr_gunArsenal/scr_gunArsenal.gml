@@ -358,8 +358,8 @@ function gun_spiderBoss(level, rarity) : gunInst(level, rarity) constructor {
 	
 	shootSounds = [snd_electricBullet];
 	
-	damage.kin = 6;
-	damage.rad = 4;
+	damage.kin = 5;
+	damage.rad = 3;
 	damage.elec = 7;
 	
 }
