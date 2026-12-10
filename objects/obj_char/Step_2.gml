@@ -1,8 +1,5 @@
 event_inherited();
 
-//equippedWeapon = weapons[weaponIndex].weapon;
-//equippedWeaponStats = weapons[weaponIndex].stats;
-
 //gun
 if (is_instanceof(equippedWeapon, gunInst) and is_struct(equippedWeaponStats)) {
 

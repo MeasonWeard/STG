@@ -20,8 +20,8 @@ if (active) {
 			door.spawnMin = spawnMin;
 			door.spawnMax = spawnMax;
 
-			door.celiaChance = celiaChance;
-			door.fourGunsChance = fourGunsChance;
+			door.char2Chance = char2Chance;
+			door.char3Chance = char3Chance;
 			
 			door.spawn();
 			

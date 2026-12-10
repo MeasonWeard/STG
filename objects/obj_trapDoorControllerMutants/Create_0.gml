@@ -13,7 +13,9 @@ spawnTimer = irandom_range(0, spawnTime);
 spawnMin = 2 + min(4, floor(lvl * 0.1));
 spawnMax = 4 + min(4, floor((lvl + 5) * 0.1));
 	
-celiaChance = min(35, 15 + lvl * 0.5);
-fourGunsChance = min(25, 5 + lvl * 0.5);
+char2Chance = min(35, 15 + lvl * 0.5);
+char3Chance = min(25, 5 + lvl * 0.5);
 
 active = false;
+
+getDoors = true;

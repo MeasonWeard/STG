@@ -1,0 +1,1 @@
+bosses = [[obj_spiderBoss, 100]];

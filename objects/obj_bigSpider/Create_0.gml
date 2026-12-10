@@ -27,17 +27,22 @@ gunYoffset = -32;
 baseStats.maxHp = 120;
 baseStats.spd = 5;
 baseStats.elecRes = -10;
-baseStats.kinRes = 10;
+baseStats.kinRes = 8;
 baseStats.da += 5;
 
 levelUpFunc = function() {
 
 	if (level > 2) baseStats.maxHpPerc += 10;
 	
+	if (level mod 5 == 0) {
+	
+		baseStats.kinRes += 2;
+	
+	}
+	
 	if (level mod 10 == 0) {
 			baseStats.kinDam += 1;
 			baseStats.radDam += 1;
-			baseStats.kinRes += 5;
 	}
 	
 	baseStats.kinDamPerc += 10;

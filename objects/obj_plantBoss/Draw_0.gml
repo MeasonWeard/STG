@@ -3,13 +3,13 @@ event_inherited();
 
 scr_char_animateLRMirror(false);
 
-if (statWait > 0) {
+//if (statWait > 0) {
 
-	statWait --;
+//	statWait --;
 	
-} else {
+//} else {
 
-	draw_text(x - 50, y + 140, finalStats.oa);
-	draw_text(x - 50, y + 154, finalStats.da);
+//	draw_text(x - 50, y + 140, finalStats.oa);
+//	draw_text(x - 50, y + 154, finalStats.da);
 
-}
+//}

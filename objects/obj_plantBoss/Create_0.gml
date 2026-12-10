@@ -174,8 +174,8 @@ skills.skill2.level = 3;
 
 //rewards
 
-minData = 1920;
-maxData = 2080;
+minData = 2176;
+maxData = 2336;
 
 lootChance = 100;
 lootAmount = 5;

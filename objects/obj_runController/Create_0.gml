@@ -35,3 +35,5 @@ firstStage = true;
 resources = {};
 loot = {};
 uniqueLoot = [];
+
+uniqueChance = 1.25;

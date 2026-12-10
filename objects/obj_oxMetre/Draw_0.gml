@@ -51,6 +51,7 @@ warningY = camY + 120;
 if (oxPerc <= 0.4) {
 
 	var warningTxt = oxPerc > 0 ? "! 02 LOW !" : "!!! 02 DEPLETED !!!";
+	warningTxt = change > 0 ? "^ 02 level rising ^" : warningTxt;
 
 	if (warningFlash > 0) {
 		
@@ -63,6 +64,7 @@ if (oxPerc <= 0.4) {
 	}
 	
 	var col = warningFlash > 20 ? c_red : c_white;
+	col = change > 0 ? c_lime : col;
 
 	draw_set_font(fnt_hugeBold);
 	draw_set_halign(fa_middle);

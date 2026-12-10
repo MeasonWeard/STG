@@ -7,6 +7,8 @@ charName = scr_names_mutantBossPhase1(level);
 
 scr_char_createArrow(self, c_red);
 
+if (instance_number(obj_trapDoorControllerMutants) == 0) instance_create_layer(x, y, "Instances", obj_trapDoorControllerMutants);
+
 //boss = true;
 
 name = undefined;

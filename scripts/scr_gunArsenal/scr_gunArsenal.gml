@@ -340,6 +340,30 @@ function gun_bigSpiderGun(level, rarity) : gunInst(level, rarity) constructor {
 	
 }
 
+function gun_spiderBoss(level, rarity) : gunInst(level, rarity) constructor {
+
+	name = "Big Spider Gun"
+	
+	projSprite = spr_bulletNormal;
+	projDestroySprite = spr_bulletExplosion2;
+	auto = true;
+	fireRate = 7.6;
+	clipSize = 12;
+	reloadTime = 1.5;
+	spd = 16;
+	minAimOff = 2.2;
+	maxAimOff = 7.6;
+	recoil = 1.7;
+	stability = 0.09;
+	
+	shootSounds = [snd_electricBullet];
+	
+	damage.kin = 6;
+	damage.rad = 4;
+	damage.elec = 7;
+	
+}
+
 function gun_bigMutantGun(level, rarity) : gunInst(level, rarity) constructor {
 
 	name = "Four Guns"

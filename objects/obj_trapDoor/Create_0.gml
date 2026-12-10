@@ -8,20 +8,16 @@ spawnAmount = 0;
 
 state = "closed";
 
-celiaChance = 15;
-fourGunsChance = 5;
+char1 = obj_bertha;
+char2 = obj_celia;
+char3 = obj_fourGuns;
+
+char2Chance = 15;
+char3Chance = 5;
 
 spawn = function() {
 
 	spawnAmount = irandom_range(spawnMin, spawnMax);
 	state = "opening";
-	
-}
-
-if (instance_number(obj_trapDoorController) == 0) instance_create_layer(x, y, "Instances", obj_trapDoorController);
-
-with (obj_trapDoorController) {
-
-	array_push(doors, other);
 	
 }

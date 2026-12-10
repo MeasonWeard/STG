@@ -3,7 +3,7 @@ event_inherited();
 dropOnDestroy = false;
 player = global.player;
 
-with (obj_trapDoorController) {
+with (obj_trapDoorControllerMutants) {
 	
 	active = true;
 

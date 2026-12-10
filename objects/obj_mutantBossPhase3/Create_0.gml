@@ -31,7 +31,7 @@ sprites = {
 }
 
 ///bees!
-with (obj_trapDoorController) {
+with (obj_trapDoorControllerMutants) {
 
 	fourGunsChance += 10;
 	spawnTime -= 15;

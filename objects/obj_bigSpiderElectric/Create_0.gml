@@ -28,6 +28,7 @@ baseStats.maxHp = 120;
 baseStats.maxEnergy = 100;
 baseStats.spd = 5;
 baseStats.elecRes = -10;
+baseStats.kinRes = 8;
 baseStats.da += 5;
 
 levelUpFunc = function() {
@@ -40,6 +41,12 @@ levelUpFunc = function() {
 	if (level > 8 and level mod 4 == 0) {
 	
 		scr_skills_increaseLevel(self, skills.skill1);
+	
+	}
+	
+	if (level mod 5 == 0) {
+	
+		baseStats.kinRes += 2;
 	
 	}
 	

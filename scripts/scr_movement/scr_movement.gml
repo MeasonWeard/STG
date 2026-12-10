@@ -206,6 +206,8 @@ function scr_movement_teleport(char, xx, yy) {
 	char.x = xx;
 	char.y = yy;
 	
+	char.movedThisStep = true;
+	
 	scr_movement_updateCollisionHitBox(char);
 	scr_movement_updateMovementHitBox(char);
 	

@@ -1,3 +1,28 @@
+function scr_genUnique_getAll() {
+
+	static uniques = [
+        scr_genUnique_botanistTie,
+        scr_genUnique_botanistCoat,
+        scr_genUnique_clippers,
+        scr_genUnique_drKhaliliTie,
+        scr_genUnique_drCurieTie,
+        scr_genUnique_bigBulletMod,
+        scr_genUnique_falloutGun,
+        scr_genUnique_keyboard,
+        scr_genUnique_mechanistCoat,
+        scr_genUnique_mouse,
+        scr_genUnique_drGreenCoat,
+        scr_genUnique_styroLaser,
+        scr_genUnique_shieldedShotgun,
+        scr_genUnique_rainbowCoat,
+        scr_genUnique_chungGun,
+		scr_genUnique_chungTie
+	];
+	
+	return uniques;
+	
+}
+
 function scr_genUnique_funnyHammer(level){
 
 	var hammer = scr_genMelee_hammer(level, -1);
@@ -779,10 +804,10 @@ function scr_genUnique_chungGun(level) {
 	gun.name = "Chung-Gun";
 
 	gun.auto = true;
-	gun.clipSize = 4;
+	gun.clipSize = 5;
 	
-	gun.fireRate = 16;
-	gun.reloadTime = 0.9;
+	gun.fireRate = 15;
+	gun.reloadTime = 1;
 	gun.maxAimOff -= 1;
 	gun.recoil -= 0.6;
 	
@@ -837,5 +862,94 @@ function scr_genUnique_chungGun(level) {
 	if (scr_random_chance(extraChance * 0.5)) gun.reloadTime -= 0.1;
 	
 	return gun;
+	
+}
+
+//PLANT BOSS
+
+function scr_genUnique_chungTie(level) {
+
+	var tie = new tieInst(level, -1);
+	var stats = tie.stats;
+	
+	tie.spr = spr_tiePyro;
+	tie.name = "Chung-Tie";
+	
+	var low = 5 * max(0.5, level);
+	var high = 9 * max(0.5, level);
+	stats.maxHp = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	low = 11 * max(0.5, level);
+	high = 15 * max(0.5, level);
+	stats.maxEnergy = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	var dam = 2 + level div 7;
+	var damPerc = level * 3;
+	var res = 3 + level div 6;
+	var resPerc = 2 + level;
+	
+	var guaranteed = min(dam div 2, max(1, dam div 3));
+	
+	scr_loot_addStat(tie, "fireDam", guaranteed);
+	scr_loot_addStat(tie, "radDam", guaranteed);
+
+	repeat(dam - guaranteed * 2) {
+
+	    if (scr_random_chance(55)) {
+	        scr_loot_addStat(tie, "fireDam", 1);
+	    } else {
+	        scr_loot_addStat(tie, "radDam", 1);
+	    }
+
+	}
+	
+	guaranteed = min(res div 2, max(1, res div 3));
+	
+	scr_loot_addStat(tie, "fireRes", guaranteed);
+	scr_loot_addStat(tie, "radRes", guaranteed);
+	
+	repeat(res - guaranteed * 2) {
+	
+		if (scr_random_chance(55)) {
+			scr_loot_addStat(tie, "fireRes", 1);	
+		} else {
+			scr_loot_addStat(tie, "radRes", 1);	
+		}
+	
+	}
+	
+	var half = floor(damPerc * 0.5);
+	var extra = 0;
+	if (damPerc mod 2 != 0) extra = 1;
+	
+	stats.fireDamPerc = half + extra;
+	stats.radDamPerc = half;
+		
+	half = floor(resPerc * 0.5);
+	extra = 0;
+	if (resPerc mod 0.5 != 0) extra = 1;
+	
+	stats.fireResPerc = half + extra;
+	stats.radResPerc = half;
+	
+	var extraChance = 4 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) stats.fireDamPerc += 2;
+	if (scr_random_chance(extraChance * 0.5)) stats.fireDamPerc += 2;
+	if (scr_random_chance(extraChance * 0.25)) stats.fireDamPerc += 1;
+	
+	if (scr_random_chance(extraChance *  0.8)) stats.fireDam ++;
+	if (scr_random_chance(extraChance *  0.2)) stats.fireDam ++;
+	
+	extraChance = 3 + level * 0.25;
+	
+	if (scr_random_chance(extraChance)) stats.radDamPerc += 2;
+	if (scr_random_chance(extraChance * 0.5)) stats.radDamPerc += 2;
+	if (scr_random_chance(extraChance * 0.25)) stats.radDamPerc += 1;
+	
+	if (scr_random_chance(extraChance *  0.8)) stats.radDam ++;
+	if (scr_random_chance(extraChance *  0.2)) stats.radDam ++;
+	
+	return tie;
 	
 }
