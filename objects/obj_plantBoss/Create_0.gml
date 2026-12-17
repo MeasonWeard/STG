@@ -1,5 +1,7 @@
 event_inherited();
 
+standardAI = false;
+
 global.o2metre = instance_create_layer(0, 0, "Instances", obj_oxMetre);
 
 statWait = 8;
@@ -151,9 +153,6 @@ levelUpFunc = function() {
 	}
 
 }
-
-standardAI = false;
-
 
 //skills
 skills.skill1 = new skill_acidFlasks();

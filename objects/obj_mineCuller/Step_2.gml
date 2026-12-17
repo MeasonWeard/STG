@@ -1,0 +1,1 @@
+if (instance_number(obj_mine) == 0) tick = maxTick;

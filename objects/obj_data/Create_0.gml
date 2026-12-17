@@ -43,7 +43,7 @@ defaultSettings = {
 	resIndex: 2,
 	
 	showReloadOnCursor: true,
-	showSkillsOnCursor: false,
+	showSkillsOnCursor: true,
 	alwaysShowWeaponName: false,
 	showAmmo: 1,
 	

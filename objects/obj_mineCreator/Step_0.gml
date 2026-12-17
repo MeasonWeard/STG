@@ -16,25 +16,8 @@ if (tick > 0) {
     tick = 4;
     mines--;
 
-    //var mx;
-    //var my;
-	
-	var mx = random_range(0, room_width);
-	var my = room_height * 0.5 + random_range(-range, range);
-
-	//if (choose(true, false)) {
-
-	//    //horizontal
-	//    mx = random_range(0, room_width);
-	//    my = room_height * 0.5 + random_range(-range, range);
-
-	//} else {
-
-	//    //vertical
-	//    mx = room_width * 0.5 + random_range(-range, range);
-	//    my = random_range(0, room_height);
-
-	//}
+	var mx = random_range(pad, room_width - pad);
+	var my = random_range(pad, room_height - pad);
 
     var mine = instance_create_layer(mx, my, "Instances", obj_mine);
 	mine.faction = faction;

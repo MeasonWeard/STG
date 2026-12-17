@@ -1272,7 +1272,7 @@ function scr_genDevices_collar(level, rarity) {
 
 	var device = new deviceInst(level, rarity);
 	device.name = "Collar";
-	device.spr = spr_shieldGenerator_1;
+	device.spr = spr_collar;
 	
 	var stats = device.stats;
 	

@@ -595,11 +595,12 @@ function zone_engineering() : zone() constructor {
 
 			var sideRooms = [
 				stage_engReactor1,
-				stage_engReactor2
+				stage_engReactor2,
+				stage_engServers
 			];
 
 			var endStages = [
-				stage_wasteBoss1
+				stage_engBoss1
 			];
 
 			// build the two rings and arena junction

@@ -5,6 +5,6 @@ maxMines = 4;
 
 tick = 0;
 
-range = 390;
+pad = 80;
 
 damage = undefined;

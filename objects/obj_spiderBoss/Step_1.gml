@@ -28,52 +28,54 @@ if (extraSkillsSetup) {
 }
 
 //auro farming (regen shields but don't fight)
-if (auraFarmingTick > 0) {
-
-	teleportEnemies2 = false;
-
-	auraFarmingTick--;
-
-	alert = false;
-	standardAI = false;
+if (phase == "farming") {
 	
-	xspd = 0;
-    yspd = 0;
-	
-	if (!instance_exists(auraEffect)) {
-		auraEffect = instance_create_layer(x, y, "Instances", obj_robotBossCharge);
-		auraEffect.owner = self;
-	}
+	if (auraFarmingTick > 0) {
 
-	if (auraShieldRegenTick > 0) {
+		auraFarmingTick--;
+
+		if (!instance_exists(auraEffect)) {
+			auraEffect = instance_create_layer(x, y, "Instances", obj_robotBossCharge);
+			auraEffect.owner = self;
+		}
+
+		if (auraShieldRegenTick > 0) {
 		
-		auraShieldRegenTick--;
+			auraShieldRegenTick--;
 		
+		} else {
+	
+			auraShieldRegenTick = auraShieldRegenTime;
+			shield = min(maxShield, shield + 2);
+		
+			var heal = max(1, floor(maxHp * 0.00005) + 1);
+			var recharge = rechargeAmount;
+		
+			if (scr_random_chance(10)) {
+				heal ++;
+				recharge ++;
+			}
+		
+			scr_char_heal(self, heal);
+			scr_char_rechargeEnergy(self, recharge);
+	
+		}
+	
+		//wake up
+		if (hp < startedFarmingWithHp - 100) {
+		
+			auraFarmingTick = 0;
+		
+		}
+	
 	} else {
 	
-		auraShieldRegenTick = auraShieldRegenTime;
-		shield = min(maxShield, shield + 2);
-		
-		var heal = max(1, floor(maxHp * 0.0001) + 1);
-		
-		scr_char_heal(self, heal);
+		phase = "normal";
+	
+		if (instance_exists(auraEffect)) {
+			instance_destroy(auraEffect);
+		}
 	
 	}
-	
-	//wake up
-	if (hp < teleportedWithHp - 100) {
-		
-		auraFarmingTick = 0;
-		
-	}
-	
-} else {
-	
-	if (instance_exists(auraEffect)) {
-		instance_destroy(auraEffect);
-	}
-	
-	teleportEnemies2 = true;
-	standardAI = true;
-	
+
 }

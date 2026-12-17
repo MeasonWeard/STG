@@ -12,122 +12,11 @@ if (reaim) {
 	
 }
 
-//teleport
-if (setupTeleport) {
-
-	setupTeleport = false;
-	
-	teleportChunk = round(maxHp * 0.15);
-	teleportThreshold = maxHp - teleportChunk;
-	
-}
-
-if (hp < teleportThreshold) {
-
-	teleportThreshold -= teleportChunk;
-	
-	with (obj_trapDoorControllerRobots) {
-	
-		active = true;
-	
-	}
-
-	var tries = 0;
-	
-	var loc = scr_randomElement(teleportLocations);
-	var point = scr_randomPointInCircle(loc.xx, loc.yy, 120);
-	
-	var same = loc == lastTeleportLocation;
-	
-	while (same and tries < 60) {
-		
-		tries ++;
-		
-		loc = scr_randomElement(teleportLocations);
-		point = scr_randomPointInCircle(loc.xx, loc.yy, 120);
-		
-		if (loc != lastTeleportLocation) break;
-	
-	}
-	
-	lastTeleportLocation = loc;
-	
-	var px = point.xx;
-	var py = point.yy;
-	
-	var mir1 = instance_create_layer(x, y, "Instances", obj_teleportMirage);
-	var mir2 = instance_create_layer(px, py, "Instances", obj_teleportMirage);
-	
-	mir1.image_index = image_index;
-	mir2.image_index = image_index;
-	
-	mir1.sprite_index = spr_spiderBoss;
-	mir2.sprite_index = spr_spiderBoss;
-	
-	scr_audio_playSoundAt(snd_teleport, x, y);
-	scr_audio_playSoundAt(snd_teleport, px, py);
-	
-	scr_movement_teleport(self, px, py);
-	
-	auraFarmingTick = auraFarmingTime;
-	teleportEnemies = true;
-	teleportEnemies2 = true;
-	teleportedWithHp = hp;
-	alert = false;
-	standardAI = false;
-	
-	var mc = instance_create_layer(x, y, "Instances", obj_mineCreator);
-	mc.damage = mineDamage;
-	mc.faction = faction;
-	mc.mines = mines;
-	mc.maxMines = maxMines;
-
-}
-
-if (teleportEnemies and hp < teleportedWithHp - 50) {
-	
-	teleportEnemies = false;
-	
-	var enemies = instance_number(obj_enemy) - 1;
-	var num = max(0, ceil(enemies * 0.5) - 1);
-	
-	if (num > 0) {
-	
-		with (obj_enemy) {
-	
-			if (!instance_exists(self)) continue;
-			if (id == other.id) continue;
-		
-			var loc = other.lastTeleportLocation;
-		
-			var point = scr_randomPointInCircle(loc.xx, loc.yy, 90);
-			
-			var m1 = instance_create_layer(x, y, "Instances", obj_teleportMirage);
-			var m2 = instance_create_layer(point.xx, point.yy, "Instances", obj_teleportMirage);
-			
-			m1.sprite_index = sprite_index;
-			m1.image_index = image_index;
-			
-			m2.sprite_index = sprite_index;
-			m2.image_index = image_index;
-			
-			scr_movement_teleport(self, point.xx, point.yy);
-		
-			num --;
-		
-			if (num <= 0) break;
-	
-		}
-	
-	}
-	
-}
-
 //skills
-if (scr_timeSlicing_isMyTurn("skillCheck", skillCheckIndex)) {
+if (phase == "normal" and scr_timeSlicing_isMyTurn("skillCheck", skillCheckIndex)) {
 
-	scr_char_castSkillAtDist(self, skills.skill1, 1500, true);
-	
+	if (hp < teleportChunk) scr_char_castSkillAtDist(self, skills.skill1, 2000, true);
+
 	if (skills.skill2.canCast(self)) {
 		
 		var dist = infinity;
@@ -163,69 +52,124 @@ if (scr_timeSlicing_isMyTurn("skillCheck", skillCheckIndex)) {
 	
 }
 
-if (teleportEnemies2 and hp < teleportThreshold + teleportChunk * 0.75) {
+//teleport
+if (setupTeleport) {
 
-	if (teleportEnemies2Tick > 0) {
+	setupTeleport = false;
 	
-		teleportEnemies2Tick --;
+	teleportChunk = round(maxHp * 0.15);
+	teleportThreshold = maxHp - teleportChunk;
 	
+}
+
+if (phase == "normal" and hp < teleportThreshold) {
+
+	phase = "teleport";
+	teleportTick = teleportTime;
+	teleports = maxTeleports;
+	antimatterTick = antimatterTime;
+
+	teleportThreshold -= teleportChunk;
+	
+	var loc = chooseTeleportLocation();
+	teleport(loc);
+	
+	createMines();
+	
+	var recharge = ceil(maxEnergy * 0.25);
+	scr_char_rechargeEnergy(self, recharge);
+	
+}
+
+if (phase == "teleport") {
+
+	with (obj_trapDoorControllerRobots) {
+	
+		active = false;
+	
+	}
+
+	if (teleportTick > 0) {
+		
+		teleportTick --;
+		
 	} else {
 	
-		teleportEnemies2Tick = 420;
-
-	    var enemies = [];
-
-	    with (obj_enemy) {
-
-	        if (id == other.id) continue;
-
-	        array_push(enemies, id);
-
-	    }
-
-	    enemies = array_shuffle(enemies);
-
-	    var len = array_length(enemies);
-	    var num = ceil(len * 0.5);
-
-	    for (var i = 0; i < len and num > 0; i++) {
-
-	        var enemy = enemies[i];
-
-	        if (!instance_exists(enemy)) continue;
-
-	        with (enemy) {
-
-	            var see = scr_physics_hasLineOfSight(x, y, other.x, other.y);
-
-	            if (see) {
-
-	                var dist = point_distance(x, y, other.x, other.y);
-
-	                if (dist < 500) continue;
-
-	            }
-
-	            var loc = other.lastTeleportLocation;
-	            var point = scr_randomPointInCircle(loc.xx, loc.yy, 90);
-
-	            var m1 = instance_create_layer(x, y, "Instances", obj_teleportMirage);
-	            var m2 = instance_create_layer(point.xx, point.yy, "Instances", obj_teleportMirage);
-
-	            m1.sprite_index = sprite_index;
-	            m1.image_index = image_index;
-
-	            m2.sprite_index = sprite_index;
-	            m2.image_index = image_index;
-
-	            scr_movement_teleport(self, point.xx, point.yy);
-
-	            num--;
-
-	        }
-
-	    }
+		teleportTick = teleportTime;
+		
+		var loc = chooseTeleportLocation();
+		teleport(loc);
+		
+		teleports--;
+		antimatterTick = antimatterTime;
+		
+	}
 	
+	if (antimatterTick > 0) {
+	
+		antimatterTick--;
+		
+	} else if (antimatterTick == 0) {
+	
+		antimatterBlast();
+		antimatterTick = -1;
+	
+	}
+	
+	if (rechargeTick > 0) {
+	
+		rechargeTick--;
+	
+	} else {
+		
+		rechargeTick = rechargeTime;
+		
+		scr_char_rechargeEnergy(self, rechargeAmount);
+		
+	}
+	
+	if (teleports == 0) {
+		
+		with (obj_trapDoorControllerRobots) {
+	
+			active = true;
+			spawnTimer = 8;
+	
+		}
+		
+		if (firstTrapDoorActivate) {
+			
+			firstTrapDoorActivate = false;	
+			
+		} else {
+		
+			with(obj_trapDoorControllerRobots) {
+			
+				spawnTime = max(99, spawnTime - 6);
+			
+			}
+		
+		}
+		
+		phase = "farming";
+		auraFarmingTick = auraFarmingTime;
+		auraShieldRegenTick = auraShieldRegenTime;
+		startedFarmingWithHp = hp;
+		
+		var centreX = room_width * 0.5;
+		var centreY = room_height * 0.5;
+		
+		var loc = {
+			
+			xx: centreX,
+			yy: centreY
+			
+		}
+		
+		teleport(loc);
+		
+		
+		
 	}
 	
 }
@@ -235,40 +179,67 @@ if (hp < maxHp * 0.85) {
 
 	var balls = instance_number(obj_robotElectricBall);
 
+	var extraRate = 0;
+
+	if (phase == "teleport") {
+		
+		extraRate = 0.003;
+		
+	}
+
 	if (hp <= maxHp * 0.5) {
 	
 		electricBallsMax = 3;
-		electricBallChargeRate = 0.005;
+		electricBallChargeRate = 0.005 + extraRate;
 	
 	}
 
-	if (hp <= maxHp * 0.25) {
+	if (hp <= maxHp * 0.33) {
 	
 		electricBallsMax = 5;
-		electricBallChargeRate = 0.007;
+		electricBallChargeRate = 0.007 + extraRate;
 	
 	}
+
+	if (hp < teleportChunk) {
+	
+		electricBallsMax = 6;
+		electricBallChargeRate = 0.011 + extraRate;
+	
+	}
+	
+
 
 	if (balls < electricBallsMax and instance_exists(target)) {
 
-		var dist = point_distance(x, y, target.x, target.y);
-	
 		electricBallCharges = min(4, electricBallCharges + electricBallChargeRate);
 	
-		if (dist < 1200 and electricBallCharges >= 1) {
-		
-			electricBallCharges -= 1.01;
-		
-			var point = scr_randomPointInCircle(target.x, target.y, 300);
-		
-			var ball = instance_create_layer(point.xx, point.yy, "Instances", obj_robotElectricBall);
-			ball.owner = self;
-			ball.faction = faction;
-			ball.damage = electricBallDamage;
-			ball.radius = electricBallRadius;
+		if (energy >= 10) {
+			
+			var dist = point_distance(x, y, target.x, target.y);
 	
+			if (dist < 1200 and electricBallCharges >= 1) {
+		
+				energy = max(0, energy - 10);
+				electricBallCharges -= 1.01;
+		
+				var point = scr_randomPointInCircle(target.x, target.y, 280);
+				
+				var px = clamp(point.xx, 64, room_width - 64);
+				var py = clamp(point.yy, 64, room_height - 64);
+		
+				var ball = instance_create_layer(px, py, "Instances", obj_robotElectricBall);
+				
+				ball.owner = self;
+				ball.faction = faction;
+				ball.damage = electricBallDamage;
+				ball.radius = electricBallRadius;
+	
+			}
+		
 		}
 	
 	}
 
 }
+

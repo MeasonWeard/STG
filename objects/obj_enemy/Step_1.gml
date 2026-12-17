@@ -38,6 +38,7 @@ if (enemySetup) {
 		
 			var newChar = instance_create_layer(x, y, "Instances", obj);
 			newChar.inheritedLevel = lvl;
+			newChar.dropOnDestroy = dropOnDestroy;
 			
 			newChar.hashCellX = hashCellX;
 			newChar.hashCellY = hashCellY;
