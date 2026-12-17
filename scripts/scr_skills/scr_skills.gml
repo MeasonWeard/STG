@@ -1162,7 +1162,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 
 	function skill_thermiteCharge() : skill() constructor {
 		
-		name = "Thermit Charge";
+		name = "Thermite Charge";
 		key = "thermiteCharge";
 		icon = spr_icon_thermite;
 		maxLevel = 12;
@@ -1974,6 +1974,66 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 
 			return true;
 
+		}
+	
+	}
+		
+	function skill_naniteSwarm() : skill() constructor {
+	
+		name = "Nanite Swarm";
+		key = "naniteSwarm";
+		icon = spr_icon_miniSpiders;
+		
+		levelReq = 10;
+		
+		maxLevel = 10;
+	
+		cooldownTime = 27;
+		energyCost = 82;
+		
+		reduction = 5;
+		damage = 1;
+		radius = 1000;
+		
+		description = "A swarm of nanobots degrades enemy protective layers,\nreducing their resistance to fire, chemicals and radiation.";
+		description += "\nDeals non-elemental damage that ignores all resistances.\nThe frequency of damage"
+		description += "is faster for enemies with more\nmaximum health.";
+		
+		static formatStatsDescription = function() {
+			
+			statsDescription = "Damage: " + string(damage);
+			statsDescription += "\n\nFire Resistance: -" + string(reduction);
+			statsDescription += "\nChemical Resistance: -" + string(reduction);
+			statsDescription += "\nRadiation Resistance: -" + string(reduction);
+			
+		}
+		
+		static setupFunc = function() {
+		
+			reduction = 4 + (level - 1) * 2;
+			
+			damage = level;
+			
+			energyCost = 72 + (level - 1) * 4;
+		
+		}
+		
+		static castFunc = function(source) {
+		
+			if (!instance_exists(source)) return false;
+			
+			var swarm = instance_create_layer(source.x, source.y, "Instances", obj_naniteSwarm);
+			
+			swarm.owner = source;
+			swarm.faction = source.faction;
+			swarm.reduction = reduction;
+			swarm.finalRadius = radius;
+			swarm.damage = damage;
+			
+			scr_audio_playSoundAt(snd_nanites, source.x, source.y);
+			
+			return true;
+		
 		}
 	
 	}
@@ -3285,7 +3345,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		name = "Cybernetic Augmentation";
 		key = "cyberneticAugmentation";
 
-		icon = spr_icon_miniSpiders;
+		icon = spr_icon_targetingMonocle;
 		txtCol = c_white;
 		levelReq = 10;
 		maxLevel = 12;
@@ -3293,7 +3353,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		flatDam = 0;
 		damPerc = 0;
 		
-		description = "Biological summons count as mechanical.";
+		description = "Biological summons count as mechanical as well as biological.";
 		description += "\nAll mechanical summons gain flat electric damage."
 	
 		static formatStatsDescription = function() {

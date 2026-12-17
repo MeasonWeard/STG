@@ -1,7 +1,7 @@
 if (instance_exists(owner) and active) {
 	
 	if (variable_instance_exists(owner, modName)) {
-		variable_instance_set(owner, modName, noone);
+		variable_instance_set(owner, modName, undefined);
 	}
 	
 	owner.finalStats[$ statKey] -= amount;

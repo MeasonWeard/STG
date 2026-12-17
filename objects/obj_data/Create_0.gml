@@ -626,6 +626,7 @@ skillConstructors = {
 	emp: skill_EMP, //eng
 	mech: skill_mech, //end
 	miniSpiders: skill_miniSpiders, //eng
+	naniteSwarm: skill_naniteSwarm, //eng
 	
 	rubberBoots: skill_rubberBoots, //eng
 	guardianArray: skill_guardianArray, //eng

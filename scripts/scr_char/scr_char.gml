@@ -723,31 +723,31 @@ function scr_char_hasTag(char, tag) {
 
 function scr_char_addStatMod(char, statKey, amount, timer, modName) {
 
-		if (!instance_exists(char)) exit;
+	if (!instance_exists(char)) exit;
 
-		if (!variable_instance_exists(char, modName)) variable_instance_set(char, modName, noone);
+	if (!variable_instance_exists(char, modName)) variable_instance_set(char, modName, noone);
 		
-		var modVar = variable_instance_get(char, modName);
+	var modVar = variable_instance_get(char, modName);
 		
-		if (!instance_exists(modVar)) {
+	if (!instance_exists(modVar)) {
 			
-			var statMod = instance_create_layer(char.x, char.y, "Instances", obj_statModifier);
+		var statMod = instance_create_layer(char.x, char.y, "Instances", obj_statModifier);
 			
-			statMod.owner = char;
-			statMod.statKey = statKey;
-			statMod.modName = modName;
-			statMod.amount = amount;
-			statMod.timer = timer;
+		statMod.owner = char;
+		statMod.statKey = statKey;
+		statMod.modName = modName;
+		statMod.amount = amount;
+		statMod.timer = timer;
 
-			variable_instance_set(char, modName, statMod);
+		variable_instance_set(char, modName, statMod);
 			
-			array_push(char.statMods, statMod);
+		array_push(char.statMods, statMod);
 
-		} else {
+	} else {
 		
-			modVar.timer = timer;
+		modVar.timer = timer;
 		
-		}
+	}
 			
 }
 
