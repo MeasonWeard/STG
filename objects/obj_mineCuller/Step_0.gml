@@ -15,17 +15,25 @@ if (tick > 0) {
 	}
 	
 	var len = array_length(mines);
-	
+
 	if (len == 0) exit;
 	
-	array_shuffle(mines);
+	mines = array_shuffle(mines);
 	
-	var mine = mines[0];
+    for (var i = 0; i < len; i++) {
+
+        var mine = mines[i];
+
+        if (!instance_exists(mine)) continue;
+		
+        instance_destroy(mine);
+
+        break;
+
+    }
 	
-	//mine.detonate();
+	var total = instance_number(obj_mine);
 	
-	instance_destroy(mine);
-	
-	tick = round(max(maxTick * 0.5, maxTick - (len - 1) * 2));
+	tick = round(max(maxTick * 0.5, maxTick - (total) * 2));
 	
 }

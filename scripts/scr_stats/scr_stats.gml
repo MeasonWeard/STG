@@ -821,58 +821,112 @@ function scr_stats_alterStat(struct, key, amount) {
 
 }
 
-function scr_stats_copyDamageBonuses(source, dest) {
-	
+function scr_stats_copyDamageBonuses(source, dest, additive = true) {
+
 	if (!is_struct(source) or !is_struct(dest)) exit;
-	
-	dest.kinDam = source.kinDam;
-	dest.fireDam = source.fireDam;
-	dest.chemDam = source.chemDam;
-	dest.elecDam = source.elecDam;
-	dest.radDam = source.radDam;
-	
+
+	if (additive) {
+
+		dest.kinDam += source.kinDam;
+		dest.fireDam += source.fireDam;
+		dest.chemDam += source.chemDam;
+		dest.elecDam += source.elecDam;
+		dest.radDam += source.radDam;
+
+	} else {
+
+		dest.kinDam = source.kinDam;
+		dest.fireDam = source.fireDam;
+		dest.chemDam = source.chemDam;
+		dest.elecDam = source.elecDam;
+		dest.radDam = source.radDam;
+
+	}
+
 }
 
-function scr_stats_copyDamageMultipliers(source, dest) {
-	
+function scr_stats_copyDamageMultipliers(source, dest, additive = true) {
+
 	if (!is_struct(source) or !is_struct(dest)) exit;
-	
-	dest.kinDamPerc = source.kinDamPerc;
-	dest.fireDamPerc = source.fireDamPerc;
-	dest.chemDamPerc = source.chemDamPerc;
-	dest.elecDamPerc = source.elecDamPerc;
-	dest.radDamPerc = source.radDamPerc;
-	
-	dest.meleeDamPerc = source.meleeDamPerc;
-	dest.gunDamPerc = source.gunDamPerc;
-	
+
+	if (additive) {
+
+		dest.kinDamPerc += source.kinDamPerc;
+		dest.fireDamPerc += source.fireDamPerc;
+		dest.chemDamPerc += source.chemDamPerc;
+		dest.elecDamPerc += source.elecDamPerc;
+		dest.radDamPerc += source.radDamPerc;
+
+		dest.meleeDamPerc += source.meleeDamPerc;
+		dest.gunDamPerc += source.gunDamPerc;
+
+	} else {
+
+		dest.kinDamPerc = source.kinDamPerc;
+		dest.fireDamPerc = source.fireDamPerc;
+		dest.chemDamPerc = source.chemDamPerc;
+		dest.elecDamPerc = source.elecDamPerc;
+		dest.radDamPerc = source.radDamPerc;
+
+		dest.meleeDamPerc = source.meleeDamPerc;
+		dest.gunDamPerc = source.gunDamPerc;
+
+	}
+
 }
 
-function scr_stats_copyResistanceBonuses(source, dest) {
-	
+function scr_stats_copyResistanceBonuses(source, dest, additive = true) {
+
 	if (!is_struct(source) or !is_struct(dest)) exit;
-	
-	dest.kinRes = source.kinRes;
-	dest.fireRes = source.fireRes;
-	dest.chemRes = source.chemRes;
-	dest.elecRes = source.elecRes;
-	dest.radRes = source.radRes;
-	
-	dest.projRes = source.projRes;
-	dest.meleeRes = source.meleeRes;
-	
+
+	if (additive) {
+
+		dest.kinRes += source.kinRes;
+		dest.fireRes += source.fireRes;
+		dest.chemRes += source.chemRes;
+		dest.elecRes += source.elecRes;
+		dest.radRes += source.radRes;
+
+		dest.projRes += source.projRes;
+		dest.meleeRes += source.meleeRes;
+
+	} else {
+
+		dest.kinRes = source.kinRes;
+		dest.fireRes = source.fireRes;
+		dest.chemRes = source.chemRes;
+		dest.elecRes = source.elecRes;
+		dest.radRes = source.radRes;
+
+		dest.projRes = source.projRes;
+		dest.meleeRes = source.meleeRes;
+
+	}
+
 }
 
-function scr_stats_copyResistanceMultipliers(source, dest) {
-	
+function scr_stats_copyResistanceMultipliers(source, dest, additive = true) {
+
 	if (!is_struct(source) or !is_struct(dest)) exit;
-	
-	dest.kinResPerc = source.kinResPerc;
-	dest.fireResPerc = source.fireResPerc;
-	dest.chemResPerc = source.chemResPerc;
-	dest.elecResPerc = source.elecResPerc;
-	dest.radResPerc = source.radResPerc;
-	
+
+	if (additive) {
+
+		dest.kinResPerc += source.kinResPerc;
+		dest.fireResPerc += source.fireResPerc;
+		dest.chemResPerc += source.chemResPerc;
+		dest.elecResPerc += source.elecResPerc;
+		dest.radResPerc += source.radResPerc;
+
+	} else {
+
+		dest.kinResPerc = source.kinResPerc;
+		dest.fireResPerc = source.fireResPerc;
+		dest.chemResPerc = source.chemResPerc;
+		dest.elecResPerc = source.elecResPerc;
+		dest.radResPerc = source.radResPerc;
+
+	}
+
 }
 
 function scr_stats_orderStatKeys(keysArray) {

@@ -1,7 +1,14 @@
 // Inherit the parent event
 event_inherited();
 
-scr_char_standardDrops(self, obj_res_metals, obj_res_chip, 1);
+scr_char_standardDrops(self, obj_res_metals, obj_res_chip, 2);
+scr_char_standardDrops(self, obj_res_metals, obj_res_chip, 2);
+scr_char_standardDrops(self, obj_res_metals, obj_res_chip, 2);
+
+var uniques = [];
+array_push(uniques, scr_genUnique_electronGun);
+
+scr_char_dropUnique(uniques, level);
 
 with (obj_trapDoorControllerRobots) {
 

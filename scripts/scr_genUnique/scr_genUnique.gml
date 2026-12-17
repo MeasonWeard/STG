@@ -16,7 +16,8 @@ function scr_genUnique_getAll() {
         scr_genUnique_shieldedShotgun,
         scr_genUnique_rainbowCoat,
         scr_genUnique_chungGun,
-		scr_genUnique_chungTie
+		scr_genUnique_chungTie,
+		scr_genUnique_electronGun
 	];
 	
 	return uniques;
@@ -32,175 +33,6 @@ function scr_genUnique_funnyHammer(level){
 	
 	return hammer;
 
-}
-
-//PLANT BOSS
-
-function scr_genUnique_botanistTie(level) {
-
-	var tie = new tieInst(level, -1);
-	
-	var stats = tie.stats;
-	
-	tie.name = "Botanist's Tie";
-	tie.spr = spr_tieChemistry;
-	
-	//hp and energy
-	var low = 11 * max(0.5, level);
-	var high = 15 * max(0.5, level);
-	stats.maxHp = irandom_range_biased(low, high, LOOT_BIAS);
-	
-	low = 6 * max(0.5, level);
-	high = 10 * max(0.5, level);
-	stats.maxEnergy = irandom_range_biased(low, high, LOOT_BIAS);
-	
-	//melee damage
-	
-	var meleeDam = 1 + level div 2;
-	
-	var extraChance = 4 + level * 0.4;
-	
-	if (scr_random_chance(extraChance)) meleeDam += 1;
-	if (scr_random_chance(extraChance * 0.25)) meleeDam += 1;
-	if (scr_random_chance(extraChance * 0.1)) meleeDam += 1;
-	
-	stats.meleeDamPerc = meleeDam;
-	
-	//lifesteal
-	
-	var lifeSteal = 1 + level div 4;
-	extraChance = 3 + level * 0.4;
-	
-	if (scr_random_chance(extraChance)) lifeSteal += 1;
-	if (scr_random_chance(extraChance * 0.25)) lifeSteal += 1;
-	if (scr_random_chance(extraChance * 0.1)) lifeSteal += 1;
-	
-	stats.meleeLifeSteal = lifeSteal;
-	
-	//energy regen
-	
-	var regen = 1 + min(level, 15) * 0.1 + max(0, level - 15) * 0.05;
-	extraChance = 2 + level * 0.4;
-	
-	if (scr_random_chance(extraChance)) regen += 0.2;
-	if (scr_random_chance(extraChance * 0.25)) regen += 0.2;
-	if (scr_random_chance(extraChance * 0.1)) regen += 0.2;
-	
-	stats.energyRegen = regen;
-	
-	//return
-	
-	return tie;
-	
-}
-
-function scr_genUnique_botanistCoat(level) {
-
-	var coat = new coatInst(level, -1);
-	coat.name = "Botanist's Coat";
-	coat.spr = spr_coatChem;
-	
-	var stats = coat.stats;
-	
-	scr_genCoats_addBasicStats(coat, level, -1);
-	
-	//hp
-	stats.maxHp = 10 + floor(level * 0.5);
-	
-	//resistances
-	stats.meleeRes += 2 + level div 8;
-	
-	stats.kinRes = 5 + level div 5;
-	stats.chemRes = 5 + level div 5;
-	
-	var extraChance = 4 + level * 0.8;
-	
-	if (scr_random_chance(extraChance)) stats.kinRes += 1;
-	if (scr_random_chance(extraChance * 0.5)) stats.kinRes += 1;
-	
-	if (scr_random_chance(extraChance)) stats.chemRes += 1;
-	if (scr_random_chance(extraChance * 0.5)) stats.chemRes += 1;
-	
-	//melee lifesteal
-	
-	stats.meleeLifeSteal = 1;
-	
-	extraChance = 2 + level * 0.7;
-	
-	if (scr_random_chance(extraChance)) stats.meleeLifeSteal += 1;
-	if (scr_random_chance(extraChance * 0.5)) stats.meleeLifeSteal += 1;
-	
-	//energy regen
-	stats.energyRegen = 0.5;
-	
-	if (scr_random_chance(extraChance)) stats.energyRegen += 0.1;
-	if (scr_random_chance(extraChance * 0.5)) stats.energyRegen += 0.1;
-	
-	return coat;
-	
-}
-
-function scr_genUnique_clippers(level) {
-
-	var melee = new melee_cleaver(level, -1);
-	melee.name = "Clippers";
-	melee.spr = spr_clippers;
-	
-	melee.hitSounds = global.data.soundProfiles.cut;
-	
-	var extraChance = 5 + level * 0.8;
-	
-	//charges
-	
-	melee.maxCharges += 1;
-	if (scr_random_chance(extraChance * 0.5)) melee.maxCharges += 1;
-	
-	//lifesteal
-	
-	var lifeSteal = 3 + floor(level * 0.36);
-	
-	if (scr_random_chance(extraChance)) lifeSteal += 1;
-	if (scr_random_chance(extraChance * 0.5)) lifeSteal += 1;
-	if (scr_random_chance(extraChance * 0.2)) lifeSteal += 1;
-	
-	melee.bonusStats.meleeLifeSteal = lifeSteal;
-
-	//attack rate
-
-	melee.attackRate = 2.5;
-
-	if (scr_random_chance(extraChance * 0.8)) melee.attackRate += 0.1;
-	if (scr_random_chance(extraChance * 0.5)) melee.attackRate += 0.2;
-	if (scr_random_chance(extraChance * 0.2)) melee.attackRate += 0.2;
-	
-	//recharge
-	
-	if (scr_random_chance(extraChance * 0.8)) melee.rechargeTime -= 0.1;
-	if (scr_random_chance(extraChance * 0.5)) melee.rechargeTime -= 0.05;
-	if (scr_random_chance(extraChance * 0.2)) melee.rechargeTime -= 0.05;
-	
-	//kill threshold
-	
-	melee.killThreshold += 2;
-	
-	if (scr_random_chance(extraChance * 1.2)) melee.killThreshold += 1;
-	if (scr_random_chance(extraChance * 0.6)) melee.killThreshold += 1;
-	
-	
-	//damage
-	
-	var dam = 16 + floor(level * 0.1);
-	
-	scr_weapons_setBaseDamage(melee, dam, "kin");
-	
-	var baseDamage = melee.baseDamage;
-	var damageRange = scr_weapons_calculateBonusDamage(baseDamage, level);
-	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
-	
-	melee.damage.kin += bonusDamage;
-	
-	return melee;
-	
 }
 
 //ALIEN BOSS
@@ -867,6 +699,173 @@ function scr_genUnique_chungGun(level) {
 
 //PLANT BOSS
 
+function scr_genUnique_botanistTie(level) {
+
+	var tie = new tieInst(level, -1);
+	
+	var stats = tie.stats;
+	
+	tie.name = "Botanist's Tie";
+	tie.spr = spr_tieChemistry;
+	
+	//hp and energy
+	var low = 11 * max(0.5, level);
+	var high = 15 * max(0.5, level);
+	stats.maxHp = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	low = 6 * max(0.5, level);
+	high = 10 * max(0.5, level);
+	stats.maxEnergy = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	//melee damage
+	
+	var meleeDam = 1 + level div 2;
+	
+	var extraChance = 4 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) meleeDam += 1;
+	if (scr_random_chance(extraChance * 0.25)) meleeDam += 1;
+	if (scr_random_chance(extraChance * 0.1)) meleeDam += 1;
+	
+	stats.meleeDamPerc = meleeDam;
+	
+	//lifesteal
+	
+	var lifeSteal = 1 + level div 4;
+	extraChance = 3 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) lifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.25)) lifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.1)) lifeSteal += 1;
+	
+	stats.meleeLifeSteal = lifeSteal;
+	
+	//energy regen
+	
+	var regen = 1 + min(level, 15) * 0.1 + max(0, level - 15) * 0.05;
+	extraChance = 2 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) regen += 0.2;
+	if (scr_random_chance(extraChance * 0.25)) regen += 0.2;
+	if (scr_random_chance(extraChance * 0.1)) regen += 0.2;
+	
+	stats.energyRegen = regen;
+	
+	//return
+	
+	return tie;
+	
+}
+
+function scr_genUnique_botanistCoat(level) {
+
+	var coat = new coatInst(level, -1);
+	coat.name = "Botanist's Coat";
+	coat.spr = spr_coatChem;
+	
+	var stats = coat.stats;
+	
+	scr_genCoats_addBasicStats(coat, level, -1);
+	
+	//hp
+	stats.maxHp = 10 + floor(level * 0.5);
+	
+	//resistances
+	stats.meleeRes += 2 + level div 8;
+	
+	stats.kinRes = 5 + level div 5;
+	stats.chemRes = 5 + level div 5;
+	
+	var extraChance = 4 + level * 0.8;
+	
+	if (scr_random_chance(extraChance)) stats.kinRes += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.kinRes += 1;
+	
+	if (scr_random_chance(extraChance)) stats.chemRes += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.chemRes += 1;
+	
+	//melee lifesteal
+	
+	stats.meleeLifeSteal = 1;
+	
+	extraChance = 2 + level * 0.7;
+	
+	if (scr_random_chance(extraChance)) stats.meleeLifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.5)) stats.meleeLifeSteal += 1;
+	
+	//energy regen
+	stats.energyRegen = 0.5;
+	
+	if (scr_random_chance(extraChance)) stats.energyRegen += 0.1;
+	if (scr_random_chance(extraChance * 0.5)) stats.energyRegen += 0.1;
+	
+	return coat;
+	
+}
+
+function scr_genUnique_clippers(level) {
+
+	var melee = new melee_cleaver(level, -1);
+	melee.name = "Clippers";
+	melee.spr = spr_clippers;
+	
+	melee.hitSounds = global.data.soundProfiles.cut;
+	
+	var extraChance = 5 + level * 0.8;
+	
+	//charges
+	
+	melee.maxCharges += 1;
+	if (scr_random_chance(extraChance * 0.5)) melee.maxCharges += 1;
+	
+	//lifesteal
+	
+	var lifeSteal = 3 + floor(level * 0.36);
+	
+	if (scr_random_chance(extraChance)) lifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.5)) lifeSteal += 1;
+	if (scr_random_chance(extraChance * 0.2)) lifeSteal += 1;
+	
+	melee.bonusStats.meleeLifeSteal = lifeSteal;
+
+	//attack rate
+
+	melee.attackRate = 2.5;
+
+	if (scr_random_chance(extraChance * 0.8)) melee.attackRate += 0.1;
+	if (scr_random_chance(extraChance * 0.5)) melee.attackRate += 0.2;
+	if (scr_random_chance(extraChance * 0.2)) melee.attackRate += 0.2;
+	
+	//recharge
+	
+	if (scr_random_chance(extraChance * 0.8)) melee.rechargeTime -= 0.1;
+	if (scr_random_chance(extraChance * 0.5)) melee.rechargeTime -= 0.05;
+	if (scr_random_chance(extraChance * 0.2)) melee.rechargeTime -= 0.05;
+	
+	//kill threshold
+	
+	melee.killThreshold += 2;
+	
+	if (scr_random_chance(extraChance * 1.2)) melee.killThreshold += 1;
+	if (scr_random_chance(extraChance * 0.6)) melee.killThreshold += 1;
+	
+	
+	//damage
+	
+	var dam = 16 + floor(level * 0.1);
+	
+	scr_weapons_setBaseDamage(melee, dam, "kin");
+	
+	var baseDamage = melee.baseDamage;
+	var damageRange = scr_weapons_calculateBonusDamage(baseDamage, level);
+	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
+	
+	melee.damage.kin += bonusDamage;
+	
+	return melee;
+	
+}
+
 function scr_genUnique_chungTie(level) {
 
 	var tie = new tieInst(level, -1);
@@ -951,5 +950,61 @@ function scr_genUnique_chungTie(level) {
 	if (scr_random_chance(extraChance *  0.2)) stats.radDam ++;
 	
 	return tie;
+	
+}
+
+//ROBOT BOSS
+
+function scr_genUnique_electronGun(level) {
+	
+	var gun = new gun_shotgun(level, -1);
+	
+	gun.name = "Electron Gun";
+	gun.shootSounds = global.data.soundProfiles.emp;
+	
+	gun.blastSpread -= 3;
+	gun.blastProjectiles += 6;
+	gun.clipSize = 1;
+	gun.reloadTime = 1.9;
+	gun.range += 120;
+	gun.fireRate = 99;
+	
+	gun.baseDamage = 9;
+	gun.damage.kin = 0;
+	gun.damage.elec = gun.baseDamage;
+	
+	var damageRange = scr_weapons_calculateBonusDamage(gun.baseDamage, level);
+	var bonusDamage = irandom_range(damageRange.low, damageRange.high);
+	
+	gun.damage.elec += bonusDamage;
+	
+	if (level >= 4) {
+	
+		bonusDamage = 1 + level div 6;
+		
+		gun.damage.rad = bonusDamage;
+	
+	}
+	
+	//extras
+	
+	var extraChance = 4 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) gun.damage.elec ++;
+	if (scr_random_chance(extraChance * 0.25)) gun.damage.elec ++;
+	if (scr_random_chance(extraChance * 0.1)) gun.damage.elec ++;
+	
+	if (scr_random_chance(extraChance * 0.2)) gun.damage.rad ++;
+	if (scr_random_chance(extraChance * 0.1)) gun.damage.rad ++;
+	
+	if (scr_random_chance(extraChance)) gun.reloadTime -= 0.05;
+	if (scr_random_chance(extraChance * 0.5)) gun.reloadTime -= 0.05;
+	if (scr_random_chance(extraChance * 0.25)) gun.reloadTime -= 0.05;
+	if (scr_random_chance(extraChance * 0.1)) gun.reloadTime -= 0.025;
+	
+	if (scr_random_chance(extraChance * 0.25)) gun.blastProjectiles ++;
+	if (scr_random_chance(extraChance * 0.05)) gun.blastProjectiles ++;
+	
+	return gun;
 	
 }

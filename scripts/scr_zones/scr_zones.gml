@@ -580,13 +580,13 @@ function zone_engineering() : zone() constructor {
 
 			map = scr_mapGen_createBlankMap(mapW, mapH);
 
-			//var halls = [stage_engBoss1];
+			var halls = [stage_engBoss1];
 
-			var halls = [
-				stage_engHall1,
-				stage_engHall2,
-				stage_engHall3
-			];
+			//var halls = [
+			//	stage_engHall1,
+			//	stage_engHall2,
+			//	stage_engHall3
+			//];
 
 			var arenas = [
 				stage_engMachines1,

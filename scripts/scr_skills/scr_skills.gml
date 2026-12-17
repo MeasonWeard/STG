@@ -404,6 +404,35 @@ function scr_skills_applyBioBomb(inst, source, pools) {
 	}
 	
 }
+
+function scr_skills_applyCyberneticAugmentation(inst, source, baseDam) {
+
+	if (!instance_exists(inst)) exit;
+
+	var sk = scr_skills_findCharSkill("cyberneticAugmentation", source);
+			
+	if (is_struct(sk)) {
+		
+		//check for bio
+		if (scr_char_hasTag(inst, "bio") and !scr_char_hasTag(inst, "mech")) {
+			
+			array_push(inst.tags, "mech");
+			
+		}
+		
+		var flatDam = sk.flatDam;
+		var damPerc = sk.damPerc;
+				
+		var dec = damPerc * 0.01;
+		var bonusDam = ceil(dec * baseDam);
+		
+		var totalDam = flatDam + bonusDam;
+		
+		inst.baseStats.elecDam += totalDam;
+		
+	}
+	
+}
 	
 function scr_skills_applyIonizingField(inst, source) {
 
@@ -516,7 +545,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			statsDescription += "\n\nCapsule Damage: " + string(damage.kin) + " kinetic, " + string(damage.rad) + " radiation";
 			statsDescription += "\nExplosion Damage: " + string(damage.kin) + " kinetic, " + string(damage.rad) + " radiation";
 
-			
 		}
 	
 		static setupFunc = function(source) {
@@ -817,7 +845,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			//flashpoint
 			if (is_struct(flashpointDam)) {
-				//scr_testSound();
+
 				var bg = instance_create_layer(xx, yy, "Instances", obj_burningGround);
 				bg.source = source;
 				bg.damage = flashpointDam;
@@ -1563,6 +1591,10 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
+			
+			//cyb aug
+			var baseDam = kinDam + chemDam;
+			scr_skills_applyCyberneticAugmentation(inst, source, baseDam);
 
 			if (instance_exists(inst)) return true;
 
@@ -1660,13 +1692,15 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			//flashpoint
 			if (is_struct(flashpointDam)) {
-				//scr_testSound();
+
 				var bg = instance_create_layer(inst.x, inst.y, "Instances", obj_burningGround);
+				
 				bg.source = source;
 				bg.damage = flashpointDam;
 				bg.radius = 120;
 				bg.faction = source.faction;
 				bg.life = 4;
+				
 			
 			}
 			
@@ -1676,6 +1710,10 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
+			
+			//cyb aug
+			var baseDam = kinDam + chemDam;
+			scr_skills_applyCyberneticAugmentation(inst, source, baseDam);
 
 			scr_audio_playSoundAt(snd_alienShoot2, xx, yy);
 
@@ -1765,6 +1803,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
+			
+			//cyb aug
+			scr_skills_applyCyberneticAugmentation(inst, source, kinDam);
 
 			if (instance_exists(inst)) return true;
 
@@ -2101,7 +2142,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			//flashpoint
 			if (is_struct(flashpointDam)) {
-				//scr_testSound();
+
 				var bg = instance_create_layer(source.x, source.y, "Instances", obj_burningGround);
 				bg.source = source;
 				bg.damage = flashpointDam;
@@ -2210,7 +2251,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			//flashpoint
 			if (is_struct(flashpointDam)) {
-				//scr_testSound();
+
 				var bg = instance_create_layer(inst.x, inst.y, "Instances", obj_burningGround);
 				bg.source = source;
 				bg.damage = flashpointDam;
@@ -2226,6 +2267,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
+			
+			//cyb aug
+			scr_skills_applyCyberneticAugmentation(inst, source, kinDam);
 
 			if (instance_exists(inst)) return true;
 
@@ -2309,6 +2353,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//irradiated
 			scr_skills_applyIonizingField(inst, source);
 			scr_skills_applyVolatile(inst, source);
+			
+			//cyb aug
+			scr_skills_applyCyberneticAugmentation(inst, source, kinDam);
 
 			if (instance_exists(inst)) return true;
 
@@ -3233,6 +3280,39 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 
 	#region engineering
 
+	function skill_cyberneticAugmentation() : skill() constructor {
+		
+		name = "Cybernetic Augmentation";
+		key = "cyberneticAugmentation";
+
+		icon = spr_icon_miniSpiders;
+		txtCol = c_white;
+		levelReq = 10;
+		maxLevel = 12;
+		
+		flatDam = 0;
+		damPerc = 0;
+		
+		description = "Biological summons count as mechanical.";
+		description += "\nAll mechanical summons gain flat electric damage."
+	
+		static formatStatsDescription = function() {
+
+			statsDescription = "Electric damage: " + string(flatDam) + " + " + string(damPerc) + "% of base damage";
+		
+		}
+	
+		static setupFunc = function(source) {
+	
+			flatDam = level;
+			damPerc = 10 + (level - 1) * 2;
+			
+			if (level == maxLevel) damPerc ++;
+	
+		}
+		
+	}
+
 	function skill_targetingMonocle() : skill() constructor {
 
 		name = "Targeting Monocle";
@@ -3308,7 +3388,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 	
 			};
 			
-			if (level == maxLevel) passives.projRes = 15;
+			if (level == maxLevel) passives.projRes = 10;
 	
 		}
 	

@@ -634,7 +634,8 @@ skillConstructors = {
 	gunsmith: skill_gunsmith, //eng
 	targetingMonocle: skill_targetingMonocle, //eng
 	incendiaryBullets: skill_incendiaryBullets, // eng
-	electricBullets: skill_electricBullets // eng
+	electricBullets: skill_electricBullets, // eng
+	cyberneticAugmentation: skill_cyberneticAugmentation // eng
 	
 };
 
