@@ -3316,7 +3316,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			passives = {
 			
-				radRes: 2 + level
+				radRes: 2 + level * 2
 			
 			}
 	
