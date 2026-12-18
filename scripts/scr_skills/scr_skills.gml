@@ -2151,7 +2151,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		levelReq = 5;
 		
 		maxCharges = 1;
-		cooldownTime = 4.5;
+		cooldownTime = 4.2;
 		energyCost = 60;
 		radius = 400;
 		muchBonus = 10;
