@@ -30,8 +30,42 @@ while (damTick >= 1) {
 
     damTick -= 1;
 
-    owner.hp -= damage;
+	var boss = scr_char_hasTag(owner, "boss");
+	var alert = false;
 
-    scr_ui_damageNumbers(damage, owner);
+	if (boss) {
+
+		owner.hp -= damage;
+		scr_ui_damageNumbers(damage, owner);
+		alert = true;
+
+	} else {
+		
+		var half = ceil(owner.maxHp * 0.5);
+		var actualDam = clamp(owner.hp - half, 0, damage);
+
+		if (actualDam > 0) {
+
+		    owner.hp -= actualDam;
+		    scr_ui_damageNumbers(actualDam, owner);
+			alert = true;
+
+		}
+		
+	}
+	
+	if (!owner.alert) {
+		
+		if (variable_instance_exists(owner, "standardAI") and owner.standardAI == true) {
+	
+				owner.alert = true;
+			
+				if (variable_instance_exists(owner, "alertAllies") and owner.alertAllies == true) {
+					scr_ai_alertAllies(owner, owner.detectionDist * 0.5);
+				}
+	
+		}
+	
+	}
 
 }

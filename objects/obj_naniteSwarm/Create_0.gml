@@ -17,3 +17,12 @@ checkTick = 0;
 checkIndex = 0;
 checkAmount = 0;
 checkInterval = 12;
+
+
+orbitRadius = 128;
+
+startX = x;
+startY = y;
+
+destX = startX;
+destY = startY;

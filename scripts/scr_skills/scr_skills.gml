@@ -1994,10 +1994,12 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		reduction = 5;
 		damage = 1;
 		radius = 1000;
+		range = 160;
 		
 		description = "A swarm of nanobots degrades enemy protective layers,\nreducing their resistance to fire, chemicals and radiation.";
 		description += "\nDeals non-elemental damage that ignores all resistances.\nThe frequency of damage"
 		description += "is faster for enemies with more\nmaximum health.";
+		description += "\nExcluding bosses, cannot reduce enemies below 50% of their maximum health.";
 		
 		static formatStatsDescription = function() {
 			
@@ -2022,7 +2024,21 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		
 			if (!instance_exists(source)) return false;
 			
-			var swarm = instance_create_layer(source.x, source.y, "Instances", obj_naniteSwarm);
+			var aimX = source.aimX;
+			var aimY = source.aimY;
+		
+			var gunX = source.gunX;
+			var gunY = source.gunY;
+		
+			var dir = point_direction(gunX, gunY, aimX, aimY);
+		
+			var aimDist = point_distance(gunX, gunY, aimX, aimY);
+			var dist = min(range, aimDist);
+		
+			var xx = gunX + lengthdir_x(dist, dir);
+			var yy = gunY + lengthdir_y(dist, dir);
+			
+			var swarm = instance_create_layer(xx, yy, "Instances", obj_naniteSwarm);
 			
 			swarm.owner = source;
 			swarm.faction = source.faction;

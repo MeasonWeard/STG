@@ -1,14 +1,21 @@
-if (instance_exists(owner)) {
+var dist = point_distance(x, y, destX, destY);
 
-    var dist = point_distance(x, y, owner.x, owner.y);
-    var dir = point_direction(x, y, owner.x, owner.y);
+if (dist <= spd) {
 
-    var move = min(spd, dist);
+    var point = scr_randomPointInCircle(startX, startY, orbitRadius);
 
-    x += lengthdir_x(move, dir);
-    y += lengthdir_y(move, dir);
+    destX = point.xx;
+    destY = point.yy;
+
+    dist = point_distance(x, y, destX, destY);
 
 }
+
+var dir = point_direction(x, y, destX, destY);
+var move = min(spd, dist);
+
+x += lengthdir_x(move, dir);
+y += lengthdir_y(move, dir);
 
 if (radius < finalRadius) {
 
