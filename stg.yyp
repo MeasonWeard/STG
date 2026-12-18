@@ -1002,6 +1002,7 @@
     {"id":{"name":"spr_icon_medicalSynthesis","path":"sprites/spr_icon_medicalSynthesis/spr_icon_medicalSynthesis.yy",},},
     {"id":{"name":"spr_icon_miniSpiders","path":"sprites/spr_icon_miniSpiders/spr_icon_miniSpiders.yy",},},
     {"id":{"name":"spr_icon_myostatinInhibitor","path":"sprites/spr_icon_myostatinInhibitor/spr_icon_myostatinInhibitor.yy",},},
+    {"id":{"name":"spr_icon_naniteSwarm","path":"sprites/spr_icon_naniteSwarm/spr_icon_naniteSwarm.yy",},},
     {"id":{"name":"spr_icon_napalm","path":"sprites/spr_icon_napalm/spr_icon_napalm.yy",},},
     {"id":{"name":"spr_icon_particleShower","path":"sprites/spr_icon_particleShower/spr_icon_particleShower.yy",},},
     {"id":{"name":"spr_icon_PPE","path":"sprites/spr_icon_PPE/spr_icon_PPE.yy",},},

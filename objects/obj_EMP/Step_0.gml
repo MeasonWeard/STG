@@ -18,27 +18,23 @@ if (doDamage) {
 		if (!instance_exists(char)) continue;
 		if (char.faction == owner.faction) continue;
 		
-		var col = false;
-				
 		var nearestX = clamp(x, char.colLeft, char.colRight);
 		var nearestY = clamp(y, char.colTop, char.colBottom);
 
 		var dist = point_distance(x, y, nearestX, nearestY);
 
-		if (dist <= radius) col = true;
-				
-		if (col) {
+		if (dist > radius) continue;
 		
-			var isMech = scr_char_hasTag(char, "mech");
+		if (!scr_physics_hasLineOfSight(owner.x, owner.y, nearestX, nearestY)) continue;
+
+		var isMech = scr_char_hasTag(char, "mech");
 			
-			var dam = isMech? scr_stats_multiplyDamageProfile(damage, dec) : damage;
+		var dam = isMech? scr_stats_multiplyDamageProfile(damage, dec) : damage;
 			
-			scr_char_damage(char, dam, undefined, false);
+		scr_char_damage(char, dam, undefined, false);
 			
-			if (scr_random_chance(irradiateChance)) scr_effects_applyIrradiated(char, irradiateDamage);
-		
-		}
-				
+		if (scr_random_chance(irradiateChance)) scr_effects_applyIrradiated(char, irradiateDamage);
+
 	}
 	
 }

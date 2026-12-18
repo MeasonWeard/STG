@@ -1982,7 +1982,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 	
 		name = "Nanite Swarm";
 		key = "naniteSwarm";
-		icon = spr_icon_miniSpiders;
+		icon = spr_icon_naniteSwarm;
 		
 		levelReq = 10;
 		
@@ -1998,8 +1998,8 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		
 		description = "A swarm of nanobots degrades enemy protective layers,\nreducing their resistance to fire, chemicals and radiation.";
 		description += "\nDeals non-elemental damage that ignores all resistances.\nThe frequency of damage"
-		description += "is faster for enemies with more\nmaximum health.";
-		description += "\nExcluding bosses, cannot reduce enemies below 50% of their maximum health.";
+		description += "is faster for enemies with more\nmaximum health. Exclusing bosses, cannot reduce";
+		description += "\nenemies below 50% of their maximum health.";
 		
 		static formatStatsDescription = function() {
 			
@@ -2174,8 +2174,8 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 	
 		static setupFunc = function(source) {
 		
-			energyCost = 45 + (level - 1) * 5;
-			radius = 155 + (level - 1) * 5;
+			energyCost = 40 + (level - 1) * 4;
+			radius = 166 + (level - 1) * 6;
 			mechBonus = 3 + (level - 1) * 2;
 			
 			damage = new damageProfile();
