@@ -545,6 +545,7 @@ soundProfiles = {
 	fungusBlast: [snd_fungusBlast1, snd_fungusBlast2, snd_fungusBlast3],
 	sprayGun: [snd_sprayGun1, snd_sprayGun2, snd_sprayGun3],
 	sniper: [snd_sniper1, snd_sniper2, snd_sniper3],
+	instrument: [snd_instrument1, snd_instrument2, snd_instrument3],
 	
 	//melee
 	cleaverSwing: [snd_cleaverSwing1, snd_cleaverSwing2, snd_cleaverSwing3],
@@ -595,8 +596,9 @@ skillConstructors = {
 	thermiteCharge: skill_thermiteCharge, //chem
 	napalm: skill_napalm, //chem
 	combatStimulant: skill_combatStimulant, //chem
+	redoxReaction: skill_redoxReaction, // chem
+
 	caustic: skill_caustic, //chem
-	
 	PPE: skill_PPE, //chem
 	medicalSynthesis: skill_medicalSynthesis, //chem
 	acidicBullets: skill_acidicBullets, //chem

@@ -205,8 +205,25 @@ function scr_loot_generateGenericLoot(maxLevel, rarity) {
 	
 	if (type == "gun") {
 		
-		var func = choose(scr_genGuns_blaster, scr_genGuns_pistol, scr_genGuns_smg, scr_genGuns_pulseRifle,
-		scr_genGuns_shotgun, scr_genGuns_autoShotgun, scr_genGuns_laser);
+		//var func = choose(scr_genGuns_blaster, scr_genGuns_pistol, scr_genGuns_smg, scr_genGuns_pulseRifle,
+		//scr_genGuns_shotgun, scr_genGuns_autoShotgun, scr_genGuns_laser);
+		//loot = func(level, rarity);
+		
+		static guns = [
+			scr_genGuns_blaster,
+			scr_genGuns_pistol,
+			scr_genGuns_smg,
+			scr_genGuns_pulseRifle,
+			scr_genGuns_shotgun,
+			scr_genGuns_autoShotgun,
+			scr_genGuns_laser
+		];
+
+		var len = array_length(guns);
+		var roll = random(len + 0.5);
+
+		var func = (roll >= len) ? scr_genGuns_instrument : guns[floor(roll)];
+
 		loot = func(level, rarity);
 		
 	}
@@ -276,7 +293,8 @@ function scr_loot_generateSpecialLoot(maxLevel, rarity) {
 		scr_genGuns_arcPulseRifle, scr_genGuns_sniperPulseRifle, scr_genGuns_plasmaPulseRifle, //pulse rifles
 		scr_genGuns_sprayShotgun, scr_genGuns_doubleBarreledShotgun, //shotguns
 		scr_genGuns_poloniumAutoShotgun, scr_genGuns_assassinatorAutoShotgun, scr_genGuns_galvanicAutoShotgun, scr_genGuns_slagAutoShotgun, //auto-shotgun
-		scr_genGuns_railGun, scr_genGuns_zapGun //lasers
+		scr_genGuns_railGun, scr_genGuns_zapGun, //lasers
+		scr_genGuns_duoInstrument, scr_genGuns_controlInstrument //instruments
 		);
 		
 		loot = func(level, rarity);

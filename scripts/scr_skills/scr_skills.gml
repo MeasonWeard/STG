@@ -919,6 +919,67 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 	#endregion
 
 	#region chemistry
+	
+	function skill_redoxReaction() : skill() constructor {
+	
+		name = "Redox Reaction";
+		key = "redoxReaction";
+		icon = spr_icon_shieldBattery;
+		
+		maxLevel = 10;
+		energyCost = 70;
+		
+		cooldownTime = 10;
+		
+		levelReq = 5;
+		
+		regen = 1;
+		elecDamPerc = 2;
+		
+		time = 8;
+		
+		description = "Harnesses energy released by a redox reaction\nto rapidly recharge shields\nand increase electric damage.";
+	
+		static formatStatsDescription = function() {
+		
+			statsDescription = "Shield points restored: " + string(regen);
+			statsDescription += "\nElectric damage %: " + string(elecDamPerc) + " for " + string(time) + " seconds";
+		
+		}
+	
+		static setupFunc = function() {
+		
+			energyCost = 70 + (level - 1) * 5;
+		
+			regen = 1 + level div 2;
+			elecDamPerc = 2 + level * 2;
+		
+		}
+		
+		static castFunc = function(source) {
+		
+			with (obj_redox) {
+			
+				if (owner == source) instance_destroy();
+			
+			}
+		
+			var redox = instance_create_layer(source.x, source.y, "Instances", obj_redox);
+			
+			redox.owner = source;
+			redox.regen = regen;
+			
+			var ticks = round(time * 60);
+			
+			scr_char_addStatMod(source, "elecDamPerc", elecDamPerc, ticks, "redoxElecDamPerc");
+			
+			scr_audio_playSoundAt(snd_redox, source.x, source.y);
+			
+			return true;
+		
+		}
+	
+	}
 
 	function skill_flamethrower() : skill() constructor {
 	

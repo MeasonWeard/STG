@@ -69,6 +69,8 @@ function scr_research_hasRequirements(project) {
 	if (!is_instanceof(project, researchProject)) return false;
 	if (project.level >= project.maxLevel) return false;
 
+	if (project.dataRequired <= 0) return false;
+
 	return project.progress >= project.dataRequired;
 	
 }

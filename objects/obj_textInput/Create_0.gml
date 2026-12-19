@@ -1,3 +1,5 @@
+keyboard_string = "";
+
 text = "";
 focused = false;
 maxLength = 22;

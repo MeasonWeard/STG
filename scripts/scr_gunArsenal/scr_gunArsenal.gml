@@ -188,6 +188,61 @@ function gun_autoShotgun(level, rarity) : gunInst(level, rarity) constructor {
 	
 }
 
+function gun_instrument(level, rarity) : gunInst(level, rarity) constructor {
+	
+	name = "Instrument";
+	
+	shootSounds = global.data.soundProfiles.instrument;
+	projSprite = spr_bulletNormal;
+	
+	spr = spr_instrument;
+	
+	fireRate = 16;
+	range = 1100;
+	spd = 18;
+	
+	clipSize = 12;
+	reloadTime = 1.2;
+	
+	minAimOff = 2.8;
+	maxAimOff = 7.4;
+	recoil = 0.8;
+	stability = 0.08;
+	
+	baseDamage = 6;
+	damage.kin = 6;
+	
+	//shootSounds = global.data.soundProfiles.blaster;
+	//reloadSound = undefined;
+	//projSprite = spr_bulletNormal;
+	//spr = spr_gun;
+	//description = undefined;
+	
+	////attack
+	//auto = true;
+	//projectileType = projectileTypes.normal;
+	//fireRate = 8;
+	//blastProjectiles = 5;
+	//blastSpread = 10;
+	//spd = 22;
+	//range = 1200;
+	//collisionFunc = undefined;
+
+	////aim
+	//minAimOff = 2;
+	//maxAimOff = 6;
+	//recoil = 0.8;
+	//stability = 0.1;
+		
+	////ammo
+	//clipSize = 24;
+	//ammo = 24;
+	//reloadTime = 2.2;
+
+	//damage.kin = 12
+	
+}
+
 //ENEMY AND PET GUNS
 
 function gun_alienSpit(level, rarity) : gunInst(level, rarity) constructor {

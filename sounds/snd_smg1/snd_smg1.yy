@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.7299773,
+  "duration":0.505034,
   "exportDir":"",
   "name":"snd_smg1",
   "parent":{

@@ -129,10 +129,10 @@ function scr_weapons_applyWeaponBonusesToChar(weapon, char) {
 	
 }
 
-function scr_weapons_calculateBonusDamage(startingDam, level) {
+function scr_weapons_calculateBonusDamage(startingDam, level, modifier = 1) {
 
-	var low = max(1, floor(startingDam * (0.05 * level)));
-	var high = max(1, ceil(startingDam * (0.15 * level)));
+	var low = max(1, floor(startingDam * (0.05 * level) * modifier));
+	var high = max(1, ceil(startingDam * (0.15 * level) * modifier));
 	
 	return {
 		low: low,

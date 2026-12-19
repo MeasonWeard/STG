@@ -428,6 +428,79 @@ function scr_genGuns_autoShotgun(level, rarity) {
 	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
 
 }
+	
+function scr_genGuns_instrument(level, rarity) {
+
+	var gun = new gun_instrument(level, rarity);
+	
+	var damTypes = ["fire","chem","elec","rad"];
+	if (scr_random_chance(25)) array_push(damTypes, "kin");
+	
+	var damType = scr_randomElement(damTypes);
+	
+	var baseDam = gun.baseDamage;
+	var range = scr_weapons_calculateBonusDamage(baseDam, level, 0.8);
+	var bonusDam = irandom_range(range.low, range.high);
+	
+	gun.damage.kin = 0;
+	gun.damage[$ damType] = baseDam + bonusDam;
+	
+	var damTypePerc = damType + "DamPerc";
+	
+	var low = level + rarity * 2;
+	var high = low + 5 + rarity;
+	
+	var amount = irandom_range_biased(low, high, LOOT_BIAS);
+	
+	gun.bonusStats[$ damTypePerc] = amount;
+	
+	var config = {
+		
+		standardStats: ["clipSize", "clipSize", "reloadTime", "reloadTime", "fireRate", "fireRate", "dam"],
+
+		bonusStats: []
+		
+	};
+	
+	//name
+	var adj = "";
+	if (damType == "kin") adj = "Inertial";
+	if (damType == "fire") adj = "Thermal";
+	if (damType == "chem") adj = "Molecular";
+	if (damType == "elec") adj = "Voltaic";
+	if (damType == "rad") adj = "Isotopic";
+	
+	gun.name = adj + " Instrument";
+	
+	//sprite
+	switch(damType) {
+		
+		case "kin":
+			gun.spr = spr_instrument;
+			break;
+			
+		case "fire":
+			gun.spr = spr_instrumentFire;
+			break;
+			
+		case "chem":
+			gun.spr = spr_instrumentChem;
+			break;
+			
+		case "elec":
+			gun.spr = spr_instrumentElec;
+			break;
+			
+		case "rad":
+			gun.spr = spr_instrumentRad;
+			break;
+		
+	}
+	
+	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+
+}
+	
 #endregion
 	
 #region//SPECIAL BLASTERS
@@ -1407,6 +1480,189 @@ function scr_genGuns_zapGun(level, rarity) {
 
 	
 	//return
+	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+
+}
+
+#endregion
+
+#region // SPECIAL INSTRUMENTS
+
+function scr_genGuns_duoInstrument(level, rarity) {
+
+	var gun = new gun_instrument(level, rarity);
+
+	var damTypes = ["fire", "chem", "elec", "rad"];
+	if (scr_random_chance(25)) array_push(damTypes, "kin");
+
+	//select two damage types
+	var damType1 = scr_randomElementRemove(damTypes);
+	var damType2 = scr_randomElement(damTypes);
+
+	//damage
+	var baseDam = gun.baseDamage;
+	var range = scr_weapons_calculateBonusDamage(baseDam, level, 0.8);
+	var bonusDam = irandom_range(range.low, range.high);
+	var totalDam = baseDam + bonusDam;
+
+	gun.damage.kin = 0;
+
+	//guarantee both damage types receive damage
+	var guaranteed = max(2, floor(totalDam * 0.25));
+	var remaining = totalDam - guaranteed * 2;
+	
+	gun.damage[$ damType1] = guaranteed;
+	gun.damage[$ damType2] = guaranteed;
+	
+	scr_weapons_addDamageToTypesSpread(
+		gun, remaining, [damType1, damType2]
+	);
+
+	//prcentage damage bonuses
+	var low = level + rarity * 2;
+	var high = low + 5 + rarity;
+
+	var amount = irandom_range_biased(low, high, LOOT_BIAS);
+
+	gun.bonusStats[$ damType1 + "DamPerc"] = ceil(amount * 0.5);
+	gun.bonusStats[$ damType2 + "DamPerc"] = floor(amount * 0.5);
+	
+	if (amount >= 4) {
+	
+		var differ = irandom(amount >= 7 ? 2 : 1) * choose(-1, 1);
+	
+		gun.bonusStats[$ damType1 + "DamPerc"] += differ;
+		gun.bonusStats[$ damType2 + "DamPerc"] -= differ;
+	
+	}
+
+	var config = {
+
+		standardStats: ["clipSize", "clipSize", "reloadTime", "reloadTime", "fireRate", "fireRate", "dam"],
+
+		bonusStats: []
+
+	};
+
+	//name
+	static adjectives = {
+		kin: "Inertial",
+		fire: "Thermal",
+		chem: "Molecular",
+		elec: "Voltaic",
+		rad: "Isotopic"
+	};
+
+	gun.name = adjectives[$ damType1] + "-" 
+		+ adjectives[$ damType2] + " Instrument";
+		
+	static instrumentSprites = {
+		kin: spr_instrument,
+		fire: spr_instrumentFire,
+		chem: spr_instrumentChem,
+		elec: spr_instrumentElec,
+		rad: spr_instrumentRad
+	};
+
+	gun = scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
+	
+	var perc1 = gun.bonusStats[$ damType1 + "DamPerc"];
+	var perc2 = gun.bonusStats[$ damType2 + "DamPerc"];
+
+	var highest = damType1;
+
+	if (perc2 > perc1) {
+		
+		highest = damType2;
+		
+	} else if (perc1 == perc2) {
+		
+		if (gun.damage[$ damType2] > gun.damage[$ damType1]) {
+			highest = damType2;
+		}
+		
+	}
+
+	gun.spr = instrumentSprites[$ highest];
+
+	return gun;
+
+}
+
+function scr_genGuns_controlInstrument(level, rarity) {
+
+	var gun = new gun_instrument(level, rarity);
+	
+	var damTypes = ["kin", "kin", "fire","chem","elec","rad"];
+	
+	var damType = scr_randomElement(damTypes);
+	
+	var baseDam = gun.baseDamage;
+	var range = scr_weapons_calculateBonusDamage(baseDam, level, 0.8);
+	var bonusDam = irandom_range(range.low, range.high);
+	
+	gun.damage.kin = 0;
+	gun.damage[$ damType] = baseDam + bonusDam;
+	
+	var low = level + rarity * 2;
+	var high = low + 5 + rarity;
+
+	var amount = irandom_range_biased(low, high, LOOT_BIAS);
+
+	if (amount >= 2 and choose(true, false)) {
+
+		var uneven = choose(true, false);
+		var favourHp = scr_random_chance(10);
+
+		var damAmount = uneven ? ceil(amount * 2 / 3) : ceil(amount * 0.5);
+		damAmount = min(amount - 1, damAmount);
+
+		var hpAmount = amount - damAmount;
+
+		if (amount >= 4) {
+
+			var differ = irandom(amount >= 7 ? 2 : 1) * choose(-1, 1);
+			differ = clamp(differ, 1 - damAmount, hpAmount - 1);
+
+			damAmount += differ;
+			hpAmount -= differ;
+
+		}
+
+		//ensure the intended stat is favoured
+		if ((favourHp and damAmount > hpAmount) or (!favourHp and hpAmount > damAmount)) {
+
+			var temp = damAmount;
+			damAmount = hpAmount;
+			hpAmount = temp;
+
+		}
+
+		gun.bonusStats.summonDamPerc = damAmount;
+		gun.bonusStats.summonHpPerc = hpAmount;
+
+	} else {
+
+		if (scr_random_chance(90)) {
+			gun.bonusStats.summonDamPerc = amount;
+		} else {
+			gun.bonusStats.summonHpPerc = amount;
+		}
+		
+	}
+	
+	var config = {
+		
+		standardStats: ["clipSize", "clipSize", "reloadTime", "reloadTime", "fireRate", "fireRate", "dam"],
+
+		bonusStats: []
+		
+	};
+	
+	//name
+
+	gun.name = "Control Instrument";
+	
 	return scr_genGuns_applyGenericBonuses(gun, level, rarity, config);
 
 }
