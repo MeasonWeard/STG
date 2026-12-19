@@ -259,6 +259,7 @@ if (maxShield > 0) {
 	draw_set_font(fnt_normal);
 	draw_set_colour(c_white);
 	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
 	draw_sprite(spr_shieldIcon, subImage, shieldX, shieldY);
 	draw_text(shieldX + 24, shieldY - 8, string(shield) + "/" + string(maxShield));
 	

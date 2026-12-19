@@ -237,6 +237,7 @@ if (energyPacks == stats.maxEnergyPacks) energyPackRecharge = 0;
 //cap health and energy
 if (hp > maxHp) hp = maxHp;
 if (energy > maxEnergy) energy = maxEnergy;
+if (shield > maxShield) shield = maxShield;
 
 //pet
 if (pet and is_real(life) and !spawning) {

@@ -1008,3 +1008,84 @@ function scr_genUnique_electronGun(level) {
 	return gun;
 	
 }
+
+function scr_genUnique_securityShield(level) {
+
+	var melee = new melee_shieldAndBaton(level, -1);
+	melee.spr = spr_towerShield;
+	melee.name = "Security Shield";
+	
+	var stats = melee.bonusStats;
+	var damage = melee.damage;
+
+	//defense and resistance
+	var da = 22 + floor(level * 0.5);
+	
+	stats.da = da;
+	
+	var kinRes = 7 + max(0, level - 5);
+	stats.kinRes = kinRes;
+
+	var resPool = ["fireRes","chemRes","elecRes","radRes"];
+	var resTypes = [];
+	var typeAmount = 2;
+		
+	repeat(typeAmount) {
+		
+		var type = scr_randomElementRemove(resPool);
+		array_push(resTypes, type);
+	
+		var resMin = 2 + floor(level * 0.4);
+		var resMax = resMin + 2;
+		var res = irandom_range(resMin, resMax);
+		
+		stats[$ type] = res;
+	
+	}
+		
+	//damage
+	var damTypes = ["kin"];
+	
+	if (level > 3) {
+
+		damTypes = [];
+
+		repeat(4) { array_push(damTypes, "kin"); }
+		repeat(1) { array_push(damTypes, "fire"); }
+		repeat(1) { array_push(damTypes, "chem"); }
+		repeat(2) { array_push(damTypes, "elec"); }
+		repeat(1) { array_push(damTypes, "rad"); }
+		
+	}
+	
+	var damType = scr_randomElement(damTypes);
+	
+	var range = scr_weapons_calculateBonusDamage(melee.baseDamage, level, 1.1);
+	var bonusDam = irandom_range(range.low, range.high);
+	
+	damage[$ damType] += bonusDam;
+	
+	//shields
+	var shields = 2 + level div 12;
+	
+	stats.maxShield = shields;
+	
+	//extra
+	var extraChance = 2 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) stats.maxShield ++;
+	if (scr_random_chance(extraChance * 0.4)) stats.maxShield ++;
+	
+	extraChance = 4 + level * 0.4;
+	
+	if (scr_random_chance(extraChance)) stats.da += 2;
+	if (scr_random_chance(extraChance * 0.5)) stats.da += 2;
+	if (scr_random_chance(extraChance * 0.25)) stats.da += 2;
+	
+	if (scr_random_chance(extraChance)) damage.kin += 1;
+	if (scr_random_chance(extraChance * 0.5)) damage.kin += 2;
+	if (scr_random_chance(extraChance * 0.25)) damage.kin += 3;
+	
+	return melee;
+	
+}
