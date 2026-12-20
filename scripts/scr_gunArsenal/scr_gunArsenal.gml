@@ -441,6 +441,33 @@ function gun_bigMutantGun(level, rarity) : gunInst(level, rarity) constructor {
 	
 }
 
+function gun_bigFireMutantGun(level, rarity) : gunInst(level, rarity) constructor {
+
+	name = "Four FIRE Guns"
+	
+	projectileType = projectileTypes.blast;
+	shootSounds = global.data.soundProfiles.sprayGun;
+	
+	blastProjectiles = 4;
+	blastSpread = 6;
+	
+	projSprite = spr_bulletNormal;
+	projDestroySprite = spr_bulletExplosion;
+	auto = true;
+	fireRate = 1.6;
+	clipSize = 4;
+	reloadTime = 1.5;
+	spd = 17;
+	minAimOff = 2;
+	maxAimOff = 6;
+	recoil = 3;
+	stability = 0.08;
+	
+	damage.fire = 1;
+	damage.fire = 4;
+	
+}
+
 function gun_bigMutantPulseGun(level, rarity) : gun_pulseRifle(level, rarity) constructor {
 
 	name = "Four Guns"

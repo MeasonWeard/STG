@@ -17,7 +17,10 @@ function scr_genUnique_getAll() {
         scr_genUnique_rainbowCoat,
         scr_genUnique_chungGun,
 		scr_genUnique_chungTie,
-		scr_genUnique_electronGun
+		scr_genUnique_electronGun,
+		scr_genUnique_securityShield,
+		scr_genUnique_this,
+		scr_genUnique_that
 	];
 	
 	return uniques;
@@ -1087,5 +1090,100 @@ function scr_genUnique_securityShield(level) {
 	if (scr_random_chance(extraChance * 0.25)) damage.kin += 3;
 	
 	return melee;
+	
+}
+
+function scr_genUnique_this(level) {
+
+	var device = new deviceInst(level, -1);
+	var stats = device.stats;
+	
+	device.name = "This";
+	device.spr = spr_shieldGenerator;
+	
+	stats.maxShield = 2 + level div 30;
+	
+	stats.shieldRegenDelay = -0.1;
+	
+	var dam = 2 + level;
+	var guar = 0;
+	
+	if (dam >= 4) guar = max(2, floor(dam * 0.3));
+
+	var remaining = max(0, dam - guar * 2);
+	
+	stats.radDamPerc = guar;
+	stats.elecDamPerc = guar;
+	
+	repeat(remaining) {
+		
+		if (scr_random_chance(50)) {
+			
+			stats.radDamPerc ++;
+			
+		} else {
+			
+			stats.elecDamPerc ++;
+			
+		}
+		
+	}
+	
+	//extras
+	var extraChance = 4 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) stats.maxShield ++;
+	if (scr_random_chance(extraChance * 0.25)) stats.maxShield ++;
+	
+	if (scr_random_chance(extraChance)) stats.shieldRegenDelay -= 0.05;
+	if (scr_random_chance(extraChance * 0.5)) stats.shieldRegenDelay -= 0.05;
+	if (scr_random_chance(extraChance * 0.2)) stats.shieldRegenDelay -= 0.05;
+	
+	return device;
+	
+}
+
+function scr_genUnique_that(level) {
+
+	var device = new deviceInst(level, -1);
+	var stats = device.stats;
+	
+	device.name = "That";
+	device.spr = spr_shieldGenerator;
+	
+	stats.maxShield = 2 + level div 30;
+	
+	stats.shieldRegenDelay = -0.1;
+	
+	stats.meleeDamPerc = 2 + level div 2;
+	stats.da = 10 + level div 3;
+	
+	var extras = level div 4;
+	
+	repeat(extras) {
+		
+		if (scr_random_chance(50)) {
+			
+			stats.meleeDamPerc ++;
+			
+		} else {
+			
+			stats.da ++;
+			
+		}
+		
+	}
+	
+	//extras
+	var extraChance = 4 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) stats.maxShield ++;
+	if (scr_random_chance(extraChance * 0.25)) stats.maxShield ++;
+	
+	if (scr_random_chance(extraChance)) stats.shieldRegenDelay -= 0.05;
+	if (scr_random_chance(extraChance * 0.5)) stats.shieldRegenDelay -= 0.05;
+	if (scr_random_chance(extraChance * 0.2)) stats.shieldRegenDelay -= 0.05;
+	
+	return device;
 	
 }

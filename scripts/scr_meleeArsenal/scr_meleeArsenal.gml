@@ -240,3 +240,17 @@ function melee_symbiontSlash(level, rarity) : meleeInst(level, rarity) construct
 	hitSounds = global.data.soundProfiles.bulletHitFlesh;
 
 }
+
+function melee_fourGunsChain(level, rarity) : melee_chain(level, rarity) constructor {
+
+	name = "Flamy Chain";
+	
+	damage.kin = 5;
+	damage.fire = 8;
+	baseDamage = 13;
+	
+	killThreshold = 5;
+	
+	size = 1.6;
+	
+}

@@ -79,4 +79,4 @@ maxData = 64;
 evolveLevel = 10;
 evolveChanceMin = 10;
 evolveChanceMax = 28;
-evolutions = [obj_fourGunsPulse];
+evolutions = [obj_fourGunsPulse, obj_fourGunsFire];

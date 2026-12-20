@@ -7,6 +7,9 @@ scr_char_standardDrops(self, obj_res_metals, obj_res_chip, 2);
 
 var uniques = [];
 array_push(uniques, scr_genUnique_electronGun);
+array_push(uniques, scr_genUnique_securityShield);
+array_push(uniques, scr_genUnique_this);
+array_push(uniques, scr_genUnique_that);
 
 scr_char_dropUnique(uniques, level);
 
