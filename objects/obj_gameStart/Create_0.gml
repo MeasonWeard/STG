@@ -20,8 +20,8 @@ global.stageController = noone;
 global.runController = noone;
 global.startRun = noone;
 
-global.hubPosX = 500;
-global.hubPosY = 500;
+global.hubPosX = -1;
+global.hubPosY = -1;
 
 global.selectedZone = undefined;
 global.selectedClass = undefined;

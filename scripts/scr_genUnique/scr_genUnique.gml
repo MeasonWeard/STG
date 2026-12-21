@@ -1103,7 +1103,7 @@ function scr_genUnique_this(level) {
 	
 	stats.maxShield = 2 + level div 30;
 	
-	stats.shieldRegenDelay = -0.1;
+	stats.shieldRegenDelay = -0.1 - ((min(level, 30) div 6) + (max(0, level - 30) div 9)) * 0.01;
 	
 	var dam = 2 + level;
 	var guar = 0;
@@ -1135,9 +1135,9 @@ function scr_genUnique_this(level) {
 	if (scr_random_chance(extraChance)) stats.maxShield ++;
 	if (scr_random_chance(extraChance * 0.25)) stats.maxShield ++;
 	
-	if (scr_random_chance(extraChance)) stats.shieldRegenDelay -= 0.05;
-	if (scr_random_chance(extraChance * 0.5)) stats.shieldRegenDelay -= 0.05;
-	if (scr_random_chance(extraChance * 0.2)) stats.shieldRegenDelay -= 0.05;
+	if (scr_random_chance(extraChance)) stats.shieldRegenDelay -= 0.04;
+	if (scr_random_chance(extraChance * 0.5)) stats.shieldRegenDelay -= 0.04;
+	if (scr_random_chance(extraChance * 0.25)) stats.shieldRegenDelay -= 0.04;
 	
 	return device;
 	
@@ -1153,7 +1153,7 @@ function scr_genUnique_that(level) {
 	
 	stats.maxShield = 2 + level div 30;
 	
-	stats.shieldRegenDelay = -0.1;
+	stats.shieldRegenDelay = -0.1 - ((min(level, 30) div 6) + (max(0, level - 30) div 9)) * 0.01;
 	
 	stats.meleeDamPerc = 2 + level div 2;
 	stats.da = 10 + level div 3;
@@ -1180,9 +1180,9 @@ function scr_genUnique_that(level) {
 	if (scr_random_chance(extraChance)) stats.maxShield ++;
 	if (scr_random_chance(extraChance * 0.25)) stats.maxShield ++;
 	
-	if (scr_random_chance(extraChance)) stats.shieldRegenDelay -= 0.05;
-	if (scr_random_chance(extraChance * 0.5)) stats.shieldRegenDelay -= 0.05;
-	if (scr_random_chance(extraChance * 0.2)) stats.shieldRegenDelay -= 0.05;
+	if (scr_random_chance(extraChance)) stats.shieldRegenDelay -= 0.04;
+	if (scr_random_chance(extraChance * 0.5)) stats.shieldRegenDelay -= 0.04;
+	if (scr_random_chance(extraChance * 0.25)) stats.shieldRegenDelay -= 0.04;
 	
 	return device;
 	

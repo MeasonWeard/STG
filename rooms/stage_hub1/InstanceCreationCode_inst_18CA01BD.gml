@@ -1,5 +1,5 @@
-lines = ["Hello, Mr.Freeman", "Go away now. Go away now.\nGo away now. Go away now. Go away now.\n Go away now. Go away now. Go away now.\nGo away now.\nGo away now."];
+lines = ["What you see is what we got"];
 
-loopDialogue = true;
+loopDialogue = false;
 //continueDialogue = true;
 repeatDialogue = true;

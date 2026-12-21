@@ -11,9 +11,13 @@ if (alert) {
 	
 	}
 	
-	var dist = point_distance(x, y, target.x, target.y);
+	if (instance_exists(target)) {
 	
-	if (weaponIndex == 1 and dist > 290) scr_weapons_equipWeapon(self, 0);
-	if (weaponIndex == 0 and dist <= 290) scr_weapons_equipWeapon(self, 1);
+		var dist = point_distance(x, y, target.x, target.y);
+	
+		if (weaponIndex == 1 and dist > 290) scr_weapons_equipWeapon(self, 0);
+		if (weaponIndex == 0 and dist <= 290) scr_weapons_equipWeapon(self, 1);
+	
+	}
 
 }

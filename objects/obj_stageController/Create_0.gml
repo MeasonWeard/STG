@@ -7,6 +7,7 @@ backgroundSkybox = false;
 backgroundParallax = 0.75;
 
 hub = false;
+hubSeed = 10001;
 scripted = false;
 scriptFunc = undefined;
 setupHub = true;

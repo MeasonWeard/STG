@@ -75,9 +75,9 @@ scr_weapons_collectWeapon(self, weaponsData.weapon1, true);
 scr_weapons_collectWeapon(self, weaponsData.weapon2, false);
 
 //randomise();
-//var dev = scr_genDevices_collar(10, 3);
+//var dev = scr_genUnique_this(10);
 //gear.device1 = dev;
-//dev = scr_genDevices_collar(15, 4);
+//dev = scr_genUnique_that(20);
 //gear.device2 = dev;
 
 //var c = scr_genCoats_reflexCoat(12, 3);

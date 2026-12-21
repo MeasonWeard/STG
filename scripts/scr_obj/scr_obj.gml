@@ -201,11 +201,19 @@ function scr_obj_createPortal(xx, yy) {
 function scr_obj_generateSeed(obj) {
 
 	var rc = global.runController;
-	var seed = instance_exists(rc) ? rc.currentCell.seed : 0;
-	
-	seed += x * 127;
-	seed += y * 211;
-	
+	var sc = global.stageController;
+
+	var seed = 0;
+
+	if (instance_exists(rc)) {
+		seed = rc.currentCell.seed;
+	} else if (instance_exists(sc)) {
+		seed = sc.hubSeed;
+	}
+
+	seed += obj.x * 127;
+	seed += obj.y * 211;
+
 	return seed;
 	
 }
