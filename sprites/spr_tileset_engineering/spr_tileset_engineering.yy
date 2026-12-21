@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"spr_tileset_engineering",
   "bboxMode":0,
-  "bbox_bottom":447,
+  "bbox_bottom":639,
   "bbox_left":64,
   "bbox_right":511,
   "bbox_top":0,
