@@ -1,2 +1,2 @@
 hub = true;
-hubSeed = 38;
+hubSeed = 39;
