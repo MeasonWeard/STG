@@ -590,6 +590,7 @@ skillConstructors = {
 	decay: skill_decay, //phys,
 	ionizingField: skill_ionizingField, //phys
 	radiationSickness: skill_radiationSickness, //phys
+	kineticImpact: skill_kineticImpact, //phys
 	
 	acidFlasks: skill_acidFlasks, //chem	
 	flamethrower: skill_flamethrower, //chem
@@ -612,6 +613,7 @@ skillConstructors = {
 	medicalExosomes: skill_medicalExosomes, // bio,
 	symbiont: skill_symbiont, //bio
 	tendrils: skill_tendrils, //bio
+	vestigialOrgan: skill_vestigialOrgan, //bio
 	
 	muscleGrowth: skill_muscleGrowth, //bio
 	homeostasis: skill_homeostasis, //bio
@@ -621,8 +623,8 @@ skillConstructors = {
 	collagenReinforcement: skill_collagenReinforcement, //bio
 	bioBomb: skill_bioBomb, //bio
 	crisper: skill_crisper, //bio
+	powerOverwhelming: skill_powerOverwhelming, //bio
 
-	
 	chainLightning: skill_chainLightning, // eng
 	turret: skill_turret, //eng
 	emp: skill_EMP, //eng

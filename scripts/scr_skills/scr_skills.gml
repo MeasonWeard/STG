@@ -1379,6 +1379,115 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 
 	#region biology
 
+	function skill_vestigialOrgan() : skill() constructor {
+	
+		name = "Vestigial Organ";
+		key = "vestigialOrgan";
+	
+		icon = spr_icon_vestigialOrgan;
+		
+		maxLevel = 10;
+		levelReq = 10;
+		
+		energyCost = 100;
+		cooldownTime = 20;
+		
+		damage = undefined;
+		
+		life = 840;
+		attackRate = 2;
+		
+		irradiateChance = 0;
+		irradiateDamage = 0;
+		
+		description = "Your tail develops into an autonomous appendage that\nindependently strikes nearby enemies with melee attacks.";
+		description += "\nBenefits from summon damage % and any damage\nbonuses that would apply to summons.";
+		
+		static formatStatsDescription = function() {
+		
+			statsDescription = "Duration: " + string(life / 60) + " seconds";
+			statsDescription += "\nAttack Rate: " + string(attackRate) + " p/s";
+			statsDescription += "\nDamage: " + string(damage.kin) + " kinetic";
+		
+		}
+		
+		static setupFunc = function(source) {
+		
+			damage = new damageProfile();
+			damage.kin = 16 + (level - 1) * 8;
+			
+			attackRate = 1.8 + (level - 1) * 0.1;
+
+			var damKeys = ["kin"];
+			
+			//decay and radiation sickness
+			
+			var sk = scr_skills_findCharSkill("decay", source);
+			
+			if (is_struct(sk)) {
+			
+				var damPerc = sk.damPerc;
+				var dec = damPerc * 0.01;
+				damage.rad = ceil(damage.kin * dec);
+				
+				array_push(damKeys, "rad");
+			
+			}
+			
+			sk = scr_skills_getRadiationSicknessData(source, true);
+			irradiateChance = sk.chance;
+			irradiateDamage = sk.damage;
+			
+			//cyberntic augmentation
+			sk = scr_char_getSkill(source, "cyberneticAugmentation");
+			
+			if (is_struct(sk)) {
+			
+				var baseDam = damage.kin;
+				
+				var flatDam = sk.flatDam;
+				var damPerc = sk.damPerc;
+			
+				var dec = damPerc * 0.01;
+			
+				damage.elec = ceil(baseDam * dec) + flatDam;
+				
+				array_push(damKeys, "elec");
+				
+			}
+			
+			//melee dam perc
+			
+			var summonDamPerc = source.finalStats.summonDamPerc;
+			
+			damage = scr_stats_calculateSkillDamage(source, damage, damKeys);
+			
+			if (summonDamPerc > 0) {
+				var dec = 1 + summonDamPerc * 0.01;
+				damage = scr_stats_multiplyDamageProfile(damage, dec);
+			}
+
+		}
+		
+		static castFunc = function(source) {
+		
+			var vest = instance_create_layer(source.x, source.y, "Instances", obj_vestigialOrgan);
+			
+			vest.owner = source;
+			vest.life = life;
+			vest.attackRate = attackRate;
+			
+			vest.damage = damage;
+			vest.irradiateChance = irradiateChance;
+			vest.irradiateDamage = irradiateDamage;
+			
+			return true;
+		
+		}
+		
+	
+	}
+
 	function skill_tendrils() : skill() constructor {
 	
 		//summon
@@ -2728,8 +2837,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		chance = 3;
 		damage = undefined;
 		radius = 50;
+		radDam = 0;
 	
-		description = "Your projectiles and melee attakcs deal extra radiation damage and\n";
+		description = "Your projectiles and melee attacks deal extra radiation damage and\n";
 		description += "have a chance to detonate, dealing additonal area radiation damage.";
 		
 		static formatStatsDescription = function() {
@@ -2762,6 +2872,53 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			passives = {
 		
 				radDam: level
+		
+			}
+	
+		}
+	
+	}
+	
+	function skill_kineticImpact() :skill() constructor {
+	
+		name = "Kinetic Impact";
+		key = "kineticImpact";
+		icon = spr_icon_radioactiveBullets;
+		maxLevel = 6;
+		
+		chance = 1;
+		
+		scale = 86;
+	
+		description = "Your projectiles and melee attacks deal increased kinetic damage\n";
+		description += "and have a chance to repeat damage to the primary target.\n";
+		description += "This also releases a damaging kinetic shockwave.\n";
+		description += "The shockwave damage to relative to weapon damage.\n";
+		description += "Repeated and shockwave damage ignore shields.";
+		
+		static formatStatsDescription = function() {
+
+			statsDescription = "Repeated Damage Chance: " + string(chance) + "%";
+			statsDescription += "\nShockwave Area: " + string(scale);
+		
+		}
+		
+		static extraEffects = function(source) {
+			
+			var func = scr_effects_kineticImpact;
+			scr_char_addBulletFunc(source, func);
+			scr_char_addMeleeFunc(source, func);
+			
+		}
+		
+		static setupFunc = function(source) {
+	
+			chance = 8 + level * 2;
+			scale = 62 + level * 4;
+
+			passives = {
+		
+				kinDam: level
 		
 			}
 	
@@ -3178,6 +3335,40 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			poolDam = scr_stats_calculateSkillDamage(source, poolDam, damKeys);
 			
+		}
+	
+	}
+	
+	function skill_powerOverwhelming() : skill() constructor {
+
+		name = "Power Overwhelming";
+		key = "powerOverwhelming";
+		icon = spr_icon_enhancedHomeostasis;
+		maxLevel = 10;
+		levelReq = 10;
+		
+		levelReq = 5;
+	
+		description = "Pushes the body's biological functions beyond their natural limits,\nvastly enhancing vitality and regenerative capabilities.";
+		
+		passives = {
+	
+	
+		};
+	
+		static setupFunc = function(source) {
+
+			var lev = (level - 1);
+	
+			passives = {
+
+				hpRegenPerc: 6 + lev * 2,
+				healingPerc: 6 + lev * 2,
+				maxHp: 10 + lev * 5,
+				maxEnergy: 10 + lev * 5
+	
+			};
+	
 		}
 	
 	}

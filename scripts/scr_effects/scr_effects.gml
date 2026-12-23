@@ -243,6 +243,129 @@ function scr_effects_radioactiveBullet(att) {
 	
 }
 
+function scr_effects_kineticImpact(att) {
+
+	if (!instance_exists(att.source)) exit;
+
+	var sk = scr_skills_findCharSkill("kineticImpact", att.source);
+
+	if (is_undefined(sk)) exit;
+	if (!scr_random_chance(sk.chance)) exit;
+
+	var range = sk.scale;
+
+	scr_audio_playSoundAt(snd_kin1, att.x, att.y);
+
+	var eff = instance_create_layer(att.x, att.y, "Instances", obj_kineticImpact);
+	eff.scale = sk.scale;
+	eff.maxScale = sk.scale + 12;
+
+	var melee = att.object_index == obj_meleeAttack
+		or object_is_ancestor(att.object_index, obj_meleeAttack);
+
+	var xx = melee ? att.hitX : att.x + att.xspd;
+	var yy = melee ? att.hitY : att.y + att.yspd;
+
+	var nearby = scr_hash_getNearby(global.stageController.charHash, xx, yy);
+
+	for (var i = 0; i < array_length(nearby); i++) {
+
+		var char = nearby[i];
+
+		if (!instance_exists(char)) continue;
+		if (char.faction == att.source.faction) continue;
+		if (array_contains(att.missedChars, char)) continue;
+
+		if (melee) {
+
+			if (char.x != xx or char.y != yy) continue;
+			if (!scr_melee_alreadyHit(char, att)) continue;
+
+		} else {
+
+			if (!point_in_rectangle(
+				xx, yy,
+				char.colLeft, char.colTop,
+				char.colRight, char.colBottom
+			)) continue;
+
+		}
+
+		var type = melee ? damageTypes.melee : damageTypes.projectile;
+
+		var enemies = scr_hash_getNearby(
+			global.stageController.charHash, char.x, char.y
+		);
+
+		var targets = [];
+		var multipliers = [0.5, 0.5, 0.25, 0.25];
+
+		// Find the four closest additional enemies
+		for (var n = 0; n < array_length(multipliers); n++) {
+
+			var nearest = noone;
+			var nearestDist = infinity;
+
+			for (var j = 0; j < array_length(enemies); j++) {
+
+				var enemy = enemies[j];
+
+				if (!instance_exists(enemy)) continue;
+				if (enemy == char) continue;
+				if (enemy.faction == att.source.faction) continue;
+				if (array_contains(targets, enemy)) continue;
+
+				var dist = point_distance(char.x, char.y, enemy.x, enemy.y);
+
+				if (dist <= range and dist < nearestDist) {
+
+					nearest = enemy;
+					nearestDist = dist;
+
+				}
+
+			}
+
+			if (nearest == noone) break;
+
+			array_push(targets, nearest);
+
+		}
+
+		// Repeat original damage
+		scr_char_damage(char, att.damage, type, true, 1);
+
+		// Damage additional enemies
+		for (var j = 0; j < array_length(targets); j++) {
+
+			var enemy = targets[j];
+
+			if (!instance_exists(enemy)) continue;
+
+			var mult = multipliers[j];
+			var damage = variable_clone(att.damage, 0);
+			var damTypes = ["kin", "fire", "chem", "elec", "rad"];
+
+			for (var d = 0; d < array_length(damTypes); d++) {
+
+				var key = damTypes[d];
+
+				damage[$ key] = round(damage[$ key] * mult);
+				damage[$ key + "Min"] = round(damage[$ key + "Min"] * mult);
+				damage[$ key + "Max"] = round(damage[$ key + "Max"] * mult);
+
+			}
+
+			scr_char_damage(enemy, damage, type, true, 1);
+
+		}
+
+		break;
+
+	}
+
+}
+
 function scr_effects_electricBullet(att) {
 		
 	if (!instance_exists(att.source)) exit;
