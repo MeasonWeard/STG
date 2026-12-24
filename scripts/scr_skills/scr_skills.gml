@@ -2893,7 +2893,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		description = "Your projectiles and melee attacks deal increased kinetic damage\n";
 		description += "and have a chance to repeat damage to the primary target.\n";
 		description += "This also releases a damaging kinetic shockwave.\n";
-		description += "The shockwave damage to relative to weapon damage.\n";
+		description += "The shockwave damage is relative to weapon damage.\n";
 		description += "Repeated and shockwave damage ignore shields.";
 		
 		static formatStatsDescription = function() {

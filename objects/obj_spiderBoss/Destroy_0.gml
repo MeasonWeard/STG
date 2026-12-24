@@ -10,6 +10,7 @@ array_push(uniques, scr_genUnique_electronGun);
 array_push(uniques, scr_genUnique_securityShield);
 array_push(uniques, scr_genUnique_this);
 array_push(uniques, scr_genUnique_that);
+array_push(uniques, scr_genUnique_startrooperGun);
 
 scr_char_dropUnique(uniques, level);
 

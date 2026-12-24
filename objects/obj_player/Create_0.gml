@@ -68,7 +68,7 @@ var weaponsData = scr_data_loadEquippedWeapons();
 //randomise();
 //weaponsData.weapon1 = scr_genGuns_plasmaPulseRifle(10, 3);
 //weaponsData.weapon2 = scr_genGuns_assassinatorAutoShotgun(15, 4);
-//weaponsData.weapon1 = scr_genUnique_securityShield(10);
+//weaponsData.weapon1 = scr_genUnique_starTrooperGun(10);
 //weaponsData.weapon2 = scr_genUnique_securityShield(20);
 
 scr_weapons_collectWeapon(self, weaponsData.weapon1, true);

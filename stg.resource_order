@@ -1086,6 +1086,8 @@
     {"name":"spr_spiderDroneDeath","order":1,"path":"sprites/spr_spiderDroneDeath/spr_spiderDroneDeath.yy",},
     {"name":"spr_spinLeft","order":4,"path":"sprites/spr_spinLeft/spr_spinLeft.yy",},
     {"name":"spr_spinRight","order":5,"path":"sprites/spr_spinRight/spr_spinRight.yy",},
+    {"name":"spr_startrooperGun","order":2,"path":"sprites/spr_startrooperGun/spr_startrooperGun.yy",},
+    {"name":"spr_startrooperLaser","order":20,"path":"sprites/spr_startrooperLaser/spr_startrooperLaser.yy",},
     {"name":"spr_stashPanel_1","order":22,"path":"sprites/spr_stashPanel_1/spr_stashPanel_1.yy",},
     {"name":"spr_stashPanel","order":11,"path":"sprites/spr_stashPanel/spr_stashPanel.yy",},
     {"name":"spr_stimPack","order":6,"path":"sprites/spr_stimPack/spr_stimPack.yy",},

@@ -36,4 +36,4 @@ resources = {};
 loot = {};
 uniqueLoot = [];
 
-uniqueChance = 1.25;
+uniqueChance = 1.75;

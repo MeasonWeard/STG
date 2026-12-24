@@ -20,7 +20,8 @@ function scr_genUnique_getAll() {
 		scr_genUnique_electronGun,
 		scr_genUnique_securityShield,
 		scr_genUnique_this,
-		scr_genUnique_that
+		scr_genUnique_that,
+		scr_genUnique_startrooperGun
 	];
 	
 	return uniques;
@@ -1186,4 +1187,70 @@ function scr_genUnique_that(level) {
 	
 	return device;
 	
+}
+
+function scr_genUnique_startrooperGun(level) {
+
+	var gun = new gun_laser(level, -1);
+	
+	var stats = gun.bonusStats;
+	var damage = gun.damage;
+	
+	gun.name = "Startrooper Gun";
+	gun.spr = spr_startrooperGun;
+	gun.auto = false;
+	gun.projSprite = spr_startrooperLaser;
+	gun.projImageSpeed = 0;
+	gun.range = 1400;
+	
+	gun.minAimOff = 5.4;
+	gun.maxAimOff = 13.8;
+	gun.recoil = 3.22;
+	gun.stability = 0.08;
+	
+	gun.clipSize = 100;
+	gun.reloadTime = 4.2;
+	gun.fireRate = 7;
+	
+	stats.oa = -20;
+	
+	damage.kin = 5;
+	damage.rad = 4;
+	damage.fire = 4;
+	
+	var baseDamage = gun.baseDamage;
+	var range = scr_weapons_calculateBonusDamage(baseDamage, level, 1.2);
+	var bonusDamage = irandom_range(range.low, range.high);
+	
+	repeat (bonusDamage) {
+
+		var types = ["kin"];
+
+		if (damage.fire < damage.kin - 1) array_push(types, "fire");
+		if (damage.rad < damage.kin - 1) array_push(types, "rad");
+
+		var type = scr_randomElement(types);
+		damage[$ type] += 1;
+
+	}
+	
+	var extraChance = 4 + level * 0.3;
+	
+	if (scr_random_chance(extraChance)) damage.kin ++;
+	if (scr_random_chance(extraChance * 0.5)) damage.kin ++;
+	if (scr_random_chance(extraChance * 0.25)) damage.kin ++;
+	
+	if (scr_random_chance(extraChance)) stats.oa += 2;
+	if (scr_random_chance(extraChance * 0.5)) stats.oa += 2;
+	if (scr_random_chance(extraChance * 0.25)) stats.oa += 2;
+	
+	if (scr_random_chance(extraChance * 0.5)) gun.fireRate += 0.2;
+	if (scr_random_chance(extraChance * 0.2)) gun.fireRate += 0.2;
+	
+	if (scr_random_chance(extraChance * 0.6)) gun.reloadTime -= 0.1;
+	if (scr_random_chance(extraChance * 0.3)) gun.reloadTime -= 0.1;
+	if (scr_random_chance(extraChance * 0.1)) gun.reloadTime -= 0.1;
+	
+	return gun;
+
 }
