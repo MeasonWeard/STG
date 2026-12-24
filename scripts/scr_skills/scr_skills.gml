@@ -2811,7 +2811,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		
 		description = "Adds radiation damage to certain abilites.\nThe extra damage is proportional to the\nability's primary damage element.";
 		description += "\n\nAffected abilites: ";
-		description += "\n- Singularity\n- Bio Bomb\n- Tendrils\n- Noxious Gas\n- Flamethrower\n- Thermite Charge\n- Chain Lightning\n- EMP";
+		description += "\n- Singularity\n- Bio Bomb\n- Tendrils\n- Vestigial Organ\n- Noxious Gas\n- Flamethrower\n- Thermite Charge\n- Chain Lightning\n- EMP";
 		//
 		static formatStatsDescription = function() {
 		
