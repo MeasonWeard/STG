@@ -117,6 +117,19 @@ function scr_char_damage(char, damage, type, ignoreShield, hitOutcome = 1) {
 	if (!ignoreShield and char.shield > 0) {
 		
 		char.shield -= 1;
+		
+		char.mostRecentDamage = {
+			kin: kin,
+			fire: fire,
+			chem: chem,
+			elec: elec,
+			rad: rad,
+			total: totalDam,
+			lost: 0,
+			hitShield: true,
+			type: type
+		}
+		
 		return 0;
 	
 	}
@@ -132,7 +145,11 @@ function scr_char_damage(char, damage, type, ignoreShield, hitOutcome = 1) {
 		fire: fire,
 		chem: chem,
 		elec: elec,
-		rad: rad
+		rad: rad,
+		total: totalDam,
+		lost: lost,
+		hitShield: false,
+		type: type
 	}
 	
 	//damage numbers

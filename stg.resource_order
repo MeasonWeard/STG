@@ -623,6 +623,8 @@
     {"name":"snd_instrument3","order":44,"path":"sounds/snd_instrument3/snd_instrument3.yy",},
     {"name":"snd_irradiated","order":53,"path":"sounds/snd_irradiated/snd_irradiated.yy",},
     {"name":"snd_kin1","order":73,"path":"sounds/snd_kin1/snd_kin1.yy",},
+    {"name":"snd_kineticCaptureHit","order":75,"path":"sounds/snd_kineticCaptureHit/snd_kineticCaptureHit.yy",},
+    {"name":"snd_kineticCapturePowerup","order":74,"path":"sounds/snd_kineticCapturePowerup/snd_kineticCapturePowerup.yy",},
     {"name":"snd_laser1","order":41,"path":"sounds/snd_laser1/snd_laser1.yy",},
     {"name":"snd_layEgg","order":69,"path":"sounds/snd_layEgg/snd_layEgg.yy",},
     {"name":"snd_levelUp","order":1,"path":"sounds/snd_levelUp/snd_levelUp.yy",},

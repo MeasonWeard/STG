@@ -6,12 +6,11 @@ if (maxShieldRegen > 0) {
 	var innerRings = irandom_range(1, 3);
 	var extra = irandom_range(-2, 2);
 	
+	draw_set_alpha(0.2);
+	
 	draw_set_colour(c_white)
-	draw_set_alpha(0.3);
 	
 	draw_circle(x, y, ringMinRad - 10 + extra, false);
-	
-	draw_set_alpha(0.9);
 	
 	var col = choose(c_blue, c_purple);
 	draw_set_colour(col);
@@ -20,14 +19,19 @@ if (maxShieldRegen > 0) {
 
 		var rad = ringMinRad - 10 + ringRad * i + extra;
 	
+		var extraExtra = irandom_range(-1, 1);
+	
+		draw_set_alpha(0.62);
 		draw_circle(x, y, rad, true);
+		
+		draw_set_alpha(0.26);
+		draw_circle(x, y, rad + extraExtra, true);
 	
 	}
 	
 }
 
 draw_set_colour(c_yellow);
-draw_set_alpha(0.9);
 
 extraRad += 0.2;
 if (extraRad > 4) extraRad = 0;
@@ -41,7 +45,11 @@ for (var i = 0; i < rings; i++) {
 
 	var rad = ringMinRad + ringRad * i + extraRad;
 	
+	draw_set_alpha(0.85);
 	draw_circle(x, y, rad, true);
+	
+	draw_set_alpha(0.45);
+	draw_circle(x, y, rad + 1, true);
 	
 }
 

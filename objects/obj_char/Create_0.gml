@@ -203,7 +203,18 @@ meleeHitList = [];
 bulletFuncs = [];
 meleeFuncs = [];
 constantFuncs = [];
-mostRecentDamage = undefined;
+
+mostRecentDamage  = {
+	kin: 0,
+	fire: 0,
+	chem: 0,
+	elec: 0,
+	rad: 0,
+	total: 0,
+	lost: 0,
+	hitShield: false,
+	type: undefined
+}
 
 //ai
 hurt = false;

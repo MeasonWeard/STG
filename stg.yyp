@@ -701,6 +701,8 @@
     {"id":{"name":"snd_instrument3","path":"sounds/snd_instrument3/snd_instrument3.yy",},},
     {"id":{"name":"snd_irradiated","path":"sounds/snd_irradiated/snd_irradiated.yy",},},
     {"id":{"name":"snd_kin1","path":"sounds/snd_kin1/snd_kin1.yy",},},
+    {"id":{"name":"snd_kineticCaptureHit","path":"sounds/snd_kineticCaptureHit/snd_kineticCaptureHit.yy",},},
+    {"id":{"name":"snd_kineticCapturePowerup","path":"sounds/snd_kineticCapturePowerup/snd_kineticCapturePowerup.yy",},},
     {"id":{"name":"snd_laser1","path":"sounds/snd_laser1/snd_laser1.yy",},},
     {"id":{"name":"snd_layEgg","path":"sounds/snd_layEgg/snd_layEgg.yy",},},
     {"id":{"name":"snd_levelUp","path":"sounds/snd_levelUp/snd_levelUp.yy",},},

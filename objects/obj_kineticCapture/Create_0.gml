@@ -10,6 +10,7 @@ moveSpd = 0.5;
 kinDamPerc = 0;
 
 prevHp = 0;
+prevShield = 0;
 
 setup = true;
 tick = 0;

@@ -558,7 +558,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			maxShieldRegen = 1 + level;
 			maxKinDamPerc = 5 + level * 3;
-			kinDamPerHit = 1 + level div 2;
+			kinDamPerHit = maxKinDamPerc * 0.1;
 			kinRes = 2 + level + level div 2;
 			moveSpd = 0.5 + (level - 1) * 0.1;
 			
@@ -575,6 +575,8 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			kc.kinDamPerHit = kinDamPerHit;
 			kc.kinRes = kinRes;
 			kc.moveSpd = moveSpd;
+			
+			scr_audio_playSoundAt(snd_kineticCapturePowerup, source.x, source.y);
 			
 			return true;
 			

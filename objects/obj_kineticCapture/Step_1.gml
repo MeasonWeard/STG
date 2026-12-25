@@ -6,6 +6,7 @@ if (setup) {
 	tick = duration * 60;
 	
 	prevHp = owner.hp;
+	prevShield = owner.shield;
 	
 	scr_char_addStatMod(owner, "kinRes", kinRes, tick, "kineticCaptureKinRes");
 	
