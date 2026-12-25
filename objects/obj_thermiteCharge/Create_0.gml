@@ -16,4 +16,6 @@ armed = false;
 
 life = 10;
 
+overload = undefined;
+
 scr_audio_playSoundAt(snd_armThermite, x, y);

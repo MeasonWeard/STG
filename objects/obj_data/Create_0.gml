@@ -608,6 +608,7 @@ skillConstructors = {
 	flashpoint: skill_flashpoint, //chem
 	volatile: skill_volatile, //chem
 	flammable: skill_flammable, //chem
+	incendiaryBullets: skill_incendiaryBullets, //chem
 	
 	fungalTurret: skill_fungalTurret, //bio
 	blob: skill_blob, //bio
@@ -639,9 +640,9 @@ skillConstructors = {
 	kevlar: skill_kevlar, //eng
 	gunsmith: skill_gunsmith, //eng
 	targetingMonocle: skill_targetingMonocle, //eng
-	incendiaryBullets: skill_incendiaryBullets, // eng
 	electricBullets: skill_electricBullets, // eng
-	cyberneticAugmentation: skill_cyberneticAugmentation // eng
+	cyberneticAugmentation: skill_cyberneticAugmentation, // eng
+	overload: skill_overload, // eng
 	
 };
 

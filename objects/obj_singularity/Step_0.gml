@@ -60,11 +60,14 @@ for (var i = 0; i < charsLen; i++) {
 if (tick <= 0) {
 
 	var ex = scr_effects_explosion(x, y, 12);
+	
 	ex.damage = damage;
 	ex.faction = faction;
 	ex.irradiateChance = irradiateChance;
 	ex.irradiateDamage = irradiateDamage;
 	
+	scr_skills_castOverload(overload, x, y);
+
 	instance_destroy();
 	
 }

@@ -330,6 +330,7 @@
     {"id":{"name":"obj_officeDeskDown","path":"objects/obj_officeDeskDown/obj_officeDeskDown.yy",},},
     {"id":{"name":"obj_officeDeskUp","path":"objects/obj_officeDeskUp/obj_officeDeskUp.yy",},},
     {"id":{"name":"obj_optionSelector","path":"objects/obj_optionSelector/obj_optionSelector.yy",},},
+    {"id":{"name":"obj_overload","path":"objects/obj_overload/obj_overload.yy",},},
     {"id":{"name":"obj_oxMetre","path":"objects/obj_oxMetre/obj_oxMetre.yy",},},
     {"id":{"name":"obj_particle","path":"objects/obj_particle/obj_particle.yy",},},
     {"id":{"name":"obj_particleShower","path":"objects/obj_particleShower/obj_particleShower.yy",},},

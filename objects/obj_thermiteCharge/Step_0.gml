@@ -26,6 +26,16 @@ if (tick <= 0) {
 	burn.image_xscale = 2.2;
 	burn.image_yscale = 2.2;
 	
+	if (is_struct(overload)) {
+		
+		var ol = instance_create_layer(x, y, "Instances", obj_overload);
+		
+		ol.faction = overload.faction;
+		ol.projectiles = overload.projectiles;
+		ol.damage = overload.damage;
+	
+	}
+	
 	instance_destroy();
 
 }

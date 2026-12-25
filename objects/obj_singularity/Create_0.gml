@@ -23,4 +23,6 @@ getCharsTick = 0;
 irradiateChance = 0;
 irradiateDamage = undefined;
 
+overload = undefined;
+
 scr_audio_playSoundAt(snd_singularity, x, y, false);

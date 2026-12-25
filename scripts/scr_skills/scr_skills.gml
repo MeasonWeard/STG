@@ -510,6 +510,33 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 	
 }
 	
+function scr_skills_castOverloadChar(source, xx, yy) {
+	
+	var sk = scr_skills_findCharSkill("overload", source);
+	
+	if (!is_struct(sk)) return false;
+	
+	var ol = instance_create_layer(xx, yy, "Instances", obj_overload);
+		
+	ol.faction = sk.faction;
+	ol.projectiles = sk.projectiles;
+	ol.damage = sk.damage;
+
+}
+
+	
+function scr_skills_castOverload(sk, xx, yy) {
+
+	if (!is_struct(sk)) return false;
+	
+	var ol = instance_create_layer(xx, yy, "Instances", obj_overload);
+		
+	ol.faction = sk.faction;
+	ol.projectiles = sk.projectiles;
+	ol.damage = sk.damage;
+
+}
+	
 #endregion
 
 #region ACTIVES
@@ -875,6 +902,10 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			s.faction = source.faction;
 			s.irradiateChance = irradiateChance;
 			s.irradiateDamage = irradiateDamage;
+			
+			s.overload = scr_skills_findCharSkill("overload", source);
+
+			scr_skills_castOverloadChar(source, pt.px, pt.py);
 
 			return true;
 			
@@ -979,6 +1010,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 				bg.life = 4;
 			
 			}
+			
+			//overload
+			scr_skills_castOverloadChar(source, xx, yy);
 
 			return true;
 			
@@ -1034,6 +1068,8 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			ff.da = da;
 			ff.projRes = projRes;
 			ff.meleeRes = meleeRes;
+			
+			scr_skills_castOverloadChar(source, source.x, source.y - 32);
 
 			return true;
 			
@@ -1370,7 +1406,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		flameDamage = undefined;
 	
 		description = "Deploy thermite charges that detonate and set the ground on fire.";
-		description += "\nCharges detonate after a 5 second countdown. Press C to detonate charges early.";
+		description += "\nCharges detonate after a 5 second countdown. Press V to detonate charges early.";
 		
 		static formatStatsDescription = function() {
 			
@@ -1437,6 +1473,8 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			tc.burnRadius = burnRadius;
 			tc.irradiateChance = irradiateChance;
 			tc.irradiateDamage = irradiateDamage;
+			
+			tc.overload = scr_skills_findCharSkill("overload", source);
 			
 			return true;
 			
@@ -2012,6 +2050,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			//cyb aug
 			var baseDam = kinDam + chemDam;
 			scr_skills_applyCyberneticAugmentation(inst, source, baseDam);
+			
+			//overload
+			scr_skills_castOverloadChar(source, xx, yy);
 
 			scr_audio_playSoundAt(snd_alienShoot2, xx, yy);
 
@@ -2425,6 +2466,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			var cy = nearest.y;
 		
 			var cl = instance_create_layer(cx, cy, "Instances", obj_chainLightning);
+
 			cl.owner = source;
 			cl.chainList = [nearest];
 			cl.chains = chains;
@@ -2432,6 +2474,10 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			cl.faction = source.faction;
 			cl.irradiateChance = irradiateChance;
 			cl.irradiateDamage = irradiateDamage;
+			
+			//overload
+			
+			scr_skills_castOverloadChar(source, cx, cy);
 		
 			return true;
 		
@@ -2525,6 +2571,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 				bg.life = 4;
 				
 			}
+			
+			//overload
+			scr_skills_castOverloadChar(source, source.x, source.y);
 		
 			return true;
 		
@@ -3734,6 +3783,65 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 	#endregion
 
 	#region engineering
+	
+	function skill_overload(): skill() constructor {
+	
+		name = "Overload";
+		key = "overload";
+
+		icon = spr_icon_thermite;
+		
+		levelReq = 10;
+		maxLevel = 10;
+		
+		faction = undefined;
+		damage = undefined;
+		projectiles = 6;
+		
+		description = "Certain skills release a powerful wave of energy.";
+		description += "\n\nAffected abilites: ";
+		description += "\n- Thermite Charge";
+		description += "\n- Singularity";
+		description += "\n- Force Field";
+		description += "\n- EMP";
+		description += "\n- Chain Lightning";
+		description += "\n- Particle Shower";
+		description += "\n- Fungal Turret";
+		
+		static formatStatsDescription = function() {
+
+			statsDescription = "Projectiles: " + string(projectiles);
+			statsDescription += "\nDamage:";
+			statsDescription += "\n - " + string(damage.fire) + " fire";
+			statsDescription += "\n - " + string(damage.rad) + " radiaton";
+			statsDescription += "\n - " + string(damage.elec) + " electric";
+		
+		}
+	
+		static setupFunc = function(source) {
+	
+			faction = source.faction;
+	
+			projectiles = 10 + level * 3;
+			
+			if (level == 1) projectiles ++;
+	
+			damage = new damageProfile();
+			
+			var fireDam = 8 + level * 2;
+			var otherDam = 6 + level + level div 2;
+			
+			if (level == maxLevel) otherDam ++;
+			
+			damage.fire = fireDam;
+			damage.rad = otherDam;
+			damage.elec = otherDam;
+			
+			damage = scr_stats_calculateSkillDamage(source, damage, ["fire", "rad", "elec"]);
+			
+		}
+		
+	}
 
 	function skill_cyberneticAugmentation() : skill() constructor {
 		

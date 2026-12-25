@@ -270,6 +270,7 @@
     {"name":"obj_officeDeskDown","order":52,"path":"objects/obj_officeDeskDown/obj_officeDeskDown.yy",},
     {"name":"obj_officeDeskUp","order":54,"path":"objects/obj_officeDeskUp/obj_officeDeskUp.yy",},
     {"name":"obj_optionSelector","order":20,"path":"objects/obj_optionSelector/obj_optionSelector.yy",},
+    {"name":"obj_overload","order":30,"path":"objects/obj_overload/obj_overload.yy",},
     {"name":"obj_oxMetre","order":12,"path":"objects/obj_oxMetre/obj_oxMetre.yy",},
     {"name":"obj_particle","order":11,"path":"objects/obj_particle/obj_particle.yy",},
     {"name":"obj_particleShower","order":10,"path":"objects/obj_particleShower/obj_particleShower.yy",},
