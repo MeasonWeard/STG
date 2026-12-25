@@ -581,6 +581,7 @@ skillConstructors = {
 	singularity: skill_singularity, //phys
 	particleShower: skill_particleShower, //phys
 	forceField: skill_forceField, //phys
+	kineticCapture: skill_kineticCapture, //phys
 	
 	joltzmanShield: skill_joltzmanShield, //phys,
 	radioactiveBullets: skill_radioactiveBullets, //phys

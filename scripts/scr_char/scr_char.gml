@@ -746,6 +746,18 @@ function scr_char_addStatMod(char, statKey, amount, timer, modName) {
 	} else {
 		
 		modVar.timer = timer;
+
+		if (modVar.amount != amount) {
+
+			if (modVar.active) {
+				char.finalStats[$ modVar.statKey] -= modVar.amount;
+			}
+
+			modVar.amount = amount;
+
+			if (modVar.active) modVar.apply();
+
+		}
 		
 	}
 			

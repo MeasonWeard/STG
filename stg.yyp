@@ -296,6 +296,7 @@
     {"id":{"name":"obj_item","path":"objects/obj_item/obj_item.yy",},},
     {"id":{"name":"obj_itemSlot","path":"objects/obj_itemSlot/obj_itemSlot.yy",},},
     {"id":{"name":"obj_junk","path":"objects/obj_junk/obj_junk.yy",},},
+    {"id":{"name":"obj_kineticCapture","path":"objects/obj_kineticCapture/obj_kineticCapture.yy",},},
     {"id":{"name":"obj_kineticImpact","path":"objects/obj_kineticImpact/obj_kineticImpact.yy",},},
     {"id":{"name":"obj_label","path":"objects/obj_label/obj_label.yy",},},
     {"id":{"name":"obj_lavaPit","path":"objects/obj_lavaPit/obj_lavaPit.yy",},},

@@ -515,6 +515,73 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 #region ACTIVES
 
 	#region physics
+	
+	function skill_kineticCapture() : skill() constructor {
+	
+		name = "Kinetic Capture";
+		key = "kineticCapture";
+		icon = spr_icon_forceField;
+	
+		maxLevel = 9;
+		levelReq = 10;
+	
+		energyCost = 90;
+
+		cooldownTime = 20;
+		
+		maxShieldRegen = 2;
+		maxKinDamPerc = 10;
+		kinDamPerHit = 1;
+		kinRes = 1;
+		moveSpd = 0.5;
+		
+		duration = 9;
+		
+		description = "Temporarily gain kinetic resistance";
+		description += "\nWhen you take damage you regenerate shields, gain movement speed\nfor 2 seconds,";
+		description += " and build up kinetic damage % for the duration of the ability.";
+		
+		static formatStatsDescription = function() {
+			
+			statsDescription = "Duration: " + string(duration) + " seconds";
+			statsDescription += "\nKinetic resistance: " + string(kinRes);
+			statsDescription += "\nMax shield points regenerated: " + string(maxShieldRegen);
+			statsDescription += "\nMax kinetic damage %: " + string(maxKinDamPerc);
+			statsDescription += "\n\n---On Hit---";
+			statsDescription += "\nRegenerate 1 shield point";
+			statsDescription += "\nGain " + string(kinDamPerHit) + "% kinetic damage";
+			statsDescription += "\nGain " + string(moveSpd) + " move speed for 2 seconds";
+			
+			
+		}
+	
+		static setupFunc = function() {
+			
+			maxShieldRegen = 1 + level;
+			maxKinDamPerc = 10 + level * 2;
+			kinDamPerHit = 1 + level div 2;
+			kinRes = 2 + level + level div 2;
+			moveSpd = 0.5 + (level - 1) * 0.1;
+			
+		}
+		
+		static castFunc = function(source) {
+			
+			var kc = instance_create_layer(source.x, source.y, "Instances", obj_kineticCapture);
+			
+			kc.owner = source;
+			kc.duration = duration;
+			kc.maxShieldRegen = maxShieldRegen;
+			kc.maxKinDamPerc = maxKinDamPerc;
+			kc.kinDamPerHit = kinDamPerHit;
+			kc.kinRes = kinRes;
+			kc.moveSpd = moveSpd;
+			
+			return true;
+			
+		}
+	
+	}
 
 	function skill_antimatterBlast() : skill() constructor {
 	
@@ -935,16 +1002,17 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		
 		regen = 1;
 		elecDamPerc = 2;
+		radDamPerc = 2;
 		
 		time = 8;
 		
-		description = "Harnesses energy released by a redox reaction\nto rapidly recharge shields\nand increase electric damage.";
+		description = "Harnesses energy released by a redox reaction\nto rapidly recharge shields\nand increase electric and radiation damage.";
 	
 		static formatStatsDescription = function() {
 		
 			statsDescription = "Shield points restored: " + string(regen);
 			statsDescription += "\nElectric damage %: " + string(elecDamPerc) + " for " + string(time) + " seconds";
-		
+			statsDescription += "\nRadiation damage %: " + string(radDamPerc) + " for " + string(time) + " seconds";
 		}
 	
 		static setupFunc = function() {
@@ -953,6 +1021,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		
 			regen = 1 + level div 2;
 			elecDamPerc = 2 + level * 2;
+			radDamPerc = 2 + level * 2;
 		
 		}
 		
@@ -972,6 +1041,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			var ticks = round(time * 60);
 			
 			scr_char_addStatMod(source, "elecDamPerc", elecDamPerc, ticks, "redoxElecDamPerc");
+			scr_char_addStatMod(source, "radDamPerc", radDamPerc, ticks, "redoxRadDamPerc");
 			
 			scr_audio_playSoundAt(snd_redox, source.x, source.y);
 			
