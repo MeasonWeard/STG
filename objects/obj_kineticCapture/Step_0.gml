@@ -5,8 +5,6 @@ if (tick <= 0 or !instance_exists(owner)) {
 	
 }
 
-x = owner.x;
-y = owner.y;
 
 if (owner.hp < prevHp) {
 
@@ -20,6 +18,8 @@ if (owner.hp < prevHp) {
 		kinDamPerc = min(maxKinDamPerc, kinDamPerc + kinDamPerHit);
 		
 		scr_char_addStatMod(owner, "kinDamPerc", kinDamPerc, tick, "kineticCaptureKinDamPerc");
+		
+		rings = max(1, ceil(kinDamPerc * 0.5));
 		
 	}
 	

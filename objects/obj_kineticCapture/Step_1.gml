@@ -9,4 +9,6 @@ if (setup) {
 	
 	scr_char_addStatMod(owner, "kinRes", kinRes, tick, "kineticCaptureKinRes");
 	
+	ringMinRad = max(owner.sprite_height, owner.sprite_width) * 0.55 + 12;
+	
 }

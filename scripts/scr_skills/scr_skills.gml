@@ -551,14 +551,13 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			statsDescription += "\nRegenerate 1 shield point";
 			statsDescription += "\nGain " + string(kinDamPerHit) + "% kinetic damage";
 			statsDescription += "\nGain " + string(moveSpd) + " move speed for 2 seconds";
-			
-			
+		
 		}
 	
 		static setupFunc = function() {
 			
 			maxShieldRegen = 1 + level;
-			maxKinDamPerc = 10 + level * 2;
+			maxKinDamPerc = 5 + level * 3;
 			kinDamPerHit = 1 + level div 2;
 			kinRes = 2 + level + level div 2;
 			moveSpd = 0.5 + (level - 1) * 0.1;

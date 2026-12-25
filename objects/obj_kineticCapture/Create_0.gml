@@ -13,3 +13,10 @@ prevHp = 0;
 
 setup = true;
 tick = 0;
+
+//draw
+rings = 0;
+ringMinRad = 52;
+ringRad = 4;
+extraRad = 0;
+colTick = 0;
