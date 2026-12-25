@@ -525,9 +525,9 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		maxLevel = 9;
 		levelReq = 10;
 	
-		energyCost = 90;
+		energyCost = 120;
 
-		cooldownTime = 20;
+		cooldownTime = 22;
 		
 		maxShieldRegen = 2;
 		maxKinDamPerc = 10;
@@ -680,16 +680,35 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		icon = spr_icon_wormhole;
 		maxCharges = 1;
 		energyCost = 25;
-		cooldownTime = 10;
+		cooldownTime = 8.5;
 		maxLevel = 6;
 		range = 940;
 		txtCol = c_black;
+		damage = undefined;
+		hpPerc = 0.1;
 
 		description = "Instantly teleport to where you aim."
+		description += "\nWhen activated, irradiated enemies take kinetic damage.\nIgnores shields."
+	
+		static formatStatsDescription = function() {
+		
+			statsDescription = "Damage: " + string(damage.kin) + " + " + string(hpPerc) + "% of max health, kinetic";
+		
+		}
 	
 		static setupFunc = function(source) {
 		
-			cooldownTime = 10 - (level - 1);
+			cooldownTime = 8.5 - (level - 1);
+			
+			hpPerc = 0.2 + (level -1) * 0.1;
+			if (level >= maxLevel) hpPerc += 0.05;
+		
+			var kinDam = 4 + level * 4;
+			
+			damage = new damageProfile();
+			damage.kin = kinDam;
+			
+			damage = scr_stats_calculateSkillDamage(source, damage, ["kin"]);
 		
 		}
 	
@@ -726,6 +745,36 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			m2.sprite_index = source.sprite_index;
 			m2.image_index = source.image_index;
 			m2.alpha -= 0.1;
+			
+			//damage irradiated
+			var faction = source.faction;
+			var perc = hpPerc;
+
+			var dam = variable_clone(damage);
+			
+			with (obj_dot) {
+			
+				if (name != "irradiated") continue;
+				if (!instance_exists(owner)) continue;
+				if (owner.faction == faction) continue;
+				
+				var dec = perc * 0.01;
+				var extraDam = floor(owner.maxHp * dec);
+				
+				if (extraDam > 0) {
+				
+					dec = source.finalStats.kinDamPerc * 0.01;
+					extraDam += round(extraDam * dec);
+					
+					dam.kin += extraDam;
+					
+				}
+				
+				var effect = instance_create_layer(owner.x, owner.y, "Instances", obj_teleportDamage);
+				effect.owner = owner;
+				scr_char_damage(owner, dam, damageTypes.ability, true);
+
+			}
 			
 			return true;
 			
@@ -1007,7 +1056,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		
 		cooldownTime = 10;
 		
-		levelReq = 5;
+		levelReq = 10;
 		
 		regen = 1;
 		elecDamPerc = 2;
@@ -2778,7 +2827,8 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		static formatStatsDescription = function() {
 		
 			var secs = 1 / freq;
-			statsDescription = "Damage: " + string(damage.rad) + " radiation every " + string(secs) + " seconds";
+			statsDescription = "Radius: " + string(radius);
+			statsDescription += "\nDamage: " + string(damage.rad) + " radiation every " + string(secs) + " seconds";
 		
 		}
 	
@@ -2791,8 +2841,8 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			
 			damage = scr_stats_calculateSkillDamage(source, damage, damTypes);
 			
-			freq = 0.25 + (level - 1) * 0.0125;
-			radius = 175 + (level - 1) * 10;
+			freq = 0.3 + (level - 1) * 0.0125;
+			radius = 180 + (level - 1) * 12;
 	
 		}
 		
@@ -2992,7 +3042,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		
 		static setupFunc = function(source) {
 	
-			chance = 8 + level * 2;
+			chance = 4 + level * 2;
 			scale = 62 + level * 4;
 
 			passives = {
@@ -3061,7 +3111,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		burnDamage = undefined;
 		burnChance = 0;
 		
-		levelReq = 10;
+		levelReq = 5;
 	
 		description = "Burning ground and flamethrower have a chance to set";
 		description += "\nenemies on fire, causing them to take damage over time.";
@@ -3274,8 +3324,6 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		txtCol = c_black;
 		maxLevel = 4;
 		
-		levelReq = 5;
-	
 		description = "The first point increases your maximum stim packs by 1.\nEach point increases stim pack regeneration rate.";
 	
 		static setupFunc = function(source) {

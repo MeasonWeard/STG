@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+owner = noone;
+
 sounds = [snd_irradiated];
 
 image_alpha = 0;

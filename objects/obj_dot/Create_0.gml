@@ -6,4 +6,6 @@ damage = new damageProfile();
 
 sounds = global.data.soundProfiles.burn;
 
+name = undefined;
+
 image_alpha = 0.75;

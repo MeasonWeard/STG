@@ -413,10 +413,13 @@ function scr_effects_applyDot(tagString, char, damage, ticks, type = obj_dot, sp
 		var thisDot = instance_create_layer(char.x, char.y, "Instances", type);
 	
 		variable_instance_set(char, tagString, thisDot);
+		
+		thisDot.name = tagString;
 		thisDot.owner = char;
 		
 		thisDot.ticks = ticks;
 		thisDot.damage = damage;
+		
 		if (!is_undefined(spr)) thisDot.sprite_index = spr;
 		
 		return thisDot;
@@ -441,6 +444,7 @@ function scr_effects_applyDot(tagString, char, damage, ticks, type = obj_dot, sp
 function scr_effects_applyBurn(char, damage) {
 
 	var burn = scr_effects_applyDot("burn", char, damage, 8, obj_burn);
+	burn.owner = char;
 	return burn;
 	
 }
@@ -448,6 +452,7 @@ function scr_effects_applyBurn(char, damage) {
 function scr_effects_applyCorrode(char, damage) {
 	
 	var corrode = scr_effects_applyDot("corrode", char, damage, 8, obj_corrode);
+	corrode.owner = char;
 	return corrode;
 	
 }
@@ -455,6 +460,7 @@ function scr_effects_applyCorrode(char, damage) {
 function scr_effects_applyIrradiated(char, damage) {
 	
 	var irradiated = scr_effects_applyDot("irradiated", char, damage, 12, obj_irradiated);
+	irradiated.owner = char;
 	return irradiated;
 	
 }
