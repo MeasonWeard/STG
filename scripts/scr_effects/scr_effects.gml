@@ -120,7 +120,7 @@ function scr_effects_explodingProjectile(proj) {
 	
 	explosion.radius = rad;
 	explosion.sounds = global.data.soundProfiles.microMissile;
-	explosion.damage = proj.damage;
+	explosion.damage = variable_instance_exists(proj, "expDamage") ? proj.expDamage : proj.damage;
 	explosion.faction = proj.faction;
 	
 	return explosion;

@@ -1,5 +1,6 @@
 projectiles = 10;
 damage = new damageProfile();
+expDamage = new damageProfile();
 
 depth = layers.effects;
 image_alpha = 0.85;

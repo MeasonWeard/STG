@@ -23,6 +23,7 @@ if (delay > 0) {
 			proj.sprite_index = spr_antimatterBullet;
 			proj.collisionFuncs = [scr_effects_antimatter];
 			proj.damage = damage;
+			proj.expDamage = expDamage;
 			proj.explosionRadius = explosionRadius;
 			proj.irradiateChance = irradiateChance;
 			proj.irradiateDamage = irradiateDamage;

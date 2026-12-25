@@ -589,11 +589,13 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		name = "Antimatter Blast";
 		key = "antimatterBlast";
 		icon = spr_icon_antimatter;
+		levelReq = 10;
+		
 		maxCharges = 1;
 		charges = 1;
 		energyCost = 75;
 		projectiles = 8;
-		cooldownTime = 12;
+		cooldownTime = 11;
 		explosionRadius = 50;
 		irradiateChance = 0;
 		irradiateDamage = undefined;
@@ -601,6 +603,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		levelReq = 5;
 	
 		damage = undefined;
+		expDamage = undefined;
 	
 		description = "Unleash a barrage of magnetically suspended antimatter capsules."
 		description += "\nCapsules damage enemies on impact and then shatter,";
@@ -611,21 +614,25 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			statsDescription = "Projectiles: " + string(projectiles);
 			statsDescription += "\nExplosion Radius: " + string(explosionRadius);
 			statsDescription += "\n\nCapsule Damage: " + string(damage.kin) + " kinetic, " + string(damage.rad) + " radiation";
-			statsDescription += "\nExplosion Damage: " + string(damage.kin) + " kinetic, " + string(damage.rad) + " radiation";
+			statsDescription += "\nExplosion Damage: " + string(expDamage.kin) + " kinetic, " + string(expDamage.rad) + " radiation";
 
 		}
 	
 		static setupFunc = function(source) {
 		
-			energyCost = 75 + level * 5;
+			energyCost = 70 + level * 5;
 		
 			projectiles = 6 + 2 * level;
 			explosionRadius = 50 + level * 5;
 		
 			damage = new damageProfile();
+			expDamage = new damageProfile();
 		
-			damage.kin = 8 + (level - 1) * 1;
-			damage.rad = 8 + (level - 1) * 1;
+			damage.kin = 4 + (level - 1) div 2;
+			damage.rad = 4 + (level - 1) div 2;
+			
+			expDamage.kin = 8 + (level - 1);
+			expDamage.rad = 8 + (level - 1);
 			
 			damage = scr_stats_calculateSkillDamage(source, damage, ["kin", "rad"]);
 			
@@ -650,6 +657,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 			if (instance_exists(launcher)) {
 			
 				launcher.damage = damage;
+				launcher.expDamage = expDamage;
 				launcher.dir = dir;
 				launcher.owner = source;
 				launcher.projectiles = projectiles;
@@ -938,7 +946,7 @@ function scr_skills_getRadiationSicknessData(source, needsDecay) {
 		energyCost = 80;
 		cooldownTime = 14;
 		maxLevel = 6;
-		levelReq = 10;
+		levelReq = 5;
 		duration = 5;
 		
 		txtCol = c_white;
